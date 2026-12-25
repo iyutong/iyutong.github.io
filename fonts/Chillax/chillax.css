@@ -28,12 +28,11 @@
     src:local('Chillax-Variable'),
         local('ChillaxVariable'),
         local('Chillax Variable'),
-        local('Chillax'),
         url('Chillax-Variable.woff2') format('woff2'),
-        url('Chillax-Variable.woff') format('woff'),
-        url('Chillax-Variable.ttf') format('truetype');
+        url('Chillax-Variable.woff') format('woff');
     font-weight: 200 700;
+    /* Don't request this Latin display face for a Chinese-only title. */
+    unicode-range: U+0021-2FFF, U+FB00-FB06;
     font-display: swap;
     font-style: normal;
 }
-

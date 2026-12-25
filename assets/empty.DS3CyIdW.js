@@ -1,0 +1,1 @@
+import{$ as e,At as t,Et as n,s as r}from"./framework.DvIm4CpD.js";var i=r({},[[`render`,function(r,i){let a=t(`RouterView`);return n(),e(a)}]]);export{i as default};

@@ -1,1555 +1,275 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html  lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="Hexo Theme Redefine">
-    
-    <meta name="author" content="梔锿-iyutong-雨桐">
-    
-    <!-- Completely eliminate flash of wrong theme -->
+  <meta charset="UTF-8">
+  <link rel="preload" as="style" crossorigin href="/assets/style.BKGHR5kC.css">
+  <link rel="icon" href="/images/iyutongy.webp">
     <script>
-        (function() {
-            const THEME_KEY = "REDEFINE-THEME-STATUS";
-            const DARK = "dark", LIGHT = "light";
-            
-            // Get preferred theme
-            function getTheme() {
-                try {
-                    const saved = localStorage.getItem(THEME_KEY);
-                    if (saved) {
-                        const { isDark } = JSON.parse(saved);
-                        return isDark ? DARK : LIGHT;
-                    }
-                } catch (e) {}
-                
-                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
-            }
-            
-            // Apply theme to document
-            function applyTheme(theme) {
-                const isDark = theme === DARK;
-                const root = document.documentElement;
-                
-                // Set data attribute for CSS variables
-                root.setAttribute("data-theme", theme);
-                
-                // Set classes for compatibility
-                root.classList.add(theme);
-                root.classList.remove(isDark ? LIGHT : DARK);
-                root.style.colorScheme = theme;
-            }
-            
-            // Initial application
-            const theme = getTheme();
-            applyTheme(theme);
-            
-            // Listen for system preference changes
-            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-                // Only update if using system preference (no localStorage entry)
-                if (!localStorage.getItem(THEME_KEY)) {
-                    applyTheme(matches ? DARK : LIGHT);
-                }
-            });
-            
-            // Set body classes once DOM is ready
-            if (document.readyState !== "loading") {
-                document.body.classList.add(theme + "-mode");
-            } else {
-                document.addEventListener("DOMContentLoaded", () => {
-                    document.body.classList.add(theme + "-mode");
-                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
-                });
-            }
-        })();
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{margin:0;opacity:0!important}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  var observer = new MutationObserver(check);
+  var timer = maxDuration ? setTimeout(reveal, maxDuration) : void 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    observer.disconnect();
+    clearTimeout(timer);
+    document.removeEventListener("load", check, true);
+    removeEventListener("load", reveal);
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    if (!document.body) return;
+    var links = document.head.querySelectorAll('link[rel~="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (!link.disabled && !link.sheet) return;
+    }
+    reveal();
+  }
+  observer.observe(document.documentElement, { childList: true });
+  observer.observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["media", "rel", "disabled"]
+  });
+  document.addEventListener("load", check, true);
+  addEventListener("load", reveal);
+})(5000)</script>
+    <script>
+    (function() {
+      var fallback = "zh-CN";
+      var supported = ["zh-CN"];
+      var stored = '';
+      try { stored = localStorage.getItem('valaxy-locale') || ''; } catch (e) {}
+      var normalized = stored.trim().toLowerCase();
+      var matched = supported.find(function(lang) { return lang.toLowerCase() === normalized; });
+      document.documentElement.setAttribute('lang', matched || fallback);
+    })();
     </script>
     
-    <!-- Critical CSS to prevent flash -->
-    <style>
-        :root[data-theme="dark"] {
-            --background-color: #202124;
-            --background-color-transparent: rgba(32, 33, 36, 0.6);
-            --second-background-color: #2d2e32;
-            --third-background-color: #34353a;
-            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
-            --primary-color: #0066CC;
-            --first-text-color: #ffffff;
-            --second-text-color: #eeeeee;
-            --third-text-color: #bebec6;
-            --fourth-text-color: #999999;
-            --default-text-color: #bebec6;
-            --invert-text-color: #373D3F;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --selection-color: #0066CC;
-            --shadow-color-1: rgba(255, 255, 255, 0.08);
-            --shadow-color-2: rgba(255, 255, 255, 0.05);
-        }
-        
-        :root[data-theme="light"] {
-            --background-color: #fff;
-            --background-color-transparent: rgba(255, 255, 255, 0.6);
-            --second-background-color: #f8f8f8;
-            --third-background-color: #f2f2f2;
-            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
-            --primary-color: #0066CC;
-            --first-text-color: #16171a;
-            --second-text-color: #2f3037;
-            --third-text-color: #5e5e5e;
-            --fourth-text-color: #eeeeee;
-            --default-text-color: #373D3F;
-            --invert-text-color: #bebec6;
-            --border-color: rgba(0, 0, 0, 0.08);
-            --selection-color: #0066CC;
-            --shadow-color-1: rgba(0, 0, 0, 0.08);
-            --shadow-color-2: rgba(0, 0, 0, 0.05);
-        }
-        
-        body {
-            background-color: var(--background-color);
-            color: var(--default-text-color);
-        }
-        
-        /* Apply body classes as soon as DOM is ready */
-        :root[data-theme="dark"] body {
-            background-color: var(--background-color);
-            color: var(--default-text-color);
-        }
-    </style>
-    
-    <!-- preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    
-    <!--- Seo Part-->
-    
-    <link rel="canonical" href="https://www.iyutong.cn/posts/36c5e170/"/>
-    <meta name="robots" content="index,follow">
-    <meta name="googlebot" content="index,follow">
-    <meta name="revisit-after" content="1 days">
-    
-    
-    
-        
-        <meta name="description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Adobe全家桶安装与激活">
-<meta property="og:url" content="https://www.iyutong.cn/posts/36c5e170/index.html">
-<meta property="og:site_name" content="梔锿">
-<meta property="og:description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.iyutong.cn/images/redefine-og.webp">
-<meta property="article:published_time" content="2024-09-28T14:30:42.000Z">
-<meta property="article:modified_time" content="2026-01-28T12:37:25.000Z">
-<meta property="article:author" content="梔锿">
-<meta property="article:tag" content="教程">
-<meta property="article:tag" content="破解">
-<meta property="article:tag" content="激活">
-<meta property="article:tag" content="Adobe">
-<meta property="article:tag" content="PS">
-<meta property="article:tag" content="AE">
-<meta property="article:tag" content="PR">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://www.iyutong.cn/images/redefine-og.webp">
-    
-    
-    <!--- Icon Part-->
-    <link rel="icon" type="image/png" href="/images/iyutongy.webp" sizes="192x192">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/iyutongy.webp">
-    <meta name="theme-color" content="#7098da">
-    <link rel="shortcut icon" href="/images/iyutongy.webp">
-    <!--- Page Info-->
-    
-    <title>
-        
-            Adobe全家桶安装与激活 | 梔锿的个人博客
-        
-    </title>
-
-    
-<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
-
-
-    <!--- Inject Part-->
-    
-        
-            
-    
-            
-    
-
-    
-<link rel="stylesheet" href="/css/style.css">
-
-
-    
-        
-<link rel="stylesheet" href="/css/build/tailwind.css">
-
-    
-
-    
-<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
-
-    
-<link rel="stylesheet" href="/fonts/Geist/geist.css">
-
-    <!--- Font Part-->
-    
-    
-    
-    
-    
-    
-        
-<script src="/js/build/libs/anime.min.js"></script>
-
-    
-
-    <script id="hexo-configurations">
-    window.config = {"hostname":"www.iyutong.cn","root":"/","language":"zh-CN","path":"search.xml"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":4,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"all_rights_reserved"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":true,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#7098da","secondary":"#6eb6ff","default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":true},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":true,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/wallhaven-wqery6-light.webp","dark":"/images/wallhaven-wqery6-dark.webp"},"title":"梔锿的个人博客","subtitle":{"text":["希望你别像风，在我这里面掀起万翻般波澜，却又跟云去了远方。","命里有时终须有，命里无时莫强求","错误不可逆转，遗憾终究遗憾","不与智者争高低、不与愚者论对错"],"hitokoto":{"enable":true,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":null,"instagram":null,"zhihu":null,"twitter":null,"email":null,"fa-brands fa-github":"https://github.com/iyutong","fa-solid fa-envelope":"mailto:2422730738@qq.com","fa-solid fa-users-line":"https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=p3VtMzVRm6KUzv70OGGMVRlIThIxnyV6&authKey=YtFsxSYcs8sN1Jzg9tyDQ%2FN07ZWeS3aaYivm4UMz1vvqPZVVsC3x%2F3K2zCSSre8I&noverify=0&group_code=748110708","fa-solid fa-people-line":"https://pd.qq.com/s/e0jkjga4o","fa-brands fa-bilibili":"https://space.bilibili.com/2012269225"},"qrs":{"weixin":null,"fa-brands fa-qq":"/images/qq.webp","fa-brands fa-weixin":"/images/wx.webp","fa-brands fa-bitcoin":"/images/wxds.webp"}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1"}},"version":"2.8.5","navbar":{"auto_hide":true,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"标签":{"path":"/tags","icon":"fa-regular fa-tags"},"分类":{"path":"/categories","icon":"fa-regular fa-folder"},"相册":{"icon":"fa-solid fa-image","path":"/masonry/"},"档案":{"path":"/archives","icon":"fa-regular fa-archive"},"友商":{"path":"/links","icon":"fa-solid fa-link"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":"你好啊，陌生人，很高兴认识你，希望我的文章对你有帮助。","show_on_mobile":true,"links":{"标签":{"path":"/tags","icon":"fa-regular fa-tags"},"分类":{"path":"/categories","icon":"fa-regular fa-folder"},"相册":{"icon":"fa-solid fa-image","path":"/masonry/"},"档案":{"path":"/archives","icon":"fa-regular fa-archive"},"友商":{"path":"/links","icon":"fa-solid fa-link"}}},"article_date_format":"auto","excerpt_length":100,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
-    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
-    window.data = {"masonry":true};
+<script>
+    // Carry the previous theme preference over to Valaxy on first visit.
+    try {
+      const saved = JSON.parse(localStorage.getItem('IYUTONG-THEME-STATUS') || '{}')
+      if (!localStorage.getItem('vueuse-color-scheme') && typeof saved.isDark === 'boolean') {
+        localStorage.setItem('vueuse-color-scheme', saved.isDark ? 'dark' : 'light')
+        document.documentElement.classList.toggle('dark', saved.isDark)
+      }
+    } catch {}
   </script>
-    
-    <!--- Fontawesome Part-->
-    
-<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+  <style>
+    #preloader { display: none; }
 
-    
-<link rel="stylesheet" href="/fontawesome/brands.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/solid.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/regular.min.css">
-
-    
-    
-    
-    
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-
-
-<body>
-	<div class="progress-bar-container">
-	
-	<span class="scroll-progress-bar"></span>
-	
-
-	
-	<span class="pjax-progress-bar"></span>
-	<!--        <span class="swup-progress-icon">-->
-	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
-	<!--        </span>-->
-	
-</div>
-
-<style>
-    :root {
-        --preloader-background-color: #fff;
-        --preloader-text-color: #000;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --preloader-background-color: #202124;
-            --preloader-text-color: #fff;
-        }
-    }
-
-    @media (prefers-color-scheme: light) {
-        :root {
-            --preloader-background-color: #fff;
-            --preloader-text-color: #000;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .ml13 {
-            font-size: 2.6rem !important; /* Adjust this value as needed */
-        }
-    }
-
-    .preloader {
+    @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      #preloader {
+        --sky: #f2f6fb;
+        --haze: #dceafa;
+        --peak: #4271ab;
+        --snow: #fff;
+        --sun: #ec9b50;
+        --loader-ease: cubic-bezier(.22,.78,.24,1);
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        z-index: 10000;
+        pointer-events: none;
+        animation: loader-show .12s ease-out .2s backwards;
         display: flex;
         flex-direction: column;
-        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
         align-items: center;
         justify-content: center;
-        position: fixed;
-        padding: 12px;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh; /* 'h-screen' is 100% of the viewport height */
-        background-color: var(--preloader-background-color);
-        z-index: 1100; /* 'z-[1100]' sets the z-index */
-        transition: opacity 0.2s ease-in-out;
-    }
-
-    .ml13 {
-        font-size: 3.2rem;
-        /* text-transform: uppercase; */
-        color: var(--preloader-text-color);
-        letter-spacing: -1px;
-        font-weight: 500;
-        font-family: 'Chillax-Variable', sans-serif;
+        gap: 1.5rem;
+        color: #1d2d44;
+        background: var(--sky);
+        font: 600 clamp(1.6rem, 7.5vw, 2.75rem)/1.25 system-ui, "Microsoft YaHei", sans-serif;
+        letter-spacing: .045em;
         text-align: center;
-    }
-
-    .ml13 .word {
-        display: inline-flex;
-        flex-wrap: wrap;
-        white-space: nowrap;
-    }
-
-    .ml13 .letter {
+      }
+      #preloader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        /* Fade out inside the layer so scaling never exposes a hard edge. */
+        background: radial-gradient(ellipse closest-side at 50% 42%, var(--haze), transparent 98%);
+        transform-origin: 50% 42%;
+        animation: loader-glow .7s ease-out both;
+      }
+      .dark #preloader {
+        --sky: #111c2e;
+        --haze: #213759;
+        --peak: #8babdc;
+        --snow: #e3efff;
+        --sun: #ffe2ae;
+        color: #edf3ff;
+      }
+      #preloader svg { width: 2.6em; height: 1.3em; color: var(--peak); }
+      #preloader .loader-far {
+        --from-x: -6px;
+        fill: color-mix(in srgb, currentColor 42%, var(--haze));
+        animation: loader-rise .48s var(--loader-ease) both;
+      }
+      #preloader .loader-near {
+        --from-x: 6px;
+        animation: loader-rise .5s var(--loader-ease) 70ms both;
+      }
+      #preloader .loader-sun {
+        animation: loader-rise .58s var(--loader-ease) .14s both,
+                   loader-sun 2.8s ease-in-out .72s infinite alternate backwards;
+      }
+      #preloader .loader-sun circle:first-child, #preloader .loader-water {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      #preloader .loader-sun circle:first-child { animation: loader-glow .48s ease-out .25s both; }
+      #preloader .loader-water { animation: loader-spread .42s var(--loader-ease) .25s both; }
+      #preloader div:empty::before { content: "正在加载"; }
+      #preloader div:empty::before, #preloader span {
         display: inline-block;
-        line-height: 1em;
+        white-space: pre;
+        animation: loader-enter .4s var(--loader-ease) both;
+        animation-delay: calc(100ms + min(var(--i, 0) * 32ms, 200ms));
+      }
+      #preloader i {
+        width: 3.5em;
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        color: var(--peak);
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        animation: loader-spread .44s var(--loader-ease) .32s both;
+      }
+      #preloader i::after {
+        content: "";
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: currentColor;
+        animation: loader-glide 1.1s ease-in-out .54s infinite alternate;
+      }
     }
-</style>
-
-<div class="preloader">
-    <h2 class="ml13">
-        梔锿的个人博客
-    </h2>
-    <script>
-        var textWrapper = document.querySelector('.ml13');
-        // Split text into words
-        var words = textWrapper.textContent.trim().split(' ');
-
-        // Clear the existing content
-        textWrapper.innerHTML = '';
-
-        // Wrap each word and its letters in spans
-        words.forEach(function(word) {
-            var wordSpan = document.createElement('span');
-            wordSpan.classList.add('word');
-            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
-            textWrapper.appendChild(wordSpan);
-            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
-        });
-
-        var animation = anime.timeline({ loop: true })
-            .add({
-                targets: '.ml13 .letter',
-                translateY: [20, 0],
-                translateZ: 0,
-                opacity: [0, 1],
-                filter: ['blur(5px)', 'blur(0px)'],
-                easing: "easeOutExpo",
-                duration: 1200,
-                delay: (el, i) => 300 + 20 * i,
-            })
-            .add({
-                targets: '.ml13 .letter',
-                translateY: [0, -20],
-                opacity: [1, 0],
-                filter: ['blur(0px)', 'blur(5px)'],
-                easing: "easeInExpo",
-                duration: 1000,
-                delay: (el, i) => 15 * i,
-                complete: function() {
-                    hidePreloader();
-                }
-            }, '-=700');
-
-
-        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
-
-        // If the theme status is not found in local storage, check the preferred color scheme
-        if (themeStatus === undefined || themeStatus === null) {
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                themeStatus = 'dark';
-            } else {
-                themeStatus = 'light';
-            }
+    @keyframes loader-glow { from { opacity: 0; transform: scale(.6); } }
+    @keyframes loader-rise { from { opacity: 0; translate: var(--from-x, 0) 30px; } }
+    @keyframes loader-spread { from { opacity: 0; transform: scaleX(0); } }
+    @keyframes loader-sun { from { transform: translate(-3px, 7px); } to { transform: translate(3px, -3px); } }
+    @keyframes loader-enter { from { opacity: 0; transform: translateY(.35em); } }
+    @keyframes loader-glide { to { transform: translateX(150%); } }
+    @keyframes loader-show { from { opacity: 0; } }
+  </style>
+  <script type="module" crossorigin src="/assets/index.C7UklDVd.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="/assets/post.Delzobcg.js">
+<link rel="modulepreload" crossorigin href="/assets/Adobe全家桶安装与激活.WSDm9Hjs.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.DNEaQJlT.js">
+<link rel="modulepreload" crossorigin href="/assets/PostArt.wfiH32zw.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adobe全家桶安装与激活 - 梔锿的个人博客</title>
+<meta name="description" content="在 Windows 上安装 Creative Cloud 和所需的 Adobe 应用，设置安装位置、检查账号授权。保留旧版 GenP 截图，说明版本差异和补丁风险。">
+<meta property="og:description" content="在 Windows 上安装 Creative Cloud 和所需的 Adobe 应用，设置安装位置、检查账号授权。保留旧版 GenP 截图，说明版本差异和补丁风险。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:locale:alternate" content>
+<meta property="og:site_name" content="梔锿的个人博客">
+<meta property="og:title" content="Adobe全家桶安装与激活">
+<meta property="og:image" content="https://www.iyutong.cn/images/adobe/yt11.webp">
+<meta property="og:image:alt" content="Adobe全家桶安装与激活">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.iyutong.cn/posts/36c5e170/">
+<meta name="generator" content="Valaxy 1.7.1">
+<link rel="alternate" type="application/rss+xml" title="梔锿的个人博客" href="https://www.iyutong.cn/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="梔锿的个人博客" href="https://www.iyutong.cn/atom.xml">
+<link rel="canonical" href="https://www.iyutong.cn/posts/36c5e170/">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1388">
+</head>
+<body>
+  <div id="preloader" role="status" aria-label="正在加载">
+    <svg viewBox="0 0 120 60" aria-hidden="true">
+      <clipPath id="loader-horizon"><rect width="120" height="49"/></clipPath>
+      <g clip-path="url(#loader-horizon)">
+        <g class="loader-sun" fill="var(--sun)">
+          <circle cx="77" cy="22" r="19" opacity=".14"/>
+          <circle cx="77" cy="22" r="12"/>
+        </g>
+        <path class="loader-far" fill="currentColor" d="M2 49 35 15 52 31 63 22 85 42 98 34 118 49Z"/>
+        <g class="loader-near">
+          <path fill="currentColor" d="M2 49 22 36 30 40 52 20 76 41 88 33 118 49Z"/>
+          <path fill="var(--snow)" d="M40 31 52 20 65 31.4 54 27 50 30 48 27Z"/>
+        </g>
+      </g>
+      <path class="loader-water" stroke="currentColor" stroke-linecap="round" stroke-width="2" opacity=".6" d="M24 54h35m8 0h26m-53 5h38"/>
+    </svg>
+    <div><span style="--i:0">梔</span><span style="--i:1">锿</span><span style="--i:2">的</span><span style="--i:3">个</span><span style="--i:4">人</span><span style="--i:5">博</span><span style="--i:6">客</span></div>
+    <i aria-hidden="true"></i>
+  </div>
+  <link rel="stylesheet" crossorigin href="/assets/style.BKGHR5kC.css">
+  <script>
+    // The preceding stylesheets have settled. Watch for the first rendered
+    // page, whether it comes from static HTML or the development server.
+    {
+      const loader = document.getElementById('preloader')
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('#page-content > *')) return
+        observer.disconnect()
+        const opacity = Number(getComputedStyle(loader).opacity)
+        if (!opacity || !loader.getClientRects().length || !loader.animate || !loader.getAnimations) {
+          loader.remove()
+          return
         }
 
-        // Now you can use the themeStatus variable in your code
-        if (themeStatus) {
-            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
-            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
-        } else {
-            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
-            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        // Let the title recede before the text underneath becomes prominent.
+        const animations = loader.getAnimations({ subtree: true })
+        const fade = loader.animate([{ opacity }, { opacity: 0 }], {
+          duration: 420 * opacity, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
+        })
+        fade.onfinish = fade.oncancel = () => loader.remove()
+
+        // Mirror the stagger from its current position, even mid-intro.
+        let elapsed = 0
+        const intro = []
+        for (const animation of animations) {
+          if (animation.animationName === 'loader-show') continue
+          const { endTime } = animation.effect.getComputedTiming()
+          if (endTime === Infinity) {
+            animation.pause()
+            continue
+          }
+          elapsed = Math.max(elapsed, Math.min(animation.currentTime, endTime))
+          intro.push({ animation, endTime })
         }
-
-        window.addEventListener('load', function () {
-            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
-        });
-
-        function hidePreloader() {
-            var preloader = document.querySelector('.preloader');
-            preloader.style.opacity = '0';
-            setTimeout(function () {
-                preloader.style.display = 'none';
-            }, 200);
+        for (const { animation, endTime } of intro) {
+          // Restart on the same frame as the fade, even after a long task.
+          animation.cancel()
+          animation.effect.updateTiming({ direction: 'reverse', delay: elapsed - endTime })
+          animation.playbackRate = 2.2
+          animation.play()
         }
-    </script>
-</div>
-
-<main class="page-container" id="swup">
-
-	
-
-	<div class="main-content-container flex flex-col justify-between min-h-dvh">
-		<div class="main-content-header">
-			<header class="navbar-container px-6 md:px-12">
-    <div class="navbar-content transition-navbar ">
-        <div class="left">
-            
-                <a class="logo-image h-8 w-8 sm:w-10 sm:h-10 mr-3" href="/">
-                    <img src="/images/iyutongy.webp" class="w-full h-full rounded-xs">
-                </a>
-            
-            <a class="logo-title" href="/">
-                
-                梔锿的个人博客
-                
-            </a>
-        </div>
-
-        <div class="right">
-            <!-- PC -->
-            <div class="desktop">
-                <ul class="navbar-list">
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/"
-                                        >
-                                    <i class="fa-regular fa-house fa-fw"></i>
-                                    首页
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/tags"
-                                        >
-                                    <i class="fa-regular fa-tags fa-fw"></i>
-                                    标签
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/categories"
-                                        >
-                                    <i class="fa-regular fa-folder fa-fw"></i>
-                                    分类
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/masonry/"
-                                        >
-                                    <i class="fa-solid fa-image fa-fw"></i>
-                                    相册
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/archives"
-                                        >
-                                    <i class="fa-regular fa-archive fa-fw"></i>
-                                    档案
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/links"
-                                        >
-                                    <i class="fa-solid fa-link fa-fw"></i>
-                                    友商
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                    
-                        <li class="navbar-item search search-popup-trigger">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </li>
-                    
-                </ul>
-            </div>
-            <!-- Mobile -->
-            <div class="mobile">
-                
-                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                
-                <div class="icon-item navbar-bar">
-                    <div class="navbar-bar-middle"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile sheet -->
-    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
-        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/"
-                        >
-                            <span>
-                                首页
-                            </span>
-                            
-                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/tags"
-                        >
-                            <span>
-                                标签
-                            </span>
-                            
-                                <i class="fa-regular fa-tags fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/categories"
-                        >
-                            <span>
-                                分类
-                            </span>
-                            
-                                <i class="fa-regular fa-folder fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/masonry/"
-                        >
-                            <span>
-                                相册
-                            </span>
-                            
-                                <i class="fa-solid fa-image fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/archives"
-                        >
-                            <span>
-                                档案
-                            </span>
-                            
-                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/links"
-                        >
-                            <span>
-                                友商
-                            </span>
-                            
-                                <i class="fa-solid fa-link fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-
-            
-            
-                
-                    
-                    
-                    
-                    
-                    
-            
-        </ul>
-
-        <div class="statistics flex justify-around my-2.5">
-    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">28</div>
-        <div class="label text-third-text-color text-sm">标签</div>
-    </a>
-    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
-        <div class="label text-third-text-color text-sm">分类</div>
-    </a>
-    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">11</div>
-        <div class="label text-third-text-color text-sm">文章</div>
-    </a>
-</div>
-    </div>
-
-    <div class="window-mask"></div>
-
-</header>
-
-
-		</div>
-
-		<div class="main-content-body transition-fade-up">
-			
-
-			<div class="main-content">
-				<div class="post-page-container flex relative justify-between box-border w-full h-full">
-	<div class="article-content-container">
-
-		<div class="article-title relative w-full">
-			
-			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">Adobe全家桶安装与激活</h1>
-			</div>
-			
-		</div>
-
-		
-		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
-			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
-				<img src="/images/iyutongf.webp">
-			</div>
-			<div class="info flex flex-col justify-between">
-				<div class="author flex items-center">
-					<span class="name text-default-text-color text-lg font-semibold">梔锿-iyutong-雨桐</span>
-					
-					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv2</span>
-					
-				</div>
-				<div class="meta-info">
-					<div class="article-meta-info">
-    <span class="article-date article-meta-item">
-        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
-        <span class="desktop">2024-09-28 22:30:42</span>
-        <span class="mobile">2024-09-28 22:30:42</span>
-        <span class="hover-info">创建</span>
-    </span>
-    
-        <span class="article-date article-meta-item">
-            <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-01-28 20:37:25</span>
-            <span class="mobile">2026-01-28 20:37:25</span>
-            <span class="hover-info">更新</span>
-        </span>
-    
-
-    
-        <span class="article-categories article-meta-item">
-            <i class="fa-regular fa-folders"></i>&nbsp;
-            <ul>
-                
-                
-                    
-                        
-                        <li>
-                            <a href="/categories/%E6%95%99%E7%A8%8B/">教程</a>&nbsp;
-                        </li>
-                    
-                    
-                
-            </ul>
-        </span>
-    
-    
-        <span class="article-tags article-meta-item">
-            <i class="fa-regular fa-tags"></i>&nbsp;
-            <ul>
-                
-                    <li>
-                        <a href="/tags/%E6%95%99%E7%A8%8B/">教程</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/%E7%A0%B4%E8%A7%A3/">破解</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/%E6%BF%80%E6%B4%BB/">激活</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/Adobe/">Adobe</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/PS/">PS</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/AE/">AE</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/PR/">PR</a>&nbsp;
-                    </li>
-                
-            </ul>
-        </span>
-    
-
-    
-    
-        <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.1k 字</span>
-        </span>
-    
-    
-        <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>4 分钟</span>
-        </span>
-    
-    
-        <span class="article-pv article-meta-item">
-            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
-        </span>
-    
-</div>
-
-				</div>
-			</div>
-		</div>
-		
-
-		
-		<div class="article-expire mt-4 mx-2 sm:mx-6 md:mx-8 note p-4 rounded-lg red icon hidden" id="expiration-container">
-			<i class="expire-icon fa-solid fa-timer mr-0.5 text-red-600 dark:text-red-400"></i>
-			<span class="expire-label text-red-600 dark:text-red-400 " id="expiration-date">这篇文章最后更新于 some 天前，内容可能已经过时。</span>
-		</div>
-
-		<script data-swup-reload-script>
-			function updateExpirationDate() {
-				try {
-					const expiredDate = new Date("Tue Feb 24 2026 21:37:25 GMT+0800 (China Standard Time)");
-					const updatedDate = new Date("Wed Jan 28 2026 20:37:25 GMT+0800");
-					const now = new Date();
-					const expirationValue = document.getElementById("expiration-date");
-					const expirationContainer = document.getElementById("expiration-container");
-					let daysAgo = Math.floor((now - updatedDate) / (1000 * 60 * 60 * 24));
-					if (expiredDate < now) {
-						expirationContainer.classList.remove("hidden");
-						// console.log(daysAgo)
-						expirationValue.innerHTML = expirationValue.innerHTML.replace("some", daysAgo);
-					}
-				} catch (e) {}
-			}
-			document.addEventListener("DOMContentLoaded", function() {
-				updateExpirationDate();
-			});
-			try {
-				swup.hooks.on("page:view", updateExpirationDate)
-			} catch (e) {}
-		</script>
-		
-
-
-		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>以同步更新破解补丁到最新版本3.7.1</p>
-<h2 id="一、介绍"><a   href="#一、介绍"  class="headerlink" title="一、介绍"></a>一、介绍</h2><p>Adobe全家桶是一款由Adobe推出的综合性设计工具套件，包括Photoshop、Illustrator、InDesign、After Effects等多个软件，覆盖了平面设计、插画设计、排版设计、影视后期制作等多个领域。<br>Adobe官方网站:<a   href="/go/?url=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NuLw==" >https://www.adobe.com/cn/</a><br>本文章带你安装Adobe全家桶最新版并破解激活.</p>
-<h2 id="二、文件准备与下载"><a   href="#二、文件准备与下载"  class="headerlink" title="二、文件准备与下载"></a>二、文件准备与下载</h2><p>总共需要准备两个软件分别是 <code>Adobe Creative Cloud</code> 与 <code>GenP Universal Patch</code> . </p>
-
-  <div class="note p-4 mb-4 rounded-small markdown-body warning">
-    <p>下载安装前建议关闭杀毒软件,以防止杀毒软件拦截文件,造成无法运行. </p>
-
-  </div>
-
-<h3 id="1-Adobe-Creative-Cloud"><a   href="#1-Adobe-Creative-Cloud"  class="headerlink" title="1.Adobe Creative Cloud"></a>1.Adobe Creative Cloud</h3><p><code>Adobe Creative Cloud</code> ,Adobe 创意工具 ,可以理解为是官方提供的一个Adobe全家桶软件管理程序，用来下载与更新Adobe全家桶的工具.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt11.webp"
-                      alt="官网"
-                ><figcaption>官网</figcaption></figure></p>
-<a class="button regular" href='/download/?id=aHR0cHM6Ly9peXV0b25nMTMxNC5sYW56b3ViLmNvbS9pcDV4RjJvbHpkNmg=' title='本地下载'><i class='fa-solid fa-download'></i> 本地下载</a>
-<a class="button regular" href='/go/?url=aHR0cHM6Ly9jcmVhdGl2ZWNsb3VkLmFkb2JlLmNvbS9hcHBzL2Rvd25sb2FkL2NyZWF0aXZlLWNsb3Vk' title='官网下载'><i class='fa-solid fa-download'></i> 官网下载</a>
-<h3 id="2-GenP-Universal-Patch"><a   href="#2-GenP-Universal-Patch"  class="headerlink" title="2.GenP Universal Patch"></a>2.GenP Universal Patch</h3><p><code>GenP Universal Patch</code> ,Adobe 通用补丁 ,用来破解Adobe全家桶的工具 ,支持Adobe CC2019-最新版.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt12.webp"
-                      alt="Genp"
-                ><figcaption>Genp</figcaption></figure></p>
-<a class="button regular" href='/download/?id=aHR0cHM6Ly9peXV0b25nMTMxNC5sYW56b3ViLmNvbS9pbUdhSzNoODNvYWI=' title='本地下载（中文版）'><i class='fa-solid fa-download'></i> 本地下载（中文版）</a>
-<a class="button regular" href='/go/?url=aHR0cHM6Ly9nZW4ucGFyYW1vcmUuc3U=' title='官网下载'><i class='fa-solid fa-download'></i> 官网下载</a>
-<h2 id="三、Adobe-Creative-Cloud-安装与破解"><a   href="#三、Adobe-Creative-Cloud-安装与破解"  class="headerlink" title="三、Adobe Creative Cloud 安装与破解"></a>三、Adobe Creative Cloud 安装与破解</h2><h3 id="1-安装"><a   href="#1-安装"  class="headerlink" title="1.安装"></a>1.安装</h3><p>运行<a   href="#1-Adobe-Creative-Cloud" >步骤二</a>下载的Adobe Creative Cloud 的安装程序 <code>Creative_Cloud_Set-Up.exe</code><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt14.webp"
-                      alt="Adobe Creative Cloud"
-                ><figcaption>Adobe Creative Cloud</figcaption></figure><br>单击 <code>继续</code> 打开登录页面,登录Adobe账号,进行身份验证.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt15.webp"
-                      alt="登录账号"
-                ><figcaption>登录账号</figcaption></figure><br>如果没有请用邮箱注册一个账号.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt19.webp"
-                      alt="注册账号"
-                ><figcaption>注册账号</figcaption></figure><br>如果登录或注册界面无法加载请更换网络或科学上网试试.  </p>
-
-  <div class="note p-4 mb-4 rounded-small markdown-body warning">
-    <p>如果登录账号与注册账号都不会,那像你这样 <code>左脑缺失指令集</code> <code>右脑缺失运行库</code> 的人,还是不要玩电脑了.) </p>
-
-  </div>
-
-<p>登录完成以后返回软件安装程序<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt20.webp"
-                      alt="登录成功"
-                ><figcaption>登录成功</figcaption></figure><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt16.webp"
-                      alt="安装"
-                ><figcaption>安装</figcaption></figure><br>取消勾选 <code>安装 Adobe Genuine Service (AGs)....</code> 选项,单击 <code>开始安装</code> 按键,等等安装完成即可.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt21.webp"
-                      alt="等等安装"
-                ><figcaption>等等安装</figcaption></figure><br>安装完成以后会自动打开 <code>Adobe Creative Cloud</code><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt22.webp"
-                      alt="完成"
-                ><figcaption>完成</figcaption></figure></p>
-<h3 id="2-破解"><a   href="#2-破解"  class="headerlink" title="2.破解"></a>2.破解</h3><p><code>Adobe Creative Cloud</code> 安装完成以后需要进行破解,否则可能无法正常安装软件  </p>
-<p>解压<a   href="#2-GenP-Universal-Patch" >步骤二</a>中下载的 GenP Universal Patch 压缩包文件 <code>GenP 3.4.14.1.zip</code>,若无法解压请更换解压软件.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt23.webp"
-                      alt="GenP Universal Patch"
-                ><figcaption>GenP Universal Patch</figcaption></figure><br>双击 <code>GenP-3.4.14.1.exe</code> 运行程序,弹出 <code>TrustedInstaller</code> 警告弹窗.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt24.webp"
-                      alt="提示"
-                ><figcaption>提示</figcaption></figure><br>单击 <code>是</code> 按钮打开窗口<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt1.webp"
-                      alt="运行"
-                ><figcaption>运行</figcaption></figure><br>单击 <code>Patch CC</code> 按钮,对 Adobe Creative Cloud 进行破解,等待破解完成,破解过程中,程序会自动关闭 Adobe Creative Cloud.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt2.webp"
-                      alt="破解"
-                ><figcaption>破解</figcaption></figure><br>重新打开 <code>Adobe Creative Cloud</code> 软件,此刻就已经完成了破解,可以正常安装 <code>PS</code>,<code>AE</code>,<code>PR</code> 等等软件了.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt17.webp"
-                      alt="破解完成"
-                ><figcaption>破解完成</figcaption></figure></p>
-<h2 id="四、Adobe-全家桶安装与破解"><a   href="#四、Adobe-全家桶安装与破解"  class="headerlink" title="四、Adobe 全家桶安装与破解"></a>四、Adobe 全家桶安装与破解</h2><h3 id="1-安装-1"><a   href="#1-安装-1"  class="headerlink" title="1.安装"></a>1.安装</h3><p>安装并破解完 Adobe Creative Cloud 以后就可以正常自己喜欢的 Adobe 全家桶 的软件了  </p>
-<p>打开 <code>Adobe Creative Cloud</code> 在 <code>应用程序</code> - <code>所有应用程序</code> 里面选择自己需要的软件,单击 <code>安装</code> 等等软件安装完成.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt3.webp"
-                      alt="安装"
-                ><figcaption>安装</figcaption></figure><br>安装完成以后不要忙着打开软件,需要先破解程序以后才能正常使用软件<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt5.webp"
-                      alt="下载完成"
-                ><figcaption>下载完成</figcaption></figure></p>
-<h3 id="2-破解-1"><a   href="#2-破解-1"  class="headerlink" title="2.破解"></a>2.破解</h3><p>先按照<a   href="#2-%E7%A0%B4%E8%A7%A3" >步骤三</a>前几步的方法,运行解压出的 <code>GenP Universal Patch</code> 程序.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt1.webp"
-                      alt="GenP Universal Patch"
-                ><figcaption>GenP Universal Patch</figcaption></figure><br>单击 <code>Search</code> 按钮,搜索安装的所有 Adobe 全家桶 软件,并耐心等等搜索完成.  </p>
-
-  <div class="note p-4 mb-4 rounded-small markdown-body warning">
-    <p>如果你修改了Adobe全家桶默认安装位置,请先点击 <code>Path</code> 按钮,选择安装位置. </p>
-
-  </div>
-
-<p><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt9.webp"
-                      alt="搜索"
-                ><figcaption>搜索</figcaption></figure><br>搜索完成以后,勾选需要破解的软件,然后单击 <code>Patch</code> 按钮,对程序进行破解.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt10.webp"
-                      alt="破解"
-                ><figcaption>破解</figcaption></figure><br>等等所有程序破解完成以后,就可以关闭破解程序,运行安装的 Adobe 全家桶 啦.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt13.webp"
-                      alt="完成"
-                ><figcaption>完成</figcaption></figure><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt25.webp"
-                      alt="运行"
-                ><figcaption>运行</figcaption></figure></p>
-
-  <div class="note p-4 mb-4 rounded-small markdown-body warning">
-    <p>每次更新或安装软件都需要重新破解. </p>
-
-  </div>
-
-<h2 id="五、补充"><a   href="#五、补充"  class="headerlink" title="五、补充"></a>五、补充</h2><h3 id="1-自定义安装路径"><a   href="#1-自定义安装路径"  class="headerlink" title="1.自定义安装路径"></a>1.自定义安装路径</h3><p>打开 <code>Adobe Creative Cloud</code> 软件,单击左上角的 <code>菜单</code> 按键,选择 <code>文件</code>-&gt;<code>首选项</code>.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt26.webp"
-                      alt="自定义"
-                ><figcaption>自定义</figcaption></figure><br>在打开的 <code>首选项</code> 对话框中,选择 <code>应用程序</code> 选项卡,并滑到底部.<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt27.webp"
-                      alt="首选项"
-                ><figcaption>首选项</figcaption></figure><br>单击 <code>更改位置...</code> 按钮,在弹出的 <code>选择文件夹</code> 对话框中选择你要保存的位置,单击 <code>选择文件夹</code> 按钮关闭对话框<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt29.webp"
-                      alt="选择文件夹"
-                ><figcaption>选择文件夹</figcaption></figure></p>
-<h3 id="2-Adobe-Genuine-Service-AGs"><a   href="#2-Adobe-Genuine-Service-AGs"  class="headerlink" title="2.Adobe Genuine Service (AGs)"></a>2.Adobe Genuine Service (AGs)</h3><p><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/adobe/yt28.webp"
-                      alt="AGs"
-                ><figcaption>AGs</figcaption></figure><br>不管是在安装过程中,还是在安装完成以后,如果提示 <code>安装 Adobe Genuine Service (AGs)</code> 请一定选择 <code>拒绝</code>, 不要安装 <code>AGs</code></p>
-
-		</div>
-
-		
-		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
-			<div class="article-copyright-info-container">
-    <ul>
-        <li><strong>标题:</strong> Adobe全家桶安装与激活</li>
-        <li><strong>作者:</strong> 梔锿-iyutong-雨桐</li>
-        <li><strong>创建于
-                :</strong> 2024-09-28 22:30:42</li>
-        
-            <li>
-                <strong>更新于
-                    :</strong> 2026-01-28 20:37:25
-            </li>
-        
-        <li>
-            <strong>链接:</strong> https://www.iyutong.cn/posts/36c5e170/
-        </li>
-        <li>
-            <strong>
-                版权声明:
-            </strong>
-            
-
-            
-                版权所有 &#169 梔锿-iyutong-雨桐，禁止转载。
-            
-        </li>
-    </ul>
-</div>
-
-		</div>
-		
-
-		
-		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/%E6%95%99%E7%A8%8B/">#教程</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/%E7%A0%B4%E8%A7%A3/">#破解</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/%E6%BF%80%E6%B4%BB/">#激活</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/Adobe/">#Adobe</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/PS/">#PS</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/AE/">#AE</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/PR/">#PR</a>&nbsp;
-			</li>
-			
-		</ul>
-		
-
-		
-  <div class="recommended-article px-2 sm:px-6 md:px-8">
-   <div class="recommended-desktop">
-    <div class="recommended-article-header text-xl md:text-3xl font-bold mt-10">
-     <i aria-hidden="true"></i><span>推荐阅读</span>
-    </div>
-    <div class="recommended-article-group"><a class="recommended-article-item" href="/posts/7b9ea450/" title="达芬奇专业版安装与激活" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="达芬奇专业版安装与激活" class="!max-w-none">
-  <span class="title">达芬奇专业版安装与激活</span>
-</a><a class="recommended-article-item" href="/posts/d4a94f0f/" title="Office全家桶安装与激活" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="Office全家桶安装与激活" class="!max-w-none">
-  <span class="title">Office全家桶安装与激活</span>
-</a><a class="recommended-article-item" href="/posts/4fc161a6/" title="学习通插件安装与使用" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="学习通插件安装与使用" class="!max-w-none">
-  <span class="title">学习通插件安装与使用</span>
-</a></div>
-   </div>
-   <div class="recommended-mobile">
-   <div class="recommended-article-header text-xl md:text-3xl font-bold mt-10">
-     <i aria-hidden="true"></i><span>推荐阅读</span>
-   </div>
-   <div class="recommended-article-group"><a class="recommended-article-item" href="/posts/7b9ea450/" title="达芬奇专业版安装与激活" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="达芬奇专业版安装与激活" class="!max-w-none">
-  <span class="title">达芬奇专业版安装与激活</span>
-</a><a class="recommended-article-item" href="/posts/d4a94f0f/" title="Office全家桶安装与激活" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="Office全家桶安装与激活" class="!max-w-none">
-  <span class="title">Office全家桶安装与激活</span>
-</a></div>
-   </div>
-  </div>
-
-		
-		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
-			
-			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="prev" rel="prev" href="/posts/d4a94f0f/">
-					<span class="left arrow-icon flex justify-center items-center">
-						<i class="fa-solid fa-chevron-left"></i>
-					</span>
-					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">Office全家桶安装与激活</span>
-						<span class="post-nav-item">上一篇</span>
-					</span>
-				</a>
-			</div>
-			
-			
-			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="next" rel="next" href="/posts/7c7ddbb7/">
-					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">自动登录校园网EXE成品软件</span>
-						<span class="post-nav-item">下一篇</span>
-					</span>
-					<span class="right arrow-icon flex justify-center items-center">
-						<i class="fa-solid fa-chevron-right"></i>
-					</span>
-				</a>
-			</div>
-			
-		</div>
-		
-
-
-		
-		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
-			<div class="comments-container mt-10 w-full ">
-    <div id="comment-anchor" class="w-full h-2.5"></div>
-    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
-        评论
-    </div>
-    
-
-        
-            
-    <div id="waline"></div>
-    <script type="module" data-swup-reload-script>
-      import { init } from '/js/libs/waline.js';
-
-      function loadWaline() {
-        init({
-          el: '#waline',
-          serverURL: 'https://pl.blog.iyutong.cn',
-          dark: 'body[class~="dark-mode"]',
-          reaction: true,
-          requiredMeta: ['nick', 'mail'],
-          emoji: [],
-                    lang: 'zh-CN',
-          login: 'force',
-        });
-      }
-
-      if (typeof swup !== 'undefined') {
-        loadWaline();
-      } else {
-        window.addEventListener('DOMContentLoaded', loadWaline);
-      }
-    </script>
-
-
-
-        
-    
-</div>
-
-		</div>
-		
-	</div>
-
-	
-	<div class="toc-content-container">
-		<div class="post-toc-wrap">
-	<div class="post-toc">
-		<div class="toc-title">目录</div>
-		<div class="page-title">Adobe全家桶安装与激活</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%8B%E7%BB%8D"><span class="nav-text">一、介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%96%87%E4%BB%B6%E5%87%86%E5%A4%87%E4%B8%8E%E4%B8%8B%E8%BD%BD"><span class="nav-text">二、文件准备与下载</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Adobe-Creative-Cloud"><span class="nav-text">1.Adobe Creative Cloud</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-GenP-Universal-Patch"><span class="nav-text">2.GenP Universal Patch</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81Adobe-Creative-Cloud-%E5%AE%89%E8%A3%85%E4%B8%8E%E7%A0%B4%E8%A7%A3"><span class="nav-text">三、Adobe Creative Cloud 安装与破解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85"><span class="nav-text">1.安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%A0%B4%E8%A7%A3"><span class="nav-text">2.破解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Adobe-%E5%85%A8%E5%AE%B6%E6%A1%B6%E5%AE%89%E8%A3%85%E4%B8%8E%E7%A0%B4%E8%A7%A3"><span class="nav-text">四、Adobe 全家桶安装与破解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85-1"><span class="nav-text">1.安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E7%A0%B4%E8%A7%A3-1"><span class="nav-text">2.破解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%A1%A5%E5%85%85"><span class="nav-text">五、补充</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%89%E8%A3%85%E8%B7%AF%E5%BE%84"><span class="nav-text">1.自定义安装路径</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Adobe-Genuine-Service-AGs"><span class="nav-text">2.Adobe Genuine Service (AGs)</span></a></li></ol></li></ol>
-
-	</div>
-</div>
-	</div>
-	
-</div>
-			</div>
-
-			
-		</div>
-
-		<div class="main-content-footer">
-			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
-    <div class="info-container py-3 text-center">
-        
-        <div class="text-center">
-            &copy;
-            
-              <span>2022</span>
-              -
-            
-            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">梔锿-iyutong-雨桐</a>
-            
-                
-                <p class="post-count space-x-0.5">
-                    <span>
-                        共撰写了 11 篇文章
-                    </span>
-                    
-                        <span>
-                            共 9.3k 字
-                        </span>
-                    
-                </p>
-            
-        </div>
-        
-            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
-            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
-                
-                    <span id="busuanzi_container_site_uv" class="lg:!block">
-                        <span class="text-sm">访问人数</span>
-                        <span id="busuanzi_value_site_uv"></span>
-                    </span>
-                
-                
-                    <span id="busuanzi_container_site_pv" class="lg:!block">
-                        <span class="text-sm">总访问量</span>
-                        <span id="busuanzi_value_site_pv"></span>
-                    </span>
-                
-            </div>
-        
-        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
-            <span class="lg:block text-sm">梔锿-iyutong-雨桐</span>
-            <span class="text-sm lg:block">永远相信美好的事情即将到来</span>
-        </div>
-
-            <div class="icp-info my-1">
-                <a href="https://beian.mps.gov.cn/#/query/webSearch?code=37012402000285" target="_blank" rel="nofollow">
-                    <img style="display: inline-block;width: 16px;height: 16px;background-size: cover;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAoCAYAAACWwljjAAAFQklEQVRYw+3Wa1BUdRjH8SOpMeg4WhZGpDIxiaaTeUFgWrxE4AVRQJGlRRAVIV1JkbgMgQLi5AVBQSVLSp0xlEAUKBEEFZCrCstll8UV2AV2YbmoGCrYv31+R95UL5pmmtamZ+bz6rz5nvOc/5zDcX9jGLs/iTxuyvIlWYkRFeTHA2HVRFtzfhthTG5KuH96/vUgNlC4mMgyw1NJit/aAXLKazYje9xtIMZ/OZz50gW+9hcNkvoLEemEPbnrSP47QYwxQ5Ifv54RqzcXwFFvSyjaOhfavN8F7Y5ZcC/HH9JOB4LNa9Zw5YA76OZV8vIGMdZtSp7cDrtOnOavYiQhTAiPwi1AMtIQaqyngsxpBtw2GAGDKfaQmpUAa6xc4Vfp4UtEdzAMycsT9JQ1Tyctl/2eEkuTlYysF/rCUNxMqDEzgTqzSXBnpgnIHCzgjvEEuD52DLBr3rA1MAaWmNtB582wdtIljZ9G9D+IPU6aTxIPBjHCcXvg3CEh9K2fDLWvjIH6D6fwTIyheuwEqLUyhzLOALq8pkN+bgRw3HY4FBsMzxojZxP9DequLjAlQwVrbpIjhyIY4UYGQ/buhdBqPxlk3Gion2IMDQIz3kJe/ZS34I7uHkmD7VSQVgYDNyIAwsNCgfXGXoOBPjP9DKrOCAogA2etGTmTHAMcFwFZye7wS5QlVHGjoEw4A2qPCUBZ6AzNcQ5Q/YYRdO+YB1U3dsDwypLio4FJ3ECryIzWz6Cm3NgTRHN8HiPF6eHAGSbAdh8feFZkB7krzaHE9h2o85sDsiAbkIsXQMN+e2CtGyF0kzdwXCgU5++D/ouLQFV4OEU/g2Q/iNuIPNaKkQflAWBqexxGjhLDVUcL6IwSQN3SGVChe6FJg9dckCx6D1QBliDZLIAxo7eA8eyv4KE0BJqTrHkZvnL9DJKn+Twmt0NsGGHZy2Dn3kQYfsQ53Hh4/r4RNGz8AIpdzKEuaAF0RC2E57MmQgE3ATjuM/CPiANW7AqSfQJQ5vk362eQKmd3JrmXsoSRocpNIMnbB9zbceDIWUPmuHFQNMkISqa9DpUvNK6YDpW2s8DfwBK48WFQnhMCgzUBoLy0BrRVe5P0NWjPLdKUsJiR1tR1wGp8IeZwMgx/SrgRvjxuAziNcwLvyathLOcJHLflhRDYGRYFrNET2rJ5yvPLoas0tOj/oL8UpC4JHyTSU+6MNCS4gvKoAB5WiKG+MAQSg0WwLXQ/ZJ3xhao0FxB5hYCbUwAEfhEF3Td8QP2dAOQnPwFlxgrolUVq9TPoaX+ZB2nLc2Gk6awj1MU78HZZwJMid2Byb550JQwVO0NfxlJgdz14vWKeRAiK6DlQF28PLZdcoLNcBIO92bb6GTQ8Q/13RURT6tlH2gvXMlITLYD6uI+gp2ozdF0VQXumM6ivCqGvahM8kPiDItkeGo8tB025GFQ3xFrSr06zI3/4yde7oN7m0sWk5eKWDqK5JWJQvAHac9ygq3Adr9gTNNc3QG85rzPfHe5/7wDtPwuhp/Zz6CjyhaZzwi6ivfetHdH/oP77+3PJQOsuRnqkQdCa4wWqyx6gyecpL64GTaEX7ycXUJz4GJp1B4O0X/Hg0Xp1tFV+8Ei1k6c5coHofxBrrzQinbKYo0SVJ+wn6iurGHlY5gY911aDJnMFaHXXiDp9GQyvtKfUA9QFTtBZ7gPdit0tpFd9OpwwFmlA9D/o9yNLDpxIKmI8PMnNSNtviCLVpYTITzrXEGWaq4qos0WgOPdpCenIF+eRrurjB4k0PXopYZG6gMg/D/gNBUxhAbSAmKMAAAAASUVORK5CYII=">
-                    鲁公网安备37012402000285号
-                </a>
-            </div>
-            <div class="icp-info my-1">
-                <a target="_blank" rel="nofollow" href="https://beian.miit.gov.cn/">
-                    鲁ICP备2025144242号-1
-                </a>
-            </div>
-            <div class="icp-info my-1">
-                <a href="https://icp.gov.moe/?keyword=20256525" target="_blank" rel="nofollow">
-                    萌ICP备20256525号
-                </a>
-            </div>
-
-        
-            <div>
-                博客已运行 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
-            </div>
-        
-        
-            <script data-swup-reload-script>
-                try {
-                    function odometer_init() {
-                    const elements = document.querySelectorAll('.odometer');
-                    elements.forEach(el => {
-                        new Odometer({
-                            el,
-                            format: '( ddd).dd',
-                            duration: 200
-                        });
-                    });
-                    }
-                    odometer_init();
-                } catch (error) {}
-            </script>
-        
-        
-            
-                
-        
-                
-        
-        
-    </div>  
-</footer>
-		</div>
-	</div>
-
-	
-	<div class="post-tools">
-		<div class="post-tools-container">
-	<ul class="article-tools-list">
-		<!-- TOC aside toggle -->
-		
-		<li class="right-bottom-tools page-aside-toggle">
-			<i class="fa-regular fa-outdent"></i>
-		</li>
-		
-
-		<!-- go comment -->
-		
-		<li class="go-comment">
-			<i class="fa-regular fa-comments"></i>
-		</li>
-		
-	</ul>
-</div>
-	</div>
-	
-
-	<div class="right-side-tools-container">
-		<div class="side-tools-container">
-	<ul class="hidden-tools-list">
-		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
-			<i class="fa-regular fa-magnifying-glass-plus"></i>
-		</li>
-
-		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
-			<i class="fa-regular fa-magnifying-glass-minus"></i>
-		</li>
-
-		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
-			<i class="fa-regular fa-moon"></i>
-		</li>
-
-		<!-- rss -->
-		
-
-		
-
-		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
-			<i class="fa-regular fa-arrow-down"></i>
-		</li>
-	</ul>
-
-	<ul class="visible-tools-list">
-		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
-			<i class="fa-regular fa-cog fa-spin"></i>
-		</li>
-		
-		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
-			<i class="arrow-up fas fa-arrow-up"></i>
-			<span class="percent"></span>
-		</li>
-		
-		
-	</ul>
-</div>
-	</div>
-
-	<div class="image-viewer-container">
-	<img src="">
-</div>
-
-	
-	<div class="search-pop-overlay">
-	<div class="popup search-popup">
-		<div class="search-header">
-			<span class="search-input-field-pre">
-				<i class="fa-solid fa-keyboard"></i>
-			</span>
-			<div class="search-input-container">
-				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="站内搜索您需要的内容..." spellcheck="false" type="search" class="search-input">
-			</div>
-			<span class="popup-btn-close">
-				<i class="fa-solid fa-times"></i>
-			</span>
-		</div>
-		<div id="search-result">
-			<div id="no-result">
-				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
-			</div>
-		</div>
-	</div>
-</div>
-	
-
-</main>
-
-
-
-<script src="/js/build/libs/Swup.min.js"></script>
-
-<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
-
-<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
-
-<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
-
-<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
-
-<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
-
-<script>
-    const swup = new Swup({
-        plugins: [
-            new SwupScriptsPlugin({
-                optin: true,
-            }),
-            new SwupProgressPlugin(),
-            new SwupScrollPlugin({
-                offset: 80,
-            }),
-            new SwupSlideTheme({
-                mainElement: ".main-content-body",
-            }),
-            new SwupPreloadPlugin(),
-        ],
-        containers: ["#swup"],
-    });
-</script>
-
-
-
-
-	
-<script src="/js/build/tools/imageViewer.js" type="module"></script>
-
-<script src="/js/build/utils.js" type="module"></script>
-
-<script src="/js/build/main.js" type="module"></script>
-
-<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
-
-<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
-
-<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
-
-<script src="/js/build/layouts/categoryList.js" type="module"></script>
-
-
-
-    
-<script src="/js/build/tools/localSearch.js" type="module"></script>
-
-
-
-
-    
-<script src="/js/build/tools/codeBlock.js" type="module"></script>
-
-
-
-
-    
-<script src="/js/build/layouts/lazyload.js" type="module"></script>
-
-
-
-
-    
-<script src="/js/build/tools/runtime.js"></script>
-
-    
-<script src="/js/build/libs/odometer.min.js"></script>
-
-    
-<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
-
-
-
-
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+      loader.classList.add('animated')
+    }
+  </script>
   
-<script src="/js/build/libs/Typed.min.js"></script>
-
+  <div id="app"><!--[--><!--[--><!----><!--[--><!--]--><!----><!--]--><!--[--><div id="reading-progress" class="fixed top-0 left-0 z-50 h-0.5 bg-primary" role="progressbar" aria-label="阅读进度" aria-valuenow="0" style="width:0%;display:none;"></div><div id="site" class="relative w-full"><a class="skip-to-content" href="#page-content">跳到正文</a><!----><div id="page-shell" class="relative flex min-h-dvh flex-col justify-between pt-[var(--current-navbar-height)] transition-[padding] duration-200"><div id="page-header" data-state="visible" class="fixed top-0 right-0 z-40 h-[var(--current-navbar-height)] w-full transition-[translate,height] duration-200 data-[state=hidden]:-translate-y-full"><header id="navbar" class="navbar flex h-full w-full items-center justify-center"><div data-navbar-content data-navbar-width="pages" class="relative z-30 h-full"><a href="/" class="va-link navbar-brand font-title"><!--[--><img src="/images/iyutongy.webp" width="36" height="36" alt><span class="truncate">梔锿的个人博客</span><!--]--></a><nav class="navbar-primary h-full" aria-label="主导航"><ul class="navbar-links"><!--[--><li><a href="/" class="va-link navbar-link"><!--[-->首页<!--]--></a></li><li><a href="/tags/" class="va-link navbar-link"><!--[-->标签<!--]--></a></li><li><a href="/categories/" class="va-link navbar-link"><!--[-->分类<!--]--></a></li><li><a href="/masonry/" class="va-link navbar-link"><!--[-->相册<!--]--></a></li><li><a href="/archives/" class="va-link navbar-link"><!--[-->档案<!--]--></a></li><li><a href="/links/" class="va-link navbar-link"><!--[-->友商<!--]--></a></li><!--]--></ul></nav><div class="navbar-actions"><button data-search-trigger aria-label="搜索文章" title="搜索文章 (/)" aria-keyshortcuts="/" aria-haspopup="dialog" aria-controls="local-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><span>搜索文章</span><kbd>/</kbd></button><button id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题"><i class="fa-regular fa-moon dark:hidden" aria-hidden="true"></i><i class="fa-regular fa-brightness hidden dark:inline-block" aria-hidden="true"></i></button><button id="navbar-toggle" aria-controls="navbar-drawer" aria-expanded="false" aria-label="导航"><span class="navbar-toggle-line"></span></button></div></div><nav id="navbar-drawer" data-state="closed" aria-hidden="true" inert aria-label="导航" class="absolute top-0 left-0 z-20 flex h-dvh w-full translate-x-full flex-col justify-between overflow-y-auto pt-[var(--navbar-height)] pb-5 transition-transform duration-300 data-[state=open]:translate-x-0"><ul class="flex flex-col px-4"><!--[--><li><a href="/" class="va-link flex w-full items-center justify-between"><!--[--><span>首页</span><i class="fa-regular fa-house fa-sm fa-fw"></i><!--]--></a></li><li><a href="/tags/" class="va-link flex w-full items-center justify-between"><!--[--><span>标签</span><i class="fa-regular fa-tags fa-sm fa-fw"></i><!--]--></a></li><li><a href="/categories/" class="va-link flex w-full items-center justify-between"><!--[--><span>分类</span><i class="fa-regular fa-folder fa-sm fa-fw"></i><!--]--></a></li><li><a href="/masonry/" class="va-link flex w-full items-center justify-between"><!--[--><span>相册</span><i class="fa-solid fa-image fa-sm fa-fw"></i><!--]--></a></li><li><a href="/archives/" class="va-link flex w-full items-center justify-between"><!--[--><span>档案</span><i class="fa-regular fa-archive fa-sm fa-fw"></i><!--]--></a></li><li><a href="/links/" class="va-link flex w-full items-center justify-between"><!--[--><span>友商</span><i class="fa-solid fa-link fa-sm fa-fw"></i><!--]--></a></li><!--]--></ul><div class="statistics my-2.5 flex justify-around"><!--[--><a href="/tags/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">31</div><div class="label text-sm text-rd-gray-900">标签</div></a><a href="/categories/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">6</div><div class="label text-sm text-rd-gray-900">分类</div></a><a href="/archives/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">13</div><div class="label text-sm text-rd-gray-900">文章</div></a><!--]--></div></nav></header></div><main id="page-content" tabindex="-1" class="flex w-full justify-center pb-8 sm:py-10"><!--[--><!--[--><div id="main-content" class="relative h-full max-w-content transition-[max-width,width] duration-200 data-[toc-state=open]:max-w-content-with-toc" data-toc-state="closed"><div id="article-layout" class="article-layout relative flex h-full w-full justify-between" data-toc-state="closed"><article data-glass="article" class="article mb-4 px-1 py-5 transition-[width] sm:mb-8 sm:p-0"><!--[--><!--[--><!--[--><header class="relative w-full overflow-hidden"><div class="article-title flex w-full items-center"><h1 class="min-w-0">Adobe 全家桶安装与激活</h1></div></header><div class="byline"><img src="/images/iyutongf.webp" width="44" height="44" alt=""><div class="byline-info"><div class="byline-name">梔锿 - iyutong - 雨桐<span class="author-level">Lv2</span></div><div class="article-meta"><time datetime="2024-09-28" title="发布于 2024-09-28 22:30:42"><i class="fa-regular fa-calendar-days"></i>2024-09-28</time><time datetime="2026-01-28" title="更新于 2026-01-28 20:37:25"><i class="fa-regular fa-pen"></i>更新于 2026-01-28</time><ul aria-label="分类"><li data-post-category-path><!--[--><i class="fa-regular fa-folder" aria-hidden="true"></i><!--[--><!--[--><!----><a href="/categories/%E6%95%99%E7%A8%8B/" class="">教程</a><!--]--><!--]--><!--]--></li></ul><ul class="meta-tags" aria-label="标签"><!--[--><li><a href="/tags/%E6%95%99%E7%A8%8B/" class="">#教程</a></li><li><a href="/tags/%E7%A0%B4%E8%A7%A3/" class="">#破解</a></li><li><a href="/tags/%E6%BF%80%E6%B4%BB/" class="">#激活</a></li><li><a href="/tags/Adobe/" class="">#Adobe</a></li><li><a href="/tags/PS/" class="">#PS</a></li><li><a href="/tags/AE/" class="">#AE</a></li><li><a href="/tags/PR/" class="">#PR</a></li><!--]--></ul><span><i class="fa-regular fa-file-lines"></i>1.8k 字</span><span><i class="fa-regular fa-clock"></i>6 分钟</span><span class="post-views" title="阅读量"><i class="fa-regular fa-eye"></i><span id="busuanzi_value_page_pv">—</span></span><button class="share-link hidden lg:inline-flex" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></div></div></div><nav class="article-actions lg:hidden" aria-label="阅读工具"><!----><button><i class="fa-regular fa-comments"></i>评论</button><button class="share-link" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></nav><!----><!----><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--]--><div data-post-body class="border-b border-rd-gray-alpha-400 pb-8"><!--[--><article class="markdown-body"><!--[--><!--[--><p>下载了「Adobe 全家桶」，桌面上却只有一个 Creative Cloud 图标，Photoshop 在哪儿？我第一次整理这篇教程时，把安装管理器、下载应用和激活写在了一起。实际操作时，先分清这三件事，就知道下一步该打开哪个窗口了。</p><!-- more --><h2 id="一、介绍" tabindex="-1">一、介绍 <a class="header-anchor" href="#一、介绍" aria-label="Permalink to &quot;一、介绍&quot;">​</a></h2><p>Creative Cloud 桌面应用由 Adobe 提供，用来安装、更新和打开各个创意工具。「全家桶」是大家对这批软件的俗称。修照片可以先装 Photoshop（PS），剪视频选 Premiere Pro（PR），做动效再装 After Effects（AE）。先挑一款需要的应用试通流程，省下下载时间和磁盘空间。</p><p><strong>安装</strong>把程序放进电脑，<strong>激活</strong>让应用确认当前账号是否有使用权限。可以先在 <a href="https://www.adobe.com/cn/" target="_blank" rel="noreferrer">Adobe 官方网站</a> 核对自己的订阅、试用或组织分配的应用，再按下文安装。</p><div class="warning custom-block"><p class="custom-block-title">先看版本</p><p>这是 Windows 旧版界面的记录。原文后来把补丁版本标成了 3.7.1，部分操作截图和文件名仍是 3.4.14.1。两者属于不同时间的记录，不能据此判断与当前软件兼容。通过 Adobe 账号安装的读者可以直接跳过两段「破解」记录。</p></div><h2 id="二、文件准备与下载" tabindex="-1">二、文件准备与下载 <a class="header-anchor" href="#二、文件准备与下载" aria-label="Permalink to &quot;二、文件准备与下载&quot;">​</a></h2><h3 id="1-Adobe-Creative-Cloud" tabindex="-1">1. Adobe Creative Cloud <a class="header-anchor" href="#1-Adobe-Creative-Cloud" aria-label="Permalink to &quot;1. Adobe Creative Cloud&quot;">​</a></h3><p>浏览器打开下载页，选择 Windows 版本。下载结束后，在浏览器的下载列表里点「在文件夹中显示」，找到安装文件。图中是当时的页面。</p><figure><span class="article-image"><img src="/images/adobe/yt11.webp" alt="Adobe 网站上的 Creative Cloud 桌面应用下载页" loading="lazy" decoding="async" width="2560" height="1388" srcset="/assets/previews/fb6b27939d0ca986-960.webp 960w, /images/adobe/yt11.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">Adobe 网站上的 Creative Cloud 桌面应用下载页</span></span></figure><p><a href="https://iyutong1314.lanzoub.com/ip5xF2olzd6h" class="download not-markdown" data-writing-button="" title="本地下载"><i class="fa-solid fa-download" aria-hidden="true"></i> 本地下载</a><a href="https://creativecloud.adobe.com/apps/download/creative-cloud" class="download not-markdown" data-writing-button="" title="官网下载"><i class="fa-solid fa-download" aria-hidden="true"></i> 官网下载</a></p><p>「本地下载」是原文的第三方网盘备份，文件版本和完整性未复核。优先使用右边的 Adobe 官网入口，运行前核对文件来源与发布者。</p><h3 id="2-GenP-Universal-Patch" tabindex="-1">2. GenP Universal Patch <a class="header-anchor" href="#2-GenP-Universal-Patch" aria-label="Permalink to &quot;2. GenP Universal Patch&quot;">​</a></h3><p>GenP 是原文记录的第三方补丁，会修改已安装的程序文件。安装 Creative Cloud 本身无需这个工具。</p><figure><span class="article-image"><img src="/images/adobe/yt12.webp" alt="旧文引用的 GenP 项目页面" loading="lazy" decoding="async" width="2560" height="1443" srcset="/assets/previews/15439ac2f5af376b-960.webp 960w, /images/adobe/yt12.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧文引用的 GenP 项目页面</span></span></figure><p><a href="https://iyutong1314.lanzoub.com/imGaK3h83oab" class="download not-markdown" data-writing-button="" title="本地下载（中文版）"><i class="fa-solid fa-download" aria-hidden="true"></i> 本地下载（中文版）</a><a href="https://gen.paramore.su" class="download not-markdown" data-writing-button="" title="官网下载"><i class="fa-solid fa-download" aria-hidden="true"></i> 官网下载</a></p><div class="warning custom-block"><p class="custom-block-title">这两个入口都来自旧文</p><p>这里的「官网下载」指原文所列的补丁站点，与 Adobe 官方下载页无关。链接和文件未重新验证。补丁可能请求高权限、改变程序行为或导致更新失败。遇到安全拦截时请停止运行，保持系统防护开启。</p></div><h2 id="三、Adobe-Creative-Cloud-安装与破解" tabindex="-1">三、Adobe Creative Cloud 安装与破解 <a class="header-anchor" href="#三、Adobe-Creative-Cloud-安装与破解" aria-label="Permalink to &quot;三、Adobe Creative Cloud 安装与破解&quot;">​</a></h2><h3 id="1-安装" tabindex="-1">1. 安装 <a class="header-anchor" href="#1-安装" aria-label="Permalink to &quot;1. 安装&quot;">​</a></h3><p>打开<a href="#1-Adobe-Creative-Cloud">前面下载的 Creative Cloud 安装程序</a>。旧版文件名为 <code>Creative_Cloud_Set-Up.exe</code>。在安装窗口点「继续」，浏览器会打开 Adobe 登录页。</p><figure><span class="article-image"><img src="/images/adobe/yt14.webp" alt="Creative Cloud 安装程序中的继续按钮" loading="lazy" decoding="async" width="2040" height="1200" srcset="/assets/previews/2a38e06e6268013f-960.webp 960w, /images/adobe/yt14.webp 2040w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">Creative Cloud 安装程序中的继续按钮</span></span></figure><p>输入订阅所用的邮箱。如果学校或公司分配了使用权，请用对应的工作或学校账号。没有账号时可选「创建账户」，按提示完成验证。只注册账号不会自动获得全部应用的使用权。</p><figure><span class="article-image"><img src="/images/adobe/yt15.webp" alt="浏览器里的 Adobe 账号登录页" loading="lazy" decoding="async" width="2548" height="1251" srcset="/assets/previews/3d5162a29135b42a-960.webp 960w, /images/adobe/yt15.webp 2548w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">浏览器里的 Adobe 账号登录页</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt19.webp" alt="使用邮箱创建 Adobe 账号" loading="lazy" decoding="async" width="2548" height="1251" srcset="/assets/previews/a957c2f826d7bf8a-960.webp 960w, /images/adobe/yt19.webp 2548w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">使用邮箱创建 Adobe 账号</span></span></figure><p>网页显示登录完成后，切回安装窗口。若网页一直空白，先确认浏览器能打开 Adobe 官网，检查网络连接，再重新发起登录。不要在来历不明的弹窗中输入账号和密码。</p><figure><span class="article-image"><img src="/images/adobe/yt20.webp" alt="浏览器提示已经登录，可以返回安装程序" loading="lazy" decoding="async" width="2548" height="1251" srcset="/assets/previews/b7cdce8476c0ea0f-960.webp 960w, /images/adobe/yt20.webp 2548w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">浏览器提示已经登录，可以返回安装程序</span></span></figure><p>阅读安装选项，确认后点「开始安装」。安装期间可能会出现使用偏好问题，等进度走完，再看是否出现应用列表。</p><figure><span class="article-image"><img src="/images/adobe/yt16.webp" alt="安装开始前的选项和确认按钮" loading="lazy" decoding="async" width="2040" height="1200" srcset="/assets/previews/bfc027ca1a97b20c-960.webp 960w, /images/adobe/yt16.webp 2040w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">安装开始前的选项和确认按钮</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt21.webp" alt="安装期间出现的使用偏好问题" loading="lazy" decoding="async" width="2040" height="1200" srcset="/assets/previews/e00483fdf742a772-960.webp 960w, /images/adobe/yt21.webp 2040w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">安装期间出现的使用偏好问题</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt22.webp" alt="Creative Cloud 桌面应用已经打开" loading="lazy" decoding="async" width="2040" height="1170" srcset="/assets/previews/e57499ce10175d36-960.webp 960w, /images/adobe/yt22.webp 2040w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">Creative Cloud 桌面应用已经打开</span></span></figure><p>看到这个窗口，说明管理器已经装好。想把大体积的应用装到其他盘，先看文末的<a href="#1-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%89%E8%A3%85%E8%B7%AF%E5%BE%84">自定义安装路径</a>，再继续下载。</p><h3 id="2-破解" tabindex="-1">2. 破解 <a class="header-anchor" href="#2-破解" aria-label="Permalink to &quot;2. 破解&quot;">​</a></h3><p>原文曾在这一步用 GenP 修改管理器。旧截图里的 <code>Patch CC</code> 操作会关闭 Creative Cloud，和正常安装结束后自动打开应用是两种不同的现象。补丁窗口的完成提示只能说明那次操作结束。</p><details class="details custom-block"><summary>旧版管理器补丁截图与版本差异</summary><figure><span class="article-image"><img src="/images/adobe/yt23.webp" alt="旧压缩包中使用的 GenP 版本" loading="lazy" decoding="async" width="2559" height="1164" srcset="/assets/previews/bf985e4d3abbc6d0-960.webp 960w, /images/adobe/yt23.webp 2559w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧压缩包中使用的 GenP 版本</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt24.webp" alt="第三方工具请求 TrustedInstaller 权限时的提示" loading="lazy" decoding="async" width="723" height="253"><span class="image-caption">第三方工具请求 TrustedInstaller 权限时的提示</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt1.webp" alt="旧版 GenP 管理器界面" loading="lazy" decoding="async" width="892" height="1117"><span class="image-caption">旧版 GenP 管理器界面</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt2.webp" alt="原文记录的管理器补丁结果" loading="lazy" decoding="async" width="897" height="1116"><span class="image-caption">原文记录的管理器补丁结果</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt17.webp" alt="当时重新打开的 Creative Cloud 应用列表" loading="lazy" decoding="async" width="2559" height="1378" srcset="/assets/previews/d1035008f4ab70e3-960.webp 960w, /images/adobe/yt17.webp 2559w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时重新打开的 Creative Cloud 应用列表</span></span></figure><p>截图里的权限提示来自第三方工具。遇到意外的提权请求应先取消，核对正在运行的程序和来源。</p></details><h2 id="四、Adobe-全家桶安装与破解" tabindex="-1">四、Adobe 全家桶安装与破解 <a class="header-anchor" href="#四、Adobe-全家桶安装与破解" aria-label="Permalink to &quot;四、Adobe 全家桶安装与破解&quot;">​</a></h2><h3 id="1-安装-1" tabindex="-1">1. 安装 <a class="header-anchor" href="#1-安装-1" aria-label="Permalink to &quot;1. 安装&quot;">​</a></h3><ol><li>在 Creative Cloud 中打开「应用程序」，找到「所有应用程序」或你的应用列表。以 Photoshop 为例，确认卡片上的名称和图标，再点「安装」。</li><li>等下载和安装完成。如果只看到「试用」或「购买」，先核对账号和套餐是否包含这款软件。按钮会随订阅、系统和账号类型变化，参见 <a href="https://helpx.adobe.com/cn/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-apps.html" target="_blank" rel="noreferrer">Adobe 安装说明</a>。</li></ol><figure><span class="article-image"><img src="/images/adobe/yt3.webp" alt="所有应用程序列表里的安装入口" loading="lazy" decoding="async" width="2559" height="1335" srcset="/assets/previews/eba2ece3a5f910cc-960.webp 960w, /images/adobe/yt3.webp 2559w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">所有应用程序列表里的安装入口</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt5.webp" alt="已安装的应用和打开按钮" loading="lazy" decoding="async" width="2559" height="1335" srcset="/assets/previews/c09e04cf9e491c7d-960.webp 960w, /images/adobe/yt5.webp 2559w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">已安装的应用和打开按钮</span></span></figure><ol start="3"><li>点「打开」。出现登录提示时，使用有相应授权的账号。需要手动登录时，可按 <a href="https://helpx.adobe.com/cn/download-install/apps/licensing-activation/activate-deactivate-apps/activate-adobe-app.html" target="_blank" rel="noreferrer">Adobe 激活说明</a> 在应用的「帮助」菜单中查找登录入口。</li><li>新建一个空白文件，保存到自己能找到的目录，关闭再打开。这样能确认应用可以正常启动和保存。订阅或试用的有效期仍要看账号信息。</li></ol><h3 id="2-破解-1" tabindex="-1">2. 破解 <a class="header-anchor" href="#2-破解-1" aria-label="Permalink to &quot;2. 破解&quot;">​</a></h3><p>原文第二次使用 GenP 处理的是已安装的应用，截图中记录了搜索结果、补丁日志和当时的启动画面。更新后程序文件可能变化，历史日志不能证明现在的版本适用，也无法用来判断订阅状态。</p><details class="details custom-block"><summary>查看当年的应用补丁记录</summary><figure><span class="article-image"><img src="/images/adobe/yt1.webp" alt="原文使用的 GenP 工具主窗口" loading="lazy" decoding="async" width="892" height="1117"><span class="image-caption">原文使用的 GenP 工具主窗口</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt9.webp" alt="旧版程序文件扫描结果" loading="lazy" decoding="async" width="895" height="1107"><span class="image-caption">旧版程序文件扫描结果</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt10.webp" alt="当年补丁界面显示的文件列表" loading="lazy" decoding="async" width="900" height="1110"><span class="image-caption">当年补丁界面显示的文件列表</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt13.webp" alt="旧版补丁工具的处理日志" loading="lazy" decoding="async" width="898" height="1107"><span class="image-caption">旧版补丁工具的处理日志</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt25.webp" alt="当时启动后的 Adobe 应用界面" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/cae8b13fa354ee8e-960.webp 960w, /images/adobe/yt25.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时启动后的 Adobe 应用界面</span></span></figure></details><h2 id="五、补充" tabindex="-1">五、补充 <a class="header-anchor" href="#五、补充" aria-label="Permalink to &quot;五、补充&quot;">​</a></h2><h3 id="1-自定义安装路径" tabindex="-1">1. 自定义安装路径 <a class="header-anchor" href="#1-自定义安装路径" aria-label="Permalink to &quot;1. 自定义安装路径&quot;">​</a></h3><p><strong>想换盘，最好在下载应用前改。</strong> 这项设置影响之后安装的应用。手动把已经安装好的程序文件夹剪切到别的盘，可能导致启动和更新时找不到文件。</p><p>旧版从左上角菜单进入「文件 → 首选项」。如果界面不同，可以在账号图标的菜单中找「首选项」。</p><figure><span class="article-image"><img src="/images/adobe/yt26.webp" alt="旧版文件菜单中的首选项入口" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/00f4359144a40e92-960.webp 960w, /images/adobe/yt26.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版文件菜单中的首选项入口</span></span></figure><p>选择「应用程序」，找到「安装位置」旁的「更改位置」或编辑图标。选一个有足够空间的文件夹，确认返回后检查显示的路径。不同界面的入口可对照 <a href="https://helpx.adobe.com/cn/download-install/using/change-install-location.html" target="_blank" rel="noreferrer">Adobe 安装位置说明</a>。</p><figure><span class="article-image"><img src="/images/adobe/yt27.webp" alt="首选项中的应用程序和安装位置" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/2760a6ba4009efeb-960.webp 960w, /images/adobe/yt27.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">首选项中的应用程序和安装位置</span></span></figure><figure><span class="article-image"><img src="/images/adobe/yt29.webp" alt="在文件夹选择窗口中确认目标位置" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/b06f7ecdcb58ccc3-960.webp 960w, /images/adobe/yt29.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">在文件夹选择窗口中确认目标位置</span></span></figure><h3 id="2-Adobe-Genuine-Service-AGs" tabindex="-1">2. Adobe Genuine Service (AGs) <a class="header-anchor" href="#2-Adobe-Genuine-Service-AGs" aria-label="Permalink to &quot;2. Adobe Genuine Service (AGs)&quot;">​</a></h3><figure><span class="article-image"><img src="/images/adobe/yt28.webp" alt="旧版 Creative Cloud 中的 Adobe Genuine Service 提示" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/fec502653d15c02d-960.webp 960w, /images/adobe/yt28.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版 Creative Cloud 中的 Adobe Genuine Service 提示</span></span></figure><p>Adobe Genuine Service（AGS）负责检查已安装应用的真实性。看到提示先读清是安装选项还是软件验证通知。若已经订阅却收到异常提示，先核对登录账号、安装来源和订阅状态，再按 <a href="https://helpx.adobe.com/cn/genuine/adobe-genuine-service.html" target="_blank" rel="noreferrer">Adobe 正版服务说明</a> 处理。关闭提示本身不会改变账号授权。</p><!--]--><!--[--><!--]--><!--]--><!----><!----></article><!--]--></div><!--[--><!--[--><!--[--><div class="article-credits my-8 w-full"><div data-glass="inner"><ul><li><strong>标题：</strong>Adobe 全家桶安装与激活</li><li><strong>作者：</strong>梔锿 - iyutong - 雨桐</li><li><strong>创建于：</strong>2024-09-28 22:30:42</li><li><strong>更新于：</strong>2026-01-28 20:37:25</li><li><strong>链接：</strong><a aria-current="page" href="/posts/36c5e170/" class="router-link-active router-link-exact-active">https://www.iyutong.cn/posts/36c5e170/</a></li><li><strong>版权声明：</strong>版权所有 © 梔锿 - iyutong - 雨桐，禁止转载。</li></ul></div></div><ul class="flex flex-wrap justify-center gap-2 text-sm sm:hidden"><!--[--><li><a href="/tags/%E6%95%99%E7%A8%8B/" class="">#教程</a></li><li><a href="/tags/%E7%A0%B4%E8%A7%A3/" class="">#破解</a></li><li><a href="/tags/%E6%BF%80%E6%B4%BB/" class="">#激活</a></li><li><a href="/tags/Adobe/" class="">#Adobe</a></li><li><a href="/tags/PS/" class="">#PS</a></li><li><a href="/tags/AE/" class="">#AE</a></li><li><a href="/tags/PR/" class="">#PR</a></li><!--]--></ul><section class="recommendations"><h2>推荐阅读</h2><div class="recommendation-list"><!--[--><a href="/posts/d4a94f0f/" class="" rel="bookmark"><svg class="post-art" data-motif="book" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M45 42v54q20-6 45 4 25-10 45-4V42"></path><path d="M90 44Q70 32 52 36v52q21-2 38 12 17-14 38-12V36q-18-4-38 8Z" fill="var(--lg-card-bg)"></path><path d="M90 45v54M62 50l17 4m-17 7 17 4m-17 7 10 2m29-20 17-4m-17 15 17-4m-17 15 10-3"></path><!--]--></svg><span>Office 全家桶安装与激活</span></a><a href="/posts/7b9ea450/" class="" rel="bookmark"><svg class="post-art" data-motif="photo" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M52 42l73-12q6-1 7 6l9 51q1 6-6 7l-11 2"></path><rect x="44" y="40" width="80" height="63" rx="7" fill="var(--lg-card-bg)"></rect><path d="M45 86l21-19 14 13 20-23 23 26M46 91h76"></path><circle cx="79" cy="57" r="6"></circle><!--]--></svg><span>达芬奇专业版安装与激活</span></a><a href="/posts/7c7ddbb7/" class="desktop-only" rel="bookmark"><svg class="post-art" data-motif="network" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><circle cx="90" cy="65" r="37" fill="var(--lg-card-bg)"></circle><ellipse cx="90" cy="65" rx="18" ry="37"></ellipse><path d="M55 53h70M55 77h70M90 29v72"></path><path d="M58 56C13 97 58 103 106 77s42-51 14-42" stroke-width="2.5"></path><circle cx="124" cy="66" r="5" fill="currentColor"></circle><!--]--></svg><span>自动登录校园网 EXE 成品软件</span></a><!--]--></div></section><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--[--><nav class="my-8 flex items-center justify-between" aria-label="文章导航"><div class="px-4 py-2"><a href="/posts/d4a94f0f/" class="flex items-center gap-1" rel="prev"><i class="fa-solid fa-chevron-left"></i><span class="hidden max-w-48 truncate md:inline">Office 全家桶安装与激活</span><span class="md:hidden">上一篇</span></a></div><!-- usePrevNext returns the first post for an unlisted route. --><div class="px-4 py-2"><a href="/posts/7c7ddbb7/" class="flex items-center gap-1" rel="next"><span class="hidden max-w-48 truncate md:inline">自动登录校园网 EXE 成品软件</span><span class="md:hidden">下一篇</span><i class="fa-solid fa-chevron-right"></i></a></div></nav><!--]--><!--]--><!--[--><!--]--><!--[--><!--[--><div class="article-comments pb-8"><section id="comments" data-comment data-repo="iyutongdata/blog" aria-labelledby="comment-title"><!--[--><h2 id="comment-title" class="comment-title">评论</h2><div class="comment-status" role="status">正在加载评论…</div><!--]--></section></div><!--]--><!--]--></article><!--[--><!--[--><!----><!--]--><!--]--></div><!--[--><!--[--><aside data-post-tools class="fixed top-[calc(var(--current-navbar-height)+2.5rem)] z-30 hidden transition-[top] sm:block"><!--v-if--><button id="comment-jump" class="flex size-11 items-center justify-center" aria-label="评论" title="评论"><i class="fa-regular fa-comments"></i></button></aside><!--]--><!--]--></div><!--[--><!--]--><!--]--><!--]--></main><footer id="site-footer" class="footer relative mt-auto w-full"><div class="footer-inner mx-auto grid gap-x-8 gap-y-7 py-9 lg:grid-cols-3 lg:items-center"><div class="footer-brand flex flex-col items-center gap-1 text-center lg:items-start lg:text-left"><span class="footer-brand-name">梔锿-iyutong-雨桐</span><span class="footer-brand-slogan">永远相信美好的事情即将到来</span></div><div class="footer-meta flex flex-col items-center gap-2 text-center"><div class="footer-copyright"> © 2022 - 2026  <i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration:0.5s;color:#f54545;"></i>  <a href="/" class="">梔锿-iyutong-雨桐</a></div><div class="footer-stat"><span>共撰写了 13 篇文章</span><span class="footer-sep">·</span><span>共 35.6k 字</span></div><div class="footer-runtime" role="timer" aria-live="off">博客已运行 …</div></div><div class="footer-counters flex flex-col items-center gap-1 lg:items-end lg:text-right"><div id="busuanzi_container_site_uv"><span class="footer-counter-label">访问人数</span><span id="busuanzi_value_site_uv"></span></div><div id="busuanzi_container_site_pv"><span class="footer-counter-label">总访问量</span><span id="busuanzi_value_site_pv"></span></div></div></div><div class="footer-icp-row mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pb-9 sm:gap-x-1 md:gap-x-2 lg:gap-x-6"><!--[--><!--[--><!----><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://beian.mps.gov.cn/#/query/webSearch?code=37012402000285" target="_blank"><!--[--><img class="icp-icon" src="/images/beian-gongan.png" loading="lazy" decoding="async" alt=""><span>鲁公网安备37012402000285号</span><!--]--><!----></a></span><!--]--><!--[--><span class="footer-sep hidden sm:inline">·</span><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://beian.miit.gov.cn/" target="_blank"><!--[--><!----><span>鲁ICP备2025144242号-1</span><!--]--><!----></a></span><!--]--><!--[--><span class="footer-sep hidden sm:inline">·</span><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://icp.gov.moe/?keyword=20256525" target="_blank"><!--[--><!----><span>萌ICP备20256525号</span><!--]--><!----></a></span><!--]--><!--]--></div></footer></div><aside id="side-tools" class="fixed bottom-6 z-30" style=""><div class="flex flex-col items-center"><div class="relative"><div id="side-tools-menu" class="absolute right-0 bottom-full flex flex-col" style="display:none;"><button data-side-tool aria-label="回到底部" title="回到底部"><i class="fa-regular fa-arrow-down"></i></button></div><button id="side-tools-toggle" data-side-tool aria-label="工具" title="工具" aria-controls="side-tools-menu" aria-expanded="false"><i class="fa-regular fa-cog" aria-hidden="true"></i></button></div><!--[--><!--]--><!----></div></aside><dialog id="local-search" aria-label="站内搜索"><div class="search-bar"><i class="fa-regular fa-magnifying-glass"></i><input id="local-search-input" value="" maxlength="128" type="search" aria-label="搜索文章、标签或分类" placeholder="搜索文章、标签或分类…" autocomplete="off" autofocus><button data-search-action="clear" aria-label="清空搜索"><i class="fa-regular fa-circle-xmark"></i></button><button data-search-action="close" aria-label="关闭搜索"><i class="fa-regular fa-xmark"></i></button></div><div id="local-search-results" aria-live="polite"><!--[--><h2>最近发布</h2><ul class="search-suggestions"><!--[--><li><a href="/posts/c4853ea0/" class=""><i class="fa-regular fa-file-lines"></i><span>订阅博客有什么用？</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/096532c4/" class=""><i class="fa-regular fa-file-lines"></i><span>博客 UI 组件使用教程</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/b8f5a6aa/" class=""><i class="fa-regular fa-file-lines"></i><span>思绪思维导图 VIP 破解</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/4b11e0b6/" class=""><i class="fa-regular fa-file-lines"></i><span>Java 打包成 exe</span><i class="fa-regular fa-arrow-right"></i></a></li><!--]--></ul><!--]--></div><div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div></dialog><!----></div><!--]--><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"site":{},"routerStore":{},"app":{"showLoading":true}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://www.iyutong.cn/#identity","@type":"Person","email":"2422730738@qq.com","name":"梔锿-iyutong-雨桐","url":"https://www.iyutong.cn/","image":{"@id":"https://www.iyutong.cn/posts/36c5e170/#/schema/image/1"},"sameAs":["https://github.com/iyutong"]},{"@id":"https://www.iyutong.cn/#website","@type":"WebSite","description":"给你不寻常的知识.","inLanguage":"zh-CN","name":"梔锿的个人博客","url":"https://www.iyutong.cn/","publisher":{"@id":"https://www.iyutong.cn/#identity"}},{"@id":"https://www.iyutong.cn/posts/36c5e170/#webpage","@type":"WebPage","dateModified":"2026-01-28T12:37:25.000Z","datePublished":"2024-09-28T14:30:42.000Z","description":"在 Windows 上安装 Creative Cloud 和所需的 Adobe 应用，设置安装位置、检查账号授权。保留旧版 GenP 截图，说明版本差异和补丁风险。","name":"Adobe全家桶安装与激活","url":"https://www.iyutong.cn/posts/36c5e170/","breadcrumb":{"@id":"https://www.iyutong.cn/posts/36c5e170/#breadcrumb"},"isPartOf":{"@id":"https://www.iyutong.cn/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://www.iyutong.cn/posts/36c5e170/"]}]},{"@id":"https://www.iyutong.cn/posts/36c5e170/#article","dateModified":"2026-01-28T12:37:25.000Z","datePublished":"2024-09-28T14:30:42.000Z","description":"在 Windows 上安装 Creative Cloud 和所需的 Adobe 应用，设置安装位置、检查账号授权。保留旧版 GenP 截图，说明版本差异和补丁风险。","headline":"Adobe全家桶安装与激活","inLanguage":"zh-CN","thumbnailUrl":"https://www.iyutong.cn/images/adobe/yt11.webp","url":"https://www.iyutong.cn/posts/36c5e170/","@type":["Article","BlogPosting"],"author":{"@id":"https://www.iyutong.cn/#identity"},"image":{"@id":"https://www.iyutong.cn/posts/36c5e170/#/schema/image/2"},"isPartOf":{"@id":"https://www.iyutong.cn/posts/36c5e170/#webpage"},"mainEntityOfPage":{"@id":"https://www.iyutong.cn/posts/36c5e170/#webpage"},"publisher":{"@id":"https://www.iyutong.cn/#identity"}},{"@id":"https://www.iyutong.cn/posts/36c5e170/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"梔锿的个人博客","item":"https://www.iyutong.cn/","position":1},{"@type":"ListItem","name":"Adobe全家桶安装与激活","item":"https://www.iyutong.cn/posts/36c5e170/","position":2}]},{"@id":"https://www.iyutong.cn/posts/36c5e170/#/schema/image/1","@type":"ImageObject","contentUrl":"https://www.iyutong.cn/images/iyutongf.webp","inLanguage":"zh-CN","url":"https://www.iyutong.cn/images/iyutongf.webp"},{"@id":"https://www.iyutong.cn/posts/36c5e170/#/schema/image/2","@type":"ImageObject","contentUrl":"https://www.iyutong.cn/images/adobe/yt11.webp","inLanguage":"zh-CN","url":"https://www.iyutong.cn/images/adobe/yt11.webp"}]}</script>
+  <div id="valaxy-teleports"></div>
   
-<script src="/js/build/plugins/typed.js" type="module"></script>
 
-
-
-
-    
-        
-<script src="/js/build/libs/mermaid.min.js"></script>
-
-    
-    
-<script src="/js/build/plugins/mermaid.js"></script>
-
-
-
-
-    
-<script src="/js/build/libs/minimasonry.min.js"></script>
-
-    
-<script src="/js/build/plugins/masonry.js" type="module"></script>
-
-
-
-
-
-
-
-    
-<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
-
-<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
-
-<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
-
-
-
-
-<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
-
-
-<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
-
-
-
-    
-<script src="/js/build/libs/pangu.min.js"></script>
-
-<script src="/js/build/plugins/pangu.js"></script>
-
-
-
-
-	
 </body>
-
 </html>

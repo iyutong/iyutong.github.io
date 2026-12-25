@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="night" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <!-- 页面背景与横幅共用一张图。默认视图是山林，下方是等比裁切的湖景。 -->
+  <view id="lake" viewBox="0 900 1600 560" preserveAspectRatio="xMidYMid slice"/>
+  <view id="lake-night" viewBox="0 900 1600 560" preserveAspectRatio="xMidYMid slice"/>
+  <style>
+    svg {
+      --zenith: #c5ddf5;
+      --sky: #f1f3f6;
+      --haze: #ffe8d5;
+      --ridge: #a9b9d1;
+      --snow: #fff8f4;
+      --mist: #e2eaf4;
+      --forest: #7894b6;
+      --pine: #4d7099;
+      --shore: #305575;
+      --near: #193c5a;
+      --lake: #86abc9;
+      --glint: #fff3dc;
+      --lit: #fffdf3;
+    }
+    svg:target, #lake-night:target ~ * {
+      --zenith: #0b1429;
+      --sky: #1a3052;
+      --haze: #446081;
+      --ridge: #223958;
+      --snow: #9ab6d8;
+      --mist: #243c5b;
+      --forest: #102542;
+      --pine: #102441;
+      --shore: #142c49;
+      --near: #0a192d;
+      --lake: #355e85;
+      --glint: #a3d2fa;
+      --lit: #ecf6ff;
+    }
+    .night, :target .day, #lake-night:target ~ g .day { display: none }
+    :target .night, #lake-night:target ~ g .night { display: inline }
+    /* 横幅变窄时，让雪峰、渔舟留在可见区域并避开下方按钮。 */
+    @media (max-aspect-ratio: 9/4) {
+      #lake-scene { transform: translateX(-113px) }
+      #boat { transform: translate(1105px, 422px) }
+    }
+    @media (max-aspect-ratio: 5/3) {
+      #lake-scene { transform: translateX(-182px) }
+      #boat { transform: translate(1154px, 421px) }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      #lake-scene { transform: translateX(-206px) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--zenith)"/>
+      <stop offset=".31" stop-color="var(--sky)"/>
+      <stop offset=".46" stop-color="var(--haze)"/>
+      <stop offset=".7" stop-color="var(--mist)"/>
+    </linearGradient>
+    <linearGradient id="rock" x2="0" y2="1">
+      <stop stop-color="var(--ridge)"/>
+      <stop offset=".38" stop-color="var(--mist)"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="var(--forest)"/>
+      <stop offset=".69" stop-color="var(--mist)"/>
+    </linearGradient>
+    <linearGradient id="fog" x2="0" y2="1">
+      <stop stop-color="var(--mist)" stop-opacity="0"/>
+      <stop offset=".8" stop-color="var(--mist)"/>
+    </linearGradient>
+    <linearGradient id="meteor">
+      <stop stop-color="#d0e9ff"/>
+      <stop offset="1" stop-color="#b0d2fc" stop-opacity="0"/>
+    </linearGradient>
+    <path id="bird" d="M-14-3Q-4-4 0 1Q3-4 12-6Q3-2 0 4Q-4-1-14-3"/>
+    <path id="star" d="M0-6Q.6-.7 4.6 0Q.6.6 0 6Q-.6.6-4.6 0Q-.6-.6 0-6"/>
+    <g id="stars" fill="#eff8ff">
+      <path fill="none" stroke="#cbe0ff" stroke-linecap="round" stroke-width="1.6" opacity=".6"
+        d="M26 100h.1m60 16h.1m76-35h.1m-21 51h.1m44 38h.1m42-42h.1m94-16h.1m103 41h.1M17 167h.1m87 19h.1m33 47h.1m54-17h.1m74-32h.1m61 58h.1m77-12h.1M59 217h.1m35 38h.1m34 41h.1m112-41h.1m32 46h.1m74-28h.1m61 28h.1M33 314h.1m24-44h.1m108 54h.1m33-39h.1m87 33h.1m49 37h.1"/>
+      <path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.3" opacity=".8"
+        d="M112 98h.1m40 66h.1m82-67h.1m48 43h.1m78 37h.1M29 243h.1m55-86h.1m-20 146h.1m98-36h.1m94-57h.1m136-101h.1"/>
+      <use href="#star" transform="translate(45 143) scale(.84)"/>
+      <use href="#star" transform="translate(205 244) scale(.65)"/>
+      <use href="#star" transform="translate(306 185)"/>
+    </g>
+
+    <!-- 各层山脊共用同一组云杉剪影。 -->
+    <path id="fir" d="M0-106
+      L-1-98 -3-93 -1-94 -3-89 -6-86 -3-87 -4-84 -2-86
+      -5-79 -8-76 -6-76 -10-72 -4-74 -6-70 -4-71
+      -8-65 -12-62 -9-62 -14-57 -7-59 -9-55 -4-58
+      -9-51 -14-48 -11-48 -18-42 -13-43 -16-39 -7-43
+      -10-38 -16-32 -13-33 -21-27 -15-28 -19-24 -10-26 -6-29
+      -11-23 -16-19 -13-19 -24-12 -16-13 -21-8 -11-11 -7-14
+      -12-7 -20-2 -15-2 -24 3 -12 2 -2-2 -2 8 2 8 2-3
+      10 1 19 2 16-1 25 1 16-5 20-4 11-10 7-15
+      12-12 20-10 17-14 23-13 13-21 16-20 8-28 5-33
+      12-28 19-26 17-30 21-29 12-36 15-36 8-43 6-47
+      12-43 17-42 14-46 18-45 12-50 14-50 8-55 4-61
+      8-58 13-57 10-61 13-60 7-66 9-66 4-72 3-76
+      7-73 10-73 6-78 8-77 4-83 3-87 6-85 4-89 5-89 1-96 3-94 1-99Z"/>
+    <g id="grove">
+      <use href="#fir" transform="translate(0 1) scale(.71 .73)"/>
+      <use href="#fir" transform="translate(18 2) scale(.52 .55)"/>
+      <use href="#fir" transform="translate(36) scale(.87 .96)"/>
+      <use href="#fir" transform="translate(55 1) scale(.66 .65)"/>
+      <use href="#fir" transform="translate(70 2) scale(.47 .43)"/>
+      <use href="#fir" transform="translate(84) scale(.73 .77)"/>
+      <use href="#fir" transform="translate(102) scale(.92 .9)"/>
+      <use href="#fir" transform="translate(119) scale(.55 .64)"/>
+      <use href="#fir" transform="translate(132) scale(.48 .5)"/>
+      <use href="#fir" transform="translate(148) scale(.62 .84)"/>
+      <use href="#fir" transform="translate(167) scale(.53 .58)"/>
+    </g>
+    <g id="treeline">
+      <use href="#grove"/>
+      <use href="#grove" transform="translate(180) scale(.8 1.1)"/>
+      <use href="#grove" transform="translate(490) scale(-1 .79)"/>
+    </g>
+
+    <!-- 横幅。天空、远山与页面使用同一组色值，近岸加深以衬托文字。 -->
+    <radialGradient id="halo">
+      <stop stop-color="var(--glint)" stop-opacity=".9"/>
+      <stop offset=".33" stop-color="var(--glint)" stop-opacity=".4"/>
+      <stop offset="1" stop-color="var(--glint)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#fff3b8"/>
+      <stop offset=".2" stop-color="#ffbe61" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffb34e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="peak" x2="0" y2="1">
+      <stop stop-color="var(--ridge)"/>
+      <stop offset="1" stop-color="var(--mist)"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".15" y2="1">
+      <stop stop-color="var(--forest)"/>
+      <stop offset="1" stop-color="var(--pine)"/>
+    </linearGradient>
+    <linearGradient id="bank" x2=".1" y2="1">
+      <stop stop-color="var(--pine)"/>
+      <stop offset=".72" stop-color="var(--shore)"/>
+      <stop offset="1" stop-color="var(--pine)"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="var(--mist)"/>
+      <stop offset=".15" stop-color="var(--lake)"/>
+      <stop offset=".65" stop-color="var(--lake)"/>
+      <stop offset="1" stop-color="var(--shore)"/>
+    </linearGradient>
+    <linearGradient id="reflection" x2="0" y2="1">
+      <stop stop-color="var(--shore)" stop-opacity=".55"/>
+      <stop offset="1" stop-color="var(--shore)" stop-opacity="0"/>
+    </linearGradient>
+    <g id="cabin">
+      <!-- 松林旁的木屋 -->
+      <path fill="var(--mist)" opacity=".6" d="M28-32c-19-13 16-15 7-26-16-17 53-14 58-28-5 18-57 14-50 26 11 16-26 17-15 28"/>
+      <path fill="var(--near)" d="M0 0v-18l17-17h35l15 18v17Z M26-27v-10h6v10"/>
+      <path fill="var(--shore)" d="M-3-17l20-20 19 20Z"/>
+      <path fill="var(--pine)" d="M17-35h36l18 19H35Z"/>
+      <path d="M-4-15l21-21h37m-37 0 18 20h36" fill="none" stroke="var(--snow)" stroke-width="2"/>
+      <path fill="#ffdf95" d="M6-12h5v7H6zm11 0h5v7h-5zm-2-13h4v6h-4zm24 13h7v6h-7zm13 0h7v6h-7z"/>
+      <ellipse fill="url(#lamp)" cx="16" cy="-11" rx="29" ry="22"/>
+      <ellipse fill="url(#lamp)" cx="49" cy="-9" rx="23" ry="16"/>
+    </g>
+    <g id="skiff">
+      <!-- 船身、垂钓者、鱼竿和桅灯 -->
+      <path fill="var(--near)" d="M-52-8Q-6 3 47-10L37 4H-35Q-45 2-52-8"/>
+      <path fill="none" stroke="var(--lit)" stroke-width="1.3" d="M-52-9Q-6 2 47-11"/>
+      <g fill="var(--near)">
+        <circle cx="-12" cy="-27" r="4"/>
+        <path d="M-22-28l10-6 10 6ZM-16-24q8-2 10 8l-3 7 3 8h-19l8-9Z"/>
+        <path stroke="var(--near)" stroke-width="3" stroke-linecap="round" d="M-12-20l-10 6-5-1"/>
+      </g>
+      <g fill="none" stroke="var(--near)" stroke-linecap="round">
+        <path stroke-width="1.5" d="M-21-12Q-70-49-87-30"/>
+        <path stroke-width=".6" d="M-87-30Q-89-10-99 4"/>
+        <path stroke-width="2" d="M31-6v-30q0-6 6-6t6 7"/>
+      </g>
+      <circle cx="43" cy="-31" r="24" fill="url(#lamp)"/>
+      <rect x="40" y="-35" width="6" height="9" rx="2" fill="#fff3bf"/>
+      <path fill="var(--near)" opacity=".4" d="M-36 6h73l-5 4h-52Zm13 7h31l-20 2Zm28 5h10l-7 2Z"/>
+      <path stroke="#ffdc8c" fill="none" stroke-width="1.7" stroke-linecap="round" opacity=".82" d="M39 8h10m-15 5h15m-10 5h5m-4 6h9m-12 8h8m-2 4h5"/>
+    </g>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <g class="day">
+    <g fill="white" opacity=".47">
+      <path d="M0 126Q79 150 249 163L91 160Q148 174 300 176L0 178ZM85 203l249-2-112-7Z"/>
+      <path d="M1600 152q-99 15-284 28l190-1-120 8 214-3ZM1600 270q-152 11-360 10 149 6 360 3Z"/>
+    </g>
+    <g fill="#567393" opacity=".8">
+      <use href="#bird" transform="translate(62 247) rotate(-7) scale(.83)"/>
+      <use href="#bird" transform="translate(93 226) rotate(14) scale(.56)"/>
+      <use href="#bird" transform="translate(120 239) rotate(5) scale(.4)"/>
+      <use href="#bird" transform="translate(37 239) rotate(-18) scale(.48)"/>
+      <use href="#bird" transform="translate(1470 314) scale(.48)"/>
+      <use href="#bird" transform="translate(1450 305) rotate(-10) scale(.71)"/>
+    </g>
+  </g>
+  <g class="night">
+    <use href="#stars"/>
+    <use href="#stars" transform="translate(1608 26) scale(-1 .9)"/>
+    <path fill="url(#meteor)" d="M32 217l154-75L34 218Z"/>
+    <circle cx="33" cy="217" r="1.2" fill="#eff7ff"/>
+  </g>
+
+  <!-- 雪线、山麓与谷雾。 -->
+  <path fill="var(--ridge)" opacity=".34" d="M0 369l52 31 30-12 44 19 54-31 16 3 26-31 21 17 22 5 44 28 98 25 130 53 565 34 114-43 47-44 43 12 120-68 37 15 29-8 49 24 32-27 53 45 53 44v420H0Z"/>
+  <path fill="url(#rock)" d="M0 390l21 9 43-37 18 14 9 2 32 30 16 6 36 25 18-5 39 26 42-33 37 26 141 49 636 60 122-46 72-56 52 17 42-29 44 10 41-28 18 5 52-58 17 21 16 10 36 4v488H0Z"/>
+  <g fill="var(--snow)" opacity=".78">
+    <path d="M21 399l43-37 18 14 9 2 32 30 16 6 36 25-42-18-20-14-16-4-10-14 1 13-14-18 3 11-13-15-11 11 11-23-28 29 4-8Z"/>
+    <path d="M1479 435l52-58 17 21 16 10 36 4v10l-39-10-19-13 3 9-14-19-6 19-2-9-19 26 5-15Z"/>
+  </g>
+  <path fill="var(--forest)" opacity=".32" d="M0 436q56 16 110 51l88-20 152 77 787 61 190-119 32 18 143-52 36 14 62-28v362H0Z"/>
+  <path fill="url(#wood)" d="M0 475l59 23 81 3 97 46 90 19 189 112h571l90-73 120-40 109-56 63 12 75-47 56 9v417H0Z"/>
+  <g fill="var(--forest)" opacity=".8">
+    <use href="#treeline" transform="translate(0 488) skewY(12) scale(.31 .24)"/>
+    <use href="#treeline" transform="translate(147 515) skewY(19) scale(.55 .32)"/>
+    <use href="#treeline" transform="translate(1610 490) skewY(-17) scale(-.45 .28)"/>
+    <use href="#treeline" transform="translate(1430 539) skewY(-19) scale(-.55 .27)"/>
+  </g>
+  <path fill="url(#fog)" d="M0 459h1600v258H0z"/>
+  <g fill="var(--forest)" opacity=".72">
+    <path d="M0 545l258 104 232 132 696-13 137-89 132-33 145-112v366H0Z"/>
+    <use href="#treeline" transform="translate(0 547) skewY(22) scale(.75 .72)"/>
+    <use href="#treeline" transform="translate(1600 541) skewY(-35) scale(-.7 .74)"/>
+  </g>
+  <path fill="url(#fog)" d="M0 536h1600v364H0z"/>
+  <g fill="var(--pine)" opacity=".55">
+    <path d="M0 744l509 142h641l450-143v157H0Z"/>
+    <use href="#treeline" transform="translate(0 749) skewY(16) scale(1.07 1.19)"/>
+    <use href="#treeline" transform="translate(1600 750) skewY(-17) scale(-1.12 1.43)"/>
+    <use href="#fir" transform="translate(95 786) scale(1.6 1.91)"/>
+    <use href="#fir" transform="translate(1450 808) scale(1.8 2.21)"/>
+  </g>
+  <path fill="url(#fog)" d="M0 660h1600v264H0z"/>
+  <g fill="var(--pine)" opacity=".64">
+    <use href="#grove" transform="translate(31 930) scale(2.4 1.45)"/>
+    <use href="#grove" transform="translate(1610 943) scale(-2.65 1.88)"/>
+    <use href="#fir" transform="translate(9 938) scale(3.3 3.05)"/>
+    <use href="#fir" transform="translate(69 926) scale(2.2 2.28)"/>
+    <use href="#fir" transform="translate(1549 928) scale(2.76 3.08)"/>
+    <use href="#fir" transform="translate(1598 942) scale(3.4 3.7)"/>
+  </g>
+
+  <g transform="translate(0 900)">
+    <g id="lake-scene">
+      <path fill="url(#sky)" d="M0 0h1600v560H0z"/>
+      <g class="day">
+        <circle cx="1225" cy="121" r="136" fill="url(#halo)"/>
+        <circle cx="1225" cy="121" r="32" fill="var(--lit)"/>
+        <g fill="#fff" opacity=".58">
+          <path d="M0 30q200 42 475 51L297 83q79 11 307 17L0 91Zm469 92 143-9 193 7Z"/>
+          <path d="M1600 48q-197 23-406 27l135 3-60 7 331-5Zm-190 79-300 11 236-1Z"/>
+        </g>
+        <g fill="var(--pine)" opacity=".83">
+          <use href="#bird" transform="translate(653 70) rotate(14) scale(.85)"/>
+          <use href="#bird" transform="translate(696 56) rotate(-8) scale(1.1)"/>
+          <use href="#bird" transform="translate(730 77) rotate(6) scale(.6)"/>
+          <use href="#bird" transform="translate(619 60) scale(.55)"/>
+        </g>
+      </g>
+      <g class="night">
+        <use href="#stars" transform="translate(0 -41) scale(1 .74)"/>
+        <use href="#stars" transform="translate(913 -69) scale(-1 .93)"/>
+        <use href="#stars" transform="translate(915 -42) scale(1 .68)"/>
+        <use href="#stars" transform="translate(1630 -70) scale(-.75 .94)"/>
+        <g transform="translate(1225 115)">
+          <circle r="104" fill="url(#halo)" opacity=".42"/>
+          <path d="M-7-29A31 31 0 1 0 30 12A27 27 0 0 1-7-29" fill="var(--lit)"/>
+        </g>
+      </g>
+
+      <!-- 远处的雪峰与雾谷 -->
+      <path fill="var(--ridge)" opacity=".54" d="M0 108 125 64 184 95 218 90 328 137 390 115 458 155 514 128 579 167 672 121 756 165 1058 198 1120 161 1177 197 1244 152 1268 158 1352 101 1374 116 1386 113 1420 139 1494 100 1548 138 1600 115V357H0Z"/>
+      <path fill="var(--snow)" opacity=".7" d="m1268 158 84-57 22 15 12-3 34 26-35-14-9 5-19-15 5 16-12-12-19 13 4-11Z"/>
+      <path fill="url(#peak)" d="M0 133 315 182 481 148 619 211 671 174 715 160 800 96 838 131 856 128 906 85 925 88 981 40 1018 76 1032 72 1083 122 1108 128 1184 189 1252 173 1328 209 1466 163 1600 180V350H0Z"/>
+      <path fill="var(--snow)" d="M619 211 671 174 715 160 800 96 838 131 856 128 906 85 925 88 981 40 1018 76 1032 72 1083 122 1108 128 1184 189 1103 144 1078 141 1051 117 1059 137 1026 94 1017 102 987 67 1002 124 972 91 961 114 957 91 919 139 927 111 898 121 913 103 868 149 830 157 806 128 779 153 787 120 735 167 708 178 719 164Z"/>
+      <path fill="var(--pine)" opacity=".23" d="M981 40 906 181 925 117 842 205 866 165 776 218 669 254 790 233 892 212 940 181 955 146Z"/>
+      <path fill="var(--snow)" opacity=".37" d="M416 210q317 20 555-23l-182 42 337-18-323 49Z"/>
+      <path fill="url(#fog)" d="M0 176h1600v170H0Z"/>
+      <g fill="var(--forest)" opacity=".72">
+        <path d="M0 92 310 137 571 216 710 192 974 279 1098 253 1228 204 1288 212 1534 135 1600 137V353H0Z"/>
+        <use href="#treeline" transform="translate(709 195) skewY(18) scale(.54 .21)"/>
+        <use href="#treeline" transform="translate(974 281) skewY(-14) scale(.53 .23)"/>
+        <use href="#treeline" transform="translate(1291 216) skewY(-18) scale(.61 .26)"/>
+      </g>
+      <path fill="url(#fog)" opacity=".75" d="M0 233h1600v130H0Z"/>
+      <g fill="url(#hill)">
+        <path d="M0 129 323 163 525 220 610 214 864 295 997 301 1108 279 1229 294 1433 201 1600 191V349H0Z"/>
+      </g>
+      <g fill="var(--forest)">
+        <use href="#treeline" transform="translate(608 218) skewY(17) scale(.54 .28)"/>
+        <use href="#treeline" transform="translate(866 300) skewY(2) scale(.27 .22)"/>
+        <use href="#treeline" transform="translate(996 306) skewY(-11) scale(.24 .22)"/>
+        <use href="#treeline" transform="translate(1106 282) skewY(7) scale(.27 .2)"/>
+      </g>
+      <path fill="url(#fog)" opacity=".65" d="M0 288h1600v67H0Z"/>
+
+      <!-- 湖面，浅雾与碎光 -->
+      <path fill="url(#water)" d="M0 330h1600v230H0z"/>
+      <ellipse fill="url(#halo)" opacity=".36" cx="1180" cy="397" rx="125" ry="161"/>
+      <ellipse fill="url(#halo)" opacity=".38" cx="962" cy="334" rx="310" ry="19"/>
+      <path fill="var(--ridge)" opacity=".25" d="M688 330h551l-48 27-92 8-93 38-23-5-22 10-55-21-48-2-14-11Z"/>
+      <path fill="url(#reflection)" d="m1172 366 59 12 163 11 167 63 39-6v-84h-401zM0 385l508 112 149-40 116-14 133-29 44-35H0Z"/>
+      <g fill="none" stroke-linecap="round" stroke="var(--glint)">
+        <path stroke-width="2" opacity=".4" d="M911 341h103m50 1h76m-142 10h41m59 3h85m-206 10h23m43 8h62m31-6h52m-22 16h88m46 32h125M564 456h169m4 24h66m13-65h108m-43 28h58m-90 91h106m193-71h78m-18 41h31"/>
+        <path stroke-width="2.5" opacity=".45" d="M1136 395h61m-12 6h51m-92 6h63m-105 8h42m43 8h47m-79 14h49m-64 8h39m-12 31h87m-137 10h57m-2 39h74"/>
+        <path opacity=".65" d="M716 429h132m16 0h39m-68-31h164m-110 92h71m29 11h102m-182-24h83m131-12h80m-182-40h29m5-36h40m35 92h240m-136-21h111m-153-75h155M1031 542h92m34-12h137m-61-43h112"/>
+      </g>
+      <!-- 两岸的松林 -->
+      <path fill="url(#bank)" d="M0 114 146 144 389 196 508 203 706 269 823 297 881 346 958 377Q792 390 662 383L0 431Z"/>
+      <g fill="var(--pine)">
+        <use href="#treeline" transform="translate(0 117) skewY(12) scale(.8 .65)"/>
+        <use href="#treeline" transform="translate(377 202) skewY(1) scale(.27 .38)"/>
+        <use href="#treeline" transform="translate(506 212) skewY(18) scale(.42 .35)"/>
+        <use href="#treeline" transform="translate(705 274) skewY(14) scale(.25 .34)"/>
+        <use href="#treeline" transform="translate(821 305) skewY(39) scale(.13 .31)"/>
+        <use href="#treeline" transform="translate(873 348) skewY(20) scale(.16 .22)"/>
+      </g>
+      <g fill="var(--shore)">
+        <path d="M1600 184 1471 223 1357 284 1296 304 1228 333 1154 359Q1354 374 1600 389Z"/>
+        <use href="#treeline" transform="translate(1600 192) scale(-.55 .8) skewY(15)"/>
+        <use href="#treeline" transform="translate(1361 297) skewY(-14) scale(-.16 .49)"/>
+        <use href="#treeline" transform="translate(1286 317) skewY(-19) scale(-.264 .34)"/>
+        <use href="#fir" transform="translate(1426 312) scale(1.2 1.34)"/>
+        <use href="#fir" transform="translate(1304 329) scale(.65 .74)"/>
+        <use href="#cabin" transform="translate(1316 311) scale(1.12)"/>
+        <path d="M1600 280 1412 304 1287 311 1191 357 1335 362 1600 391Z"/>
+      </g>
+      <path fill="var(--pine)" d="M1600 259 1432 315 1288 326 1238 347 1177 358 1153 364 1358 371 1600 393Z"/>
+      <path stroke="var(--glint)" opacity=".5" fill="none" stroke-linecap="round" d="M1182 370h74m22 5h115m-66 7h108m-259-18h37"/>
+      <path stroke="#ffce81" opacity=".75" fill="none" stroke-width="2" stroke-linecap="round" d="M1322 376h29m9 2h17m-44 3h16m-20 5h12m11 3h19m-32 3h5m-11 5h14m-14 9h8"/>
+      <g fill="var(--shore)">
+        <path d="M0 241 348 287 596 344 697 389 804 415Q626 423 537 437L0 556Z"/>
+        <use href="#treeline" transform="translate(0 250) skewY(8) scale(.7 .86)"/>
+        <use href="#treeline" transform="translate(334 294) skewY(12) scale(.55 .64)"/>
+        <use href="#treeline" transform="translate(592 348) skewY(23) scale(.23 .43)"/>
+        <use href="#treeline" transform="translate(695 394) skewY(13) scale(.2 .27)"/>
+      </g>
+      <ellipse fill="url(#halo)" opacity=".22" cx="647" cy="423" rx="277" ry="28"/>
+
+      <g id="boat" transform="translate(1066 401)">
+        <path fill="none" stroke="var(--glint)" opacity=".7" d="M-83 4h144M-64 9h36m52 6h50M-132 12h21"/>
+        <use href="#skiff"/>
+      </g>
+
+      <!-- 前景只收住两角，湖心留白。 -->
+      <g fill="var(--near)">
+        <path d="M0 395 108 436 196 487 333 508 519 560H0ZM1600 390 1477 483 1418 516 1293 560H1600Z"/>
+        <use href="#fir" transform="translate(0 462) scale(3.1 3.69)"/>
+        <use href="#fir" transform="translate(62 484) scale(2.6 2.72)"/>
+        <use href="#fir" transform="translate(112 487) scale(1.47 1.82)"/>
+        <use href="#fir" transform="translate(164 495) scale(1.44 1.46)"/>
+        <use href="#fir" transform="translate(1576 479) scale(3.48 3.73)"/>
+        <use href="#fir" transform="translate(1495 497) scale(2.1 2.49)"/>
+        <use href="#fir" transform="translate(1449 522) scale(1.17 1.73)"/>
+        <path d="M578 529l16-9 24 3 14 7Zm65 4 10-4 18 4Zm590 14 33-15 44 4 21 11Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

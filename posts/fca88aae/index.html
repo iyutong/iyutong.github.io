@@ -1,1413 +1,332 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html  lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="Hexo Theme Redefine">
-    
-    <meta name="author" content="梔锿-iyutong-雨桐">
-    
-    <!-- Completely eliminate flash of wrong theme -->
+  <meta charset="UTF-8">
+  <link rel="preload" as="style" crossorigin href="/assets/style.BKGHR5kC.css">
+  <link rel="icon" href="/images/iyutongy.webp">
     <script>
-        (function() {
-            const THEME_KEY = "REDEFINE-THEME-STATUS";
-            const DARK = "dark", LIGHT = "light";
-            
-            // Get preferred theme
-            function getTheme() {
-                try {
-                    const saved = localStorage.getItem(THEME_KEY);
-                    if (saved) {
-                        const { isDark } = JSON.parse(saved);
-                        return isDark ? DARK : LIGHT;
-                    }
-                } catch (e) {}
-                
-                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
-            }
-            
-            // Apply theme to document
-            function applyTheme(theme) {
-                const isDark = theme === DARK;
-                const root = document.documentElement;
-                
-                // Set data attribute for CSS variables
-                root.setAttribute("data-theme", theme);
-                
-                // Set classes for compatibility
-                root.classList.add(theme);
-                root.classList.remove(isDark ? LIGHT : DARK);
-                root.style.colorScheme = theme;
-            }
-            
-            // Initial application
-            const theme = getTheme();
-            applyTheme(theme);
-            
-            // Listen for system preference changes
-            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-                // Only update if using system preference (no localStorage entry)
-                if (!localStorage.getItem(THEME_KEY)) {
-                    applyTheme(matches ? DARK : LIGHT);
-                }
-            });
-            
-            // Set body classes once DOM is ready
-            if (document.readyState !== "loading") {
-                document.body.classList.add(theme + "-mode");
-            } else {
-                document.addEventListener("DOMContentLoaded", () => {
-                    document.body.classList.add(theme + "-mode");
-                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
-                });
-            }
-        })();
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{margin:0;opacity:0!important}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  var observer = new MutationObserver(check);
+  var timer = maxDuration ? setTimeout(reveal, maxDuration) : void 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    observer.disconnect();
+    clearTimeout(timer);
+    document.removeEventListener("load", check, true);
+    removeEventListener("load", reveal);
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    if (!document.body) return;
+    var links = document.head.querySelectorAll('link[rel~="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (!link.disabled && !link.sheet) return;
+    }
+    reveal();
+  }
+  observer.observe(document.documentElement, { childList: true });
+  observer.observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["media", "rel", "disabled"]
+  });
+  document.addEventListener("load", check, true);
+  addEventListener("load", reveal);
+})(5000)</script>
+    <script>
+    (function() {
+      var fallback = "zh-CN";
+      var supported = ["zh-CN"];
+      var stored = '';
+      try { stored = localStorage.getItem('valaxy-locale') || ''; } catch (e) {}
+      var normalized = stored.trim().toLowerCase();
+      var matched = supported.find(function(lang) { return lang.toLowerCase() === normalized; });
+      document.documentElement.setAttribute('lang', matched || fallback);
+    })();
     </script>
     
-    <!-- Critical CSS to prevent flash -->
-    <style>
-        :root[data-theme="dark"] {
-            --background-color: #202124;
-            --background-color-transparent: rgba(32, 33, 36, 0.6);
-            --second-background-color: #2d2e32;
-            --third-background-color: #34353a;
-            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
-            --primary-color: #0066CC;
-            --first-text-color: #ffffff;
-            --second-text-color: #eeeeee;
-            --third-text-color: #bebec6;
-            --fourth-text-color: #999999;
-            --default-text-color: #bebec6;
-            --invert-text-color: #373D3F;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --selection-color: #0066CC;
-            --shadow-color-1: rgba(255, 255, 255, 0.08);
-            --shadow-color-2: rgba(255, 255, 255, 0.05);
-        }
-        
-        :root[data-theme="light"] {
-            --background-color: #fff;
-            --background-color-transparent: rgba(255, 255, 255, 0.6);
-            --second-background-color: #f8f8f8;
-            --third-background-color: #f2f2f2;
-            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
-            --primary-color: #0066CC;
-            --first-text-color: #16171a;
-            --second-text-color: #2f3037;
-            --third-text-color: #5e5e5e;
-            --fourth-text-color: #eeeeee;
-            --default-text-color: #373D3F;
-            --invert-text-color: #bebec6;
-            --border-color: rgba(0, 0, 0, 0.08);
-            --selection-color: #0066CC;
-            --shadow-color-1: rgba(0, 0, 0, 0.08);
-            --shadow-color-2: rgba(0, 0, 0, 0.05);
-        }
-        
-        body {
-            background-color: var(--background-color);
-            color: var(--default-text-color);
-        }
-        
-        /* Apply body classes as soon as DOM is ready */
-        :root[data-theme="dark"] body {
-            background-color: var(--background-color);
-            color: var(--default-text-color);
-        }
-    </style>
-    
-    <!-- preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    
-    <!--- Seo Part-->
-    
-    <link rel="canonical" href="https://www.iyutong.cn/posts/fca88aae/"/>
-    <meta name="robots" content="index,follow">
-    <meta name="googlebot" content="index,follow">
-    <meta name="revisit-after" content="1 days">
-    
-    
-    
-        
-        <meta name="description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
-<meta property="og:type" content="article">
-<meta property="og:title" content="文件内容批量化替换">
-<meta property="og:url" content="https://www.iyutong.cn/posts/fca88aae/index.html">
-<meta property="og:site_name" content="梔锿">
-<meta property="og:description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.iyutong.cn/images/redefine-og.webp">
-<meta property="article:published_time" content="2025-01-22T13:58:18.000Z">
-<meta property="article:modified_time" content="2025-01-22T13:58:18.000Z">
-<meta property="article:author" content="梔锿">
-<meta property="article:tag" content="分享">
-<meta property="article:tag" content="脚本">
-<meta property="article:tag" content="PowerShell">
-<meta property="article:tag" content="ps1">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://www.iyutong.cn/images/redefine-og.webp">
-    
-    
-    <!--- Icon Part-->
-    <link rel="icon" type="image/png" href="/images/iyutongy.webp" sizes="192x192">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/iyutongy.webp">
-    <meta name="theme-color" content="#7098da">
-    <link rel="shortcut icon" href="/images/iyutongy.webp">
-    <!--- Page Info-->
-    
-    <title>
-        
-            文件内容批量化替换 | 梔锿的个人博客
-        
-    </title>
-
-    
-<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
-
-
-    <!--- Inject Part-->
-    
-        
-            
-    
-            
-    
-
-    
-<link rel="stylesheet" href="/css/style.css">
-
-
-    
-        
-<link rel="stylesheet" href="/css/build/tailwind.css">
-
-    
-
-    
-<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
-
-    
-<link rel="stylesheet" href="/fonts/Geist/geist.css">
-
-    <!--- Font Part-->
-    
-    
-    
-    
-    
-    
-        
-<script src="/js/build/libs/anime.min.js"></script>
-
-    
-
-    <script id="hexo-configurations">
-    window.config = {"hostname":"www.iyutong.cn","root":"/","language":"zh-CN","path":"search.xml"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":4,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"all_rights_reserved"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":true,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#7098da","secondary":"#6eb6ff","default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":true},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":true,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/wallhaven-wqery6-light.webp","dark":"/images/wallhaven-wqery6-dark.webp"},"title":"梔锿的个人博客","subtitle":{"text":["希望你别像风，在我这里面掀起万翻般波澜，却又跟云去了远方。","命里有时终须有，命里无时莫强求","错误不可逆转，遗憾终究遗憾","不与智者争高低、不与愚者论对错"],"hitokoto":{"enable":true,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":null,"instagram":null,"zhihu":null,"twitter":null,"email":null,"fa-brands fa-github":"https://github.com/iyutong","fa-solid fa-envelope":"mailto:2422730738@qq.com","fa-solid fa-users-line":"https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=p3VtMzVRm6KUzv70OGGMVRlIThIxnyV6&authKey=YtFsxSYcs8sN1Jzg9tyDQ%2FN07ZWeS3aaYivm4UMz1vvqPZVVsC3x%2F3K2zCSSre8I&noverify=0&group_code=748110708","fa-solid fa-people-line":"https://pd.qq.com/s/e0jkjga4o","fa-brands fa-bilibili":"https://space.bilibili.com/2012269225"},"qrs":{"weixin":null,"fa-brands fa-qq":"/images/qq.webp","fa-brands fa-weixin":"/images/wx.webp","fa-brands fa-bitcoin":"/images/wxds.webp"}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1"}},"version":"2.8.5","navbar":{"auto_hide":true,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"标签":{"path":"/tags","icon":"fa-regular fa-tags"},"分类":{"path":"/categories","icon":"fa-regular fa-folder"},"相册":{"icon":"fa-solid fa-image","path":"/masonry/"},"档案":{"path":"/archives","icon":"fa-regular fa-archive"},"友商":{"path":"/links","icon":"fa-solid fa-link"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":"你好啊，陌生人，很高兴认识你，希望我的文章对你有帮助。","show_on_mobile":true,"links":{"标签":{"path":"/tags","icon":"fa-regular fa-tags"},"分类":{"path":"/categories","icon":"fa-regular fa-folder"},"相册":{"icon":"fa-solid fa-image","path":"/masonry/"},"档案":{"path":"/archives","icon":"fa-regular fa-archive"},"友商":{"path":"/links","icon":"fa-solid fa-link"}}},"article_date_format":"auto","excerpt_length":100,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
-    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
-    window.data = {"masonry":true};
+<script>
+    // Carry the previous theme preference over to Valaxy on first visit.
+    try {
+      const saved = JSON.parse(localStorage.getItem('IYUTONG-THEME-STATUS') || '{}')
+      if (!localStorage.getItem('vueuse-color-scheme') && typeof saved.isDark === 'boolean') {
+        localStorage.setItem('vueuse-color-scheme', saved.isDark ? 'dark' : 'light')
+        document.documentElement.classList.toggle('dark', saved.isDark)
+      }
+    } catch {}
   </script>
-    
-    <!--- Fontawesome Part-->
-    
-<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+  <style>
+    #preloader { display: none; }
 
-    
-<link rel="stylesheet" href="/fontawesome/brands.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/solid.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/regular.min.css">
-
-    
-    
-    
-    
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-
-
-<body>
-	<div class="progress-bar-container">
-	
-	<span class="scroll-progress-bar"></span>
-	
-
-	
-	<span class="pjax-progress-bar"></span>
-	<!--        <span class="swup-progress-icon">-->
-	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
-	<!--        </span>-->
-	
-</div>
-
-<style>
-    :root {
-        --preloader-background-color: #fff;
-        --preloader-text-color: #000;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --preloader-background-color: #202124;
-            --preloader-text-color: #fff;
-        }
-    }
-
-    @media (prefers-color-scheme: light) {
-        :root {
-            --preloader-background-color: #fff;
-            --preloader-text-color: #000;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .ml13 {
-            font-size: 2.6rem !important; /* Adjust this value as needed */
-        }
-    }
-
-    .preloader {
+    @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      #preloader {
+        --sky: #f2f6fb;
+        --haze: #dceafa;
+        --peak: #4271ab;
+        --snow: #fff;
+        --sun: #ec9b50;
+        --loader-ease: cubic-bezier(.22,.78,.24,1);
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        z-index: 10000;
+        pointer-events: none;
+        animation: loader-show .12s ease-out .2s backwards;
         display: flex;
         flex-direction: column;
-        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
         align-items: center;
         justify-content: center;
-        position: fixed;
-        padding: 12px;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh; /* 'h-screen' is 100% of the viewport height */
-        background-color: var(--preloader-background-color);
-        z-index: 1100; /* 'z-[1100]' sets the z-index */
-        transition: opacity 0.2s ease-in-out;
-    }
-
-    .ml13 {
-        font-size: 3.2rem;
-        /* text-transform: uppercase; */
-        color: var(--preloader-text-color);
-        letter-spacing: -1px;
-        font-weight: 500;
-        font-family: 'Chillax-Variable', sans-serif;
+        gap: 1.5rem;
+        color: #1d2d44;
+        background: var(--sky);
+        font: 600 clamp(1.6rem, 7.5vw, 2.75rem)/1.25 system-ui, "Microsoft YaHei", sans-serif;
+        letter-spacing: .045em;
         text-align: center;
-    }
-
-    .ml13 .word {
-        display: inline-flex;
-        flex-wrap: wrap;
-        white-space: nowrap;
-    }
-
-    .ml13 .letter {
+      }
+      #preloader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        /* Fade out inside the layer so scaling never exposes a hard edge. */
+        background: radial-gradient(ellipse closest-side at 50% 42%, var(--haze), transparent 98%);
+        transform-origin: 50% 42%;
+        animation: loader-glow .7s ease-out both;
+      }
+      .dark #preloader {
+        --sky: #111c2e;
+        --haze: #213759;
+        --peak: #8babdc;
+        --snow: #e3efff;
+        --sun: #ffe2ae;
+        color: #edf3ff;
+      }
+      #preloader svg { width: 2.6em; height: 1.3em; color: var(--peak); }
+      #preloader .loader-far {
+        --from-x: -6px;
+        fill: color-mix(in srgb, currentColor 42%, var(--haze));
+        animation: loader-rise .48s var(--loader-ease) both;
+      }
+      #preloader .loader-near {
+        --from-x: 6px;
+        animation: loader-rise .5s var(--loader-ease) 70ms both;
+      }
+      #preloader .loader-sun {
+        animation: loader-rise .58s var(--loader-ease) .14s both,
+                   loader-sun 2.8s ease-in-out .72s infinite alternate backwards;
+      }
+      #preloader .loader-sun circle:first-child, #preloader .loader-water {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      #preloader .loader-sun circle:first-child { animation: loader-glow .48s ease-out .25s both; }
+      #preloader .loader-water { animation: loader-spread .42s var(--loader-ease) .25s both; }
+      #preloader div:empty::before { content: "正在加载"; }
+      #preloader div:empty::before, #preloader span {
         display: inline-block;
-        line-height: 1em;
+        white-space: pre;
+        animation: loader-enter .4s var(--loader-ease) both;
+        animation-delay: calc(100ms + min(var(--i, 0) * 32ms, 200ms));
+      }
+      #preloader i {
+        width: 3.5em;
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        color: var(--peak);
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        animation: loader-spread .44s var(--loader-ease) .32s both;
+      }
+      #preloader i::after {
+        content: "";
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: currentColor;
+        animation: loader-glide 1.1s ease-in-out .54s infinite alternate;
+      }
     }
-</style>
-
-<div class="preloader">
-    <h2 class="ml13">
-        梔锿的个人博客
-    </h2>
-    <script>
-        var textWrapper = document.querySelector('.ml13');
-        // Split text into words
-        var words = textWrapper.textContent.trim().split(' ');
-
-        // Clear the existing content
-        textWrapper.innerHTML = '';
-
-        // Wrap each word and its letters in spans
-        words.forEach(function(word) {
-            var wordSpan = document.createElement('span');
-            wordSpan.classList.add('word');
-            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
-            textWrapper.appendChild(wordSpan);
-            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
-        });
-
-        var animation = anime.timeline({ loop: true })
-            .add({
-                targets: '.ml13 .letter',
-                translateY: [20, 0],
-                translateZ: 0,
-                opacity: [0, 1],
-                filter: ['blur(5px)', 'blur(0px)'],
-                easing: "easeOutExpo",
-                duration: 1200,
-                delay: (el, i) => 300 + 20 * i,
-            })
-            .add({
-                targets: '.ml13 .letter',
-                translateY: [0, -20],
-                opacity: [1, 0],
-                filter: ['blur(0px)', 'blur(5px)'],
-                easing: "easeInExpo",
-                duration: 1000,
-                delay: (el, i) => 15 * i,
-                complete: function() {
-                    hidePreloader();
-                }
-            }, '-=700');
-
-
-        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
-
-        // If the theme status is not found in local storage, check the preferred color scheme
-        if (themeStatus === undefined || themeStatus === null) {
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                themeStatus = 'dark';
-            } else {
-                themeStatus = 'light';
-            }
-        }
-
-        // Now you can use the themeStatus variable in your code
-        if (themeStatus) {
-            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
-            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
-        } else {
-            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
-            document.documentElement.style.setProperty('--preloader-text-color', '#000');
-        }
-
-        window.addEventListener('load', function () {
-            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
-        });
-
-        function hidePreloader() {
-            var preloader = document.querySelector('.preloader');
-            preloader.style.opacity = '0';
-            setTimeout(function () {
-                preloader.style.display = 'none';
-            }, 200);
-        }
-    </script>
-</div>
-
-<main class="page-container" id="swup">
-
-	
-
-	<div class="main-content-container flex flex-col justify-between min-h-dvh">
-		<div class="main-content-header">
-			<header class="navbar-container px-6 md:px-12">
-    <div class="navbar-content transition-navbar ">
-        <div class="left">
-            
-                <a class="logo-image h-8 w-8 sm:w-10 sm:h-10 mr-3" href="/">
-                    <img src="/images/iyutongy.webp" class="w-full h-full rounded-xs">
-                </a>
-            
-            <a class="logo-title" href="/">
-                
-                梔锿的个人博客
-                
-            </a>
-        </div>
-
-        <div class="right">
-            <!-- PC -->
-            <div class="desktop">
-                <ul class="navbar-list">
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/"
-                                        >
-                                    <i class="fa-regular fa-house fa-fw"></i>
-                                    首页
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/tags"
-                                        >
-                                    <i class="fa-regular fa-tags fa-fw"></i>
-                                    标签
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/categories"
-                                        >
-                                    <i class="fa-regular fa-folder fa-fw"></i>
-                                    分类
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/masonry/"
-                                        >
-                                    <i class="fa-solid fa-image fa-fw"></i>
-                                    相册
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/archives"
-                                        >
-                                    <i class="fa-regular fa-archive fa-fw"></i>
-                                    档案
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            
-
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class=""
-                                   href="/links"
-                                        >
-                                    <i class="fa-solid fa-link fa-fw"></i>
-                                    友商
-                                    
-                                </a>
-
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                    
-                        <li class="navbar-item search search-popup-trigger">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </li>
-                    
-                </ul>
-            </div>
-            <!-- Mobile -->
-            <div class="mobile">
-                
-                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                
-                <div class="icon-item navbar-bar">
-                    <div class="navbar-bar-middle"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile sheet -->
-    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
-        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/"
-                        >
-                            <span>
-                                首页
-                            </span>
-                            
-                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/tags"
-                        >
-                            <span>
-                                标签
-                            </span>
-                            
-                                <i class="fa-regular fa-tags fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/categories"
-                        >
-                            <span>
-                                分类
-                            </span>
-                            
-                                <i class="fa-regular fa-folder fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/masonry/"
-                        >
-                            <span>
-                                相册
-                            </span>
-                            
-                                <i class="fa-solid fa-image fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/archives"
-                        >
-                            <span>
-                                档案
-                            </span>
-                            
-                                <i class="fa-regular fa-archive fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-                
-                    
-
-                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
-                        
-                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                           href="/links"
-                        >
-                            <span>
-                                友商
-                            </span>
-                            
-                                <i class="fa-solid fa-link fa-sm fa-fw"></i>
-                            
-                        </a>
-                        
-
-                        
-                    </li>
-            
-
-            
-            
-                
-                    
-                    
-                    
-                    
-                    
-            
-        </ul>
-
-        <div class="statistics flex justify-around my-2.5">
-    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">28</div>
-        <div class="label text-third-text-color text-sm">标签</div>
-    </a>
-    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
-        <div class="label text-third-text-color text-sm">分类</div>
-    </a>
-    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">11</div>
-        <div class="label text-third-text-color text-sm">文章</div>
-    </a>
-</div>
-    </div>
-
-    <div class="window-mask"></div>
-
-</header>
-
-
-		</div>
-
-		<div class="main-content-body transition-fade-up">
-			
-
-			<div class="main-content">
-				<div class="post-page-container flex relative justify-between box-border w-full h-full">
-	<div class="article-content-container">
-
-		<div class="article-title relative w-full">
-			
-			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">文件内容批量化替换</h1>
-			</div>
-			
-		</div>
-
-		
-		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
-			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
-				<img src="/images/iyutongf.webp">
-			</div>
-			<div class="info flex flex-col justify-between">
-				<div class="author flex items-center">
-					<span class="name text-default-text-color text-lg font-semibold">梔锿-iyutong-雨桐</span>
-					
-					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv2</span>
-					
-				</div>
-				<div class="meta-info">
-					<div class="article-meta-info">
-    <span class="article-date article-meta-item">
-        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
-        <span class="desktop">2025-01-22 21:58:18</span>
-        <span class="mobile">2025-01-22 21:58:18</span>
-        <span class="hover-info">创建</span>
-    </span>
-    
-        <span class="article-date article-meta-item">
-            <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2025-01-22 21:58:18</span>
-            <span class="mobile">2025-01-22 21:58:18</span>
-            <span class="hover-info">更新</span>
-        </span>
-    
-
-    
-        <span class="article-categories article-meta-item">
-            <i class="fa-regular fa-folders"></i>&nbsp;
-            <ul>
-                
-                
-                    
-                        
-                        <li>
-                            <a href="/categories/PowerShell/">PowerShell</a>&nbsp;
-                        </li>
-                    
-                    
-                
-            </ul>
-        </span>
-    
-    
-        <span class="article-tags article-meta-item">
-            <i class="fa-regular fa-tags"></i>&nbsp;
-            <ul>
-                
-                    <li>
-                        <a href="/tags/%E5%88%86%E4%BA%AB/">分享</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/%E8%84%9A%E6%9C%AC/">脚本</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/PowerShell/">PowerShell</a>&nbsp;
-                    </li>
-                
-                    <li>
-                        | <a href="/tags/ps1/">ps1</a>&nbsp;
-                    </li>
-                
-            </ul>
-        </span>
-    
-
-    
-    
-        <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.5k 字</span>
-        </span>
-    
-    
-        <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>5 分钟</span>
-        </span>
-    
-    
-        <span class="article-pv article-meta-item">
-            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
-        </span>
-    
-</div>
-
-				</div>
-			</div>
-		</div>
-		
-
-		
-
-
-		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="一、介绍"><a   href="#一、介绍"  class="headerlink" title="一、介绍"></a>一、介绍</h2><p>最近在开发嵌入式操作系统，因为UI部分使用可视化工具制作的，所以需要编译UI为C语言并放到项目文件中，又因为可视化工具直接导出的C语言文件引入库的部分与我项目不一样，每次导出后想编译都需要手动修改，非常麻烦，并且浪费时间，所以学了一下Windows系统的脚本语言 <code>PowerShell</code> 写了个批处理程序来实现自动化批量修改。  </p>
-<blockquote>
-<p><code>PowerShell</code> 是微软在 <code>Windows10</code> 开始引入的全新脚本，后缀文件为<code>.ps1</code>，只能在Windows10之后的系统中运行。  </p>
-</blockquote>
-<h2 id="二、代码开发"><a   href="#二、代码开发"  class="headerlink" title="二、代码开发"></a>二、代码开发</h2><h3 id="1-获取所有指定扩展名的文件并递归搜索子文件夹"><a   href="#1-获取所有指定扩展名的文件并递归搜索子文件夹"  class="headerlink" title="1.获取所有指定扩展名的文件并递归搜索子文件夹"></a>1.获取所有指定扩展名的文件并递归搜索子文件夹</h3><p>这里我们使用 <code>Get-ChildItem</code> 命令获取指定路径下的文件和文件夹。  </p>
-<blockquote>
-<p><code>-Path</code>：指定要获取子项的路径。默认为当前路径。<br><code>-Recurse</code>：递归地获取指定路径下的所有子项。<br><code>-Include</code>：只获取具有指定名称模式的文件或文件夹。<br><code>-Exclude</code>：排除具有指定名称模式的文件或文件夹。<br><code>-Filter</code>：使用 Windows Shell 表达式来筛选文件和文件夹。<br><code>-Name</code>：仅返回文件和文件夹的名称，而不是完整路径。<br><code>-Force</code>：强制获取文件和文件夹，即使它们被隐藏或系统文件也是如此。  </p>
-</blockquote>
-<p>然后使用 <code>ForEach-Object</code> 命令对每个输入的对象执行指定的操作。  </p>
-<blockquote>
-<p><code>-InputObject</code>：指定要处理的对象。通常通过管道传递。<br><code>-Begin</code>：在处理任何对象之前执行的脚本块。<br><code>-Process</code>：对每个输入对象执行的脚本块。<br><code>-End</code>：在处理所有对象之后执行的脚本块。<br><code>-Remaining</code>：在管道关闭后，对剩余的对象执行的脚本块。<br><code>-ThrottleLimit</code>：限制并发操作的数量。  </p>
-</blockquote>
-<h4 id="事例："><a   href="#事例："  class="headerlink" title="事例："></a>事例：</h4><div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Get-ChildItem -Path &quot;文件夹路径&quot; -Recurse -Include &quot;文件后缀&quot; | ForEach-Object &#123;</span><br><span class="line"><span class="meta prompt_"> # </span><span class="language-bash">需要批处理的脚本</span></span><br><span class="line"><span class="meta prompt_"> # </span><span class="language-bash">可通过 <span class="variable">$_</span> 变量来获取当前管道中的对象</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-
-<h3 id="2-使用指定的编码读取文件的全部内容"><a   href="#2-使用指定的编码读取文件的全部内容"  class="headerlink" title="2.使用指定的编码读取文件的全部内容"></a>2.使用指定的编码读取文件的全部内容</h3><p>这里我们使用 <code>Get-Content</code> 命令读取上一步中获取到的文件内容。</p>
-<blockquote>
-<p><code>-Path</code>：指定要读取内容的文件的路径。可以使用通配符来选择多个文件。<br><code>-ReadCount</code>：指定每次读取的行数。默认值为 1，表示一次读取一行。<br><code>-TotalCount</code>：指定要读取的总行数。可以是一个数字或 All，表示读取所有行。<br><code>-Tail</code>：指定要读取的最后几行。例如，-Tail 10 表示读取最后 10 行。<br><code>-Wait</code>：持续监视文件，并在有新内容时读取。适用于日志文件等场景。<br><code>-Delimiter</code>：指定行分隔符。默认为换行符。<br><code>-Encoding</code>：指定文件的编码格式。例如，UTF8、ASCII 等。<br><code>-Raw</code>：以原始格式读取文件内容，不进行任何处理。<br><code>-NoNewline</code>：在输出内容时不添加换行符。  </p>
-</blockquote>
-<h4 id="事例：-1"><a   href="#事例：-1"  class="headerlink" title="事例："></a>事例：</h4><div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">把读取到的内容复值给变量 content</span></span><br><span class="line"><span class="meta prompt_">$</span><span class="language-bash">content = Get-Content <span class="variable">$_</span>.FullName -Raw -Encoding UTF8</span></span><br></pre></td></tr></table></figure></div>
-<h3 id="3-遍历所以替换规则并进行替换"><a   href="#3-遍历所以替换规则并进行替换"  class="headerlink" title="3.遍历所以替换规则并进行替换"></a>3.遍历所以替换规则并进行替换</h3><p>因为往往我们需要替换好几组数据所以我们先创建一个哈希表然后在用 <code>foreach</code> 循环遍历哈希表  </p>
-<h4 id="事例：-2"><a   href="#事例：-2"  class="headerlink" title="事例："></a>事例：</h4><div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_"># </span><span class="language-bash">创建哈希表，并复值给变量 replacements</span></span><br><span class="line"><span class="meta prompt_">$</span><span class="language-bash">replacements = @&#123;</span></span><br><span class="line">    &#x27;原来的文字1&#x27; = &#x27;替换后的文字1&#x27;</span><br><span class="line">    &#x27;原来的文字2&#x27; = &#x27;替换后的文字2&#x27;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">foreach ($key in $replacements.Keys) &#123;</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">需要处理的操作代码</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-
-<p>然后使用 <code>-replace</code> 运算符，对字符串进行查找和替换操作</p>
-<h4 id="事例：-3"><a   href="#事例：-3"  class="headerlink" title="事例："></a>事例：</h4><div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">$</span><span class="language-bash">content = <span class="variable">$content</span> -replace <span class="variable">$key</span>, <span class="variable">$replacements</span>[<span class="variable">$key</span>]</span></span><br></pre></td></tr></table></figure></div>
-
-<h3 id="4-将替换后的内容使用指定的编码写回文件"><a   href="#4-将替换后的内容使用指定的编码写回文件"  class="headerlink" title="4.将替换后的内容使用指定的编码写回文件"></a>4.将替换后的内容使用指定的编码写回文件</h3><p>这里我们使用 <code>Set-Content</code> 命令把文本保存到文件中去。</p>
-<blockquote>
-<p>-Path：指定要写入内容的文件的路径。可以使用通配符来选择多个文件。<br>-Value：指定要写入文件的内容。可以是字符串、数组或其他对象。<br>-Force：强制写入文件，即使文件已存在或只读。<br>-Append：将内容追加到文件末尾，而不是覆盖现有内容。<br>-Encoding：指定文件的编码格式。例如，UTF8、ASCII 等。<br>-PassThru：将输出发送到管道，而不是写入文件。  </p>
-</blockquote>
-<h4 id="事例：-4"><a   href="#事例：-4"  class="headerlink" title="事例："></a>事例：</h4><div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Set-Content -Path $_.FullName -Value $content -Encoding UTF8</span><br></pre></td></tr></table></figure></div>
-
-<h2 id="三、完整代码"><a   href="#三、完整代码"  class="headerlink" title="三、完整代码"></a>三、完整代码</h2><p>废话不多说直接上代码</p>
-<div class="code-container" data-rel="Shell"><figure class="iseeu highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">iyutong.cn</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">定义要修改的文件夹路径</span></span><br><span class="line"><span class="meta prompt_">$</span><span class="language-bash">folder = <span class="string">&quot;D:\Project\CLion\esp32s3\src\ui&quot;</span></span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">定义要替换的多组文字</span></span><br><span class="line"><span class="meta prompt_">$</span><span class="language-bash">replacements = @&#123;</span></span><br><span class="line">    &#x27;#include &quot;custom.h&quot;&#x27; = &#x27;#include &quot;../custom/custom.h&quot;&#x27;</span><br><span class="line">    &#x27;#include &quot;lvgl/lvgl.h&quot;&#x27; = &#x27;#include &quot;lvgl.h&quot;&#x27;</span><br><span class="line">    &#x27;#include &quot;lv_font.h&quot;&#x27; = &#x27;#include &quot;lvgl.h&quot;&#x27;</span><br><span class="line">    &#x27;#include &quot;gui_guider.h&quot;&#x27; = &#x27;#include &quot;../generated/gui_guider.h&quot;&#x27;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">定义要修改的文件扩展名</span></span><br><span class="line"><span class="meta prompt_">$</span><span class="language-bash">fileExtensions = @(<span class="string">&quot;.h&quot;</span>, <span class="string">&quot;.c&quot;</span>)</span></span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">定义文件编码</span></span><br><span class="line"><span class="meta prompt_">$</span><span class="language-bash">encoding = <span class="string">&quot;UTF8&quot;</span></span></span><br><span class="line">Get-ChildItem -Path $folder -Recurse -Include $fileExtensions | ForEach-Object &#123;</span><br><span class="line">    $content = Get-Content $_.FullName -Raw -Encoding $encoding</span><br><span class="line">    foreach ($key in $replacements.Keys) &#123;</span><br><span class="line">        $content = $content -replace $key, $replacements[$key]</span><br><span class="line">    &#125;</span><br><span class="line">    Set-Content -Path $_.FullName -Value $content -Encoding $encoding</span><br><span class="line">&#125;</span><br><span class="line">Write-Host &quot;批量化替换成功！&quot;</span><br><span class="line">Read-Host -Prompt &quot;按回车建退出...&quot;</span><br></pre></td></tr></table></figure></div>
-
-
-  <div class="note p-4 mb-4 rounded-small markdown-body warning">
-    <p>定义要替换的多组文字时，建议把需要修改文字的前后内容都添加进去，就行我代码中一样，防止在代码发生重复运行时出现重复添加文字的情况发生。 </p>
-
+    @keyframes loader-glow { from { opacity: 0; transform: scale(.6); } }
+    @keyframes loader-rise { from { opacity: 0; translate: var(--from-x, 0) 30px; } }
+    @keyframes loader-spread { from { opacity: 0; transform: scaleX(0); } }
+    @keyframes loader-sun { from { transform: translate(-3px, 7px); } to { transform: translate(3px, -3px); } }
+    @keyframes loader-enter { from { opacity: 0; transform: translateY(.35em); } }
+    @keyframes loader-glide { to { transform: translateX(150%); } }
+    @keyframes loader-show { from { opacity: 0; } }
+  </style>
+  <script type="module" crossorigin src="/assets/index.C7UklDVd.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="/assets/post.Delzobcg.js">
+<link rel="modulepreload" crossorigin href="/assets/文件内容批量化替换.BEtnbQzB.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.DNEaQJlT.js">
+<link rel="modulepreload" crossorigin href="/assets/PostArt.wfiH32zw.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文件内容批量化替换 - 梔锿的个人博客</title>
+<meta name="description" content="用 PowerShell 递归查找 .c 和 .h 文件，先预览要改的路径，再批量替换头文件引用。示例保留 UTF-8 文件原有的换行和 BOM。">
+<meta property="og:description" content="用 PowerShell 递归查找 .c 和 .h 文件，先预览要改的路径，再批量替换头文件引用。示例保留 UTF-8 文件原有的换行和 BOM。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:locale:alternate" content>
+<meta property="og:site_name" content="梔锿的个人博客">
+<meta property="og:title" content="文件内容批量化替换">
+<meta property="og:image" content="https://www.iyutong.cn/images/wjnrplhcl/0.webp">
+<meta property="og:image:alt" content="文件内容批量化替换">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.iyutong.cn/posts/fca88aae/">
+<meta name="generator" content="Valaxy 1.7.1">
+<link rel="alternate" type="application/rss+xml" title="梔锿的个人博客" href="https://www.iyutong.cn/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="梔锿的个人博客" href="https://www.iyutong.cn/atom.xml">
+<link rel="canonical" href="https://www.iyutong.cn/posts/fca88aae/">
+<meta property="og:image:width" content="2562">
+<meta property="og:image:height" content="1602">
+</head>
+<body>
+  <div id="preloader" role="status" aria-label="正在加载">
+    <svg viewBox="0 0 120 60" aria-hidden="true">
+      <clipPath id="loader-horizon"><rect width="120" height="49"/></clipPath>
+      <g clip-path="url(#loader-horizon)">
+        <g class="loader-sun" fill="var(--sun)">
+          <circle cx="77" cy="22" r="19" opacity=".14"/>
+          <circle cx="77" cy="22" r="12"/>
+        </g>
+        <path class="loader-far" fill="currentColor" d="M2 49 35 15 52 31 63 22 85 42 98 34 118 49Z"/>
+        <g class="loader-near">
+          <path fill="currentColor" d="M2 49 22 36 30 40 52 20 76 41 88 33 118 49Z"/>
+          <path fill="var(--snow)" d="M40 31 52 20 65 31.4 54 27 50 30 48 27Z"/>
+        </g>
+      </g>
+      <path class="loader-water" stroke="currentColor" stroke-linecap="round" stroke-width="2" opacity=".6" d="M24 54h35m8 0h26m-53 5h38"/>
+    </svg>
+    <div><span style="--i:0">梔</span><span style="--i:1">锿</span><span style="--i:2">的</span><span style="--i:3">个</span><span style="--i:4">人</span><span style="--i:5">博</span><span style="--i:6">客</span></div>
+    <i aria-hidden="true"></i>
   </div>
-
-<h2 id="四、运行脚本"><a   href="#四、运行脚本"  class="headerlink" title="四、运行脚本"></a>四、运行脚本</h2><p>新建一个 <code>.txt</code> 文本文件<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/0.webp"
-                      alt="新建"
-                ><figcaption>新建</figcaption></figure><br>重命名，并修改后缀名为 <code>.ps1</code><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/1.webp"
-                      alt="重命名"
-                ><figcaption>重命名</figcaption></figure><br>用记事本打开文件<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/2.webp"
-                      alt="打开"
-                ><figcaption>打开</figcaption></figure><br>把<a   href="#%E4%B8%89-%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81" >步骤三</a>中的代码复制到文件中，并保存文件（快捷键 <code>Ctrl</code>+<code>S</code>）<br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/3.webp"
-                      alt="保存"
-                ><figcaption>保存</figcaption></figure><br>右键文件选择 <code>使用 PowerShell 运行</code><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/4.webp"
-                      alt="运行"
-                ><figcaption>运行</figcaption></figure><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/5.webp"
-                      alt="运行"
-                ><figcaption>运行</figcaption></figure></p>
-<h2 id="五、补充"><a   href="#五、补充"  class="headerlink" title="五、补充"></a>五、补充</h2><p>如果运行代码中文乱码，请另存文件并修改编码为 <code>ANSI</code><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/6.webp"
-                      alt="乱码"
-                ><figcaption>乱码</figcaption></figure><br><figure class="image-caption"><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/../images/wjnrplhcl/7.webp"
-                      alt="乱码"
-                ><figcaption>乱码</figcaption></figure></p>
-
-		</div>
-
-		
-		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
-			<div class="article-copyright-info-container">
-    <ul>
-        <li><strong>标题:</strong> 文件内容批量化替换</li>
-        <li><strong>作者:</strong> 梔锿-iyutong-雨桐</li>
-        <li><strong>创建于
-                :</strong> 2025-01-22 21:58:18</li>
-        
-            <li>
-                <strong>更新于
-                    :</strong> 2025-01-22 21:58:18
-            </li>
-        
-        <li>
-            <strong>链接:</strong> https://www.iyutong.cn/posts/fca88aae/
-        </li>
-        <li>
-            <strong>
-                版权声明:
-            </strong>
-            
-
-            
-                版权所有 &#169 梔锿-iyutong-雨桐，禁止转载。
-            
-        </li>
-    </ul>
-</div>
-
-		</div>
-		
-
-		
-		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/%E5%88%86%E4%BA%AB/">#分享</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/%E8%84%9A%E6%9C%AC/">#脚本</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/PowerShell/">#PowerShell</a>&nbsp;
-			</li>
-			
-			<li class="tag-item mx-0.5">
-				<a href="/tags/ps1/">#ps1</a>&nbsp;
-			</li>
-			
-		</ul>
-		
-
-		
-  <div class="recommended-article px-2 sm:px-6 md:px-8">
-   <div class="recommended-desktop">
-    <div class="recommended-article-header text-xl md:text-3xl font-bold mt-10">
-     <i aria-hidden="true"></i><span>推荐阅读</span>
-    </div>
-    <div class="recommended-article-group"><a class="recommended-article-item" href="/posts/c079e252/" title="Markdown教程" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="Markdown教程" class="!max-w-none">
-  <span class="title">Markdown教程</span>
-</a><a class="recommended-article-item" href="/posts/b8f5a6aa/" title="思绪思维导图VIP破解" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="思绪思维导图VIP破解" class="!max-w-none">
-  <span class="title">思绪思维导图VIP破解</span>
-</a><a class="recommended-article-item" href="/posts/4b11e0b6/" title="Java打包成exe" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="Java打包成exe" class="!max-w-none">
-  <span class="title">Java打包成exe</span>
-</a></div>
-   </div>
-   <div class="recommended-mobile">
-   <div class="recommended-article-header text-xl md:text-3xl font-bold mt-10">
-     <i aria-hidden="true"></i><span>推荐阅读</span>
-   </div>
-   <div class="recommended-article-group"><a class="recommended-article-item" href="/posts/c079e252/" title="Markdown教程" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="Markdown教程" class="!max-w-none">
-  <span class="title">Markdown教程</span>
-</a><a class="recommended-article-item" href="/posts/b8f5a6aa/" title="思绪思维导图VIP破解" rel="bookmark">
-  <img src="/images/wallhaven-wqery6-light.webp" alt="思绪思维导图VIP破解" class="!max-w-none">
-  <span class="title">思绪思维导图VIP破解</span>
-</a></div>
-   </div>
-  </div>
-
-		
-		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
-			
-			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="prev" rel="prev" href="/posts/4b11e0b6/">
-					<span class="left arrow-icon flex justify-center items-center">
-						<i class="fa-solid fa-chevron-left"></i>
-					</span>
-					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">Java打包成exe</span>
-						<span class="post-nav-item">上一篇</span>
-					</span>
-				</a>
-			</div>
-			
-			
-			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="next" rel="next" href="/posts/4fc161a6/">
-					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">学习通插件安装与使用</span>
-						<span class="post-nav-item">下一篇</span>
-					</span>
-					<span class="right arrow-icon flex justify-center items-center">
-						<i class="fa-solid fa-chevron-right"></i>
-					</span>
-				</a>
-			</div>
-			
-		</div>
-		
-
-
-		
-		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
-			<div class="comments-container mt-10 w-full ">
-    <div id="comment-anchor" class="w-full h-2.5"></div>
-    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
-        评论
-    </div>
-    
-
-        
-            
-    <div id="waline"></div>
-    <script type="module" data-swup-reload-script>
-      import { init } from '/js/libs/waline.js';
-
-      function loadWaline() {
-        init({
-          el: '#waline',
-          serverURL: 'https://pl.blog.iyutong.cn',
-          dark: 'body[class~="dark-mode"]',
-          reaction: true,
-          requiredMeta: ['nick', 'mail'],
-          emoji: [],
-                    lang: 'zh-CN',
-          login: 'force',
-        });
-      }
-
-      if (typeof swup !== 'undefined') {
-        loadWaline();
-      } else {
-        window.addEventListener('DOMContentLoaded', loadWaline);
-      }
-    </script>
-
-
-
-        
-    
-</div>
-
-		</div>
-		
-	</div>
-
-	
-	<div class="toc-content-container">
-		<div class="post-toc-wrap">
-	<div class="post-toc">
-		<div class="toc-title">目录</div>
-		<div class="page-title">文件内容批量化替换</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%8B%E7%BB%8D"><span class="nav-text">一、介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%BB%A3%E7%A0%81%E5%BC%80%E5%8F%91"><span class="nav-text">二、代码开发</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E6%8C%87%E5%AE%9A%E6%89%A9%E5%B1%95%E5%90%8D%E7%9A%84%E6%96%87%E4%BB%B6%E5%B9%B6%E9%80%92%E5%BD%92%E6%90%9C%E7%B4%A2%E5%AD%90%E6%96%87%E4%BB%B6%E5%A4%B9"><span class="nav-text">1.获取所有指定扩展名的文件并递归搜索子文件夹</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%8B%E4%BE%8B%EF%BC%9A"><span class="nav-text">事例：</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AE%9A%E7%9A%84%E7%BC%96%E7%A0%81%E8%AF%BB%E5%8F%96%E6%96%87%E4%BB%B6%E7%9A%84%E5%85%A8%E9%83%A8%E5%86%85%E5%AE%B9"><span class="nav-text">2.使用指定的编码读取文件的全部内容</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%8B%E4%BE%8B%EF%BC%9A-1"><span class="nav-text">事例：</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%81%8D%E5%8E%86%E6%89%80%E4%BB%A5%E6%9B%BF%E6%8D%A2%E8%A7%84%E5%88%99%E5%B9%B6%E8%BF%9B%E8%A1%8C%E6%9B%BF%E6%8D%A2"><span class="nav-text">3.遍历所以替换规则并进行替换</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%8B%E4%BE%8B%EF%BC%9A-2"><span class="nav-text">事例：</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%8B%E4%BE%8B%EF%BC%9A-3"><span class="nav-text">事例：</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%B0%86%E6%9B%BF%E6%8D%A2%E5%90%8E%E7%9A%84%E5%86%85%E5%AE%B9%E4%BD%BF%E7%94%A8%E6%8C%87%E5%AE%9A%E7%9A%84%E7%BC%96%E7%A0%81%E5%86%99%E5%9B%9E%E6%96%87%E4%BB%B6"><span class="nav-text">4.将替换后的内容使用指定的编码写回文件</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%8B%E4%BE%8B%EF%BC%9A-4"><span class="nav-text">事例：</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="nav-text">三、完整代码</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%BF%90%E8%A1%8C%E8%84%9A%E6%9C%AC"><span class="nav-text">四、运行脚本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%A1%A5%E5%85%85"><span class="nav-text">五、补充</span></a></li></ol>
-
-	</div>
-</div>
-	</div>
-	
-</div>
-			</div>
-
-			
-		</div>
-
-		<div class="main-content-footer">
-			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
-    <div class="info-container py-3 text-center">
-        
-        <div class="text-center">
-            &copy;
-            
-              <span>2022</span>
-              -
-            
-            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">梔锿-iyutong-雨桐</a>
-            
-                
-                <p class="post-count space-x-0.5">
-                    <span>
-                        共撰写了 11 篇文章
-                    </span>
-                    
-                        <span>
-                            共 9.3k 字
-                        </span>
-                    
-                </p>
-            
-        </div>
-        
-            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
-            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
-                
-                    <span id="busuanzi_container_site_uv" class="lg:!block">
-                        <span class="text-sm">访问人数</span>
-                        <span id="busuanzi_value_site_uv"></span>
-                    </span>
-                
-                
-                    <span id="busuanzi_container_site_pv" class="lg:!block">
-                        <span class="text-sm">总访问量</span>
-                        <span id="busuanzi_value_site_pv"></span>
-                    </span>
-                
-            </div>
-        
-        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
-            <span class="lg:block text-sm">梔锿-iyutong-雨桐</span>
-            <span class="text-sm lg:block">永远相信美好的事情即将到来</span>
-        </div>
-
-            <div class="icp-info my-1">
-                <a href="https://beian.mps.gov.cn/#/query/webSearch?code=37012402000285" target="_blank" rel="nofollow">
-                    <img style="display: inline-block;width: 16px;height: 16px;background-size: cover;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAoCAYAAACWwljjAAAFQklEQVRYw+3Wa1BUdRjH8SOpMeg4WhZGpDIxiaaTeUFgWrxE4AVRQJGlRRAVIV1JkbgMgQLi5AVBQSVLSp0xlEAUKBEEFZCrCstll8UV2AV2YbmoGCrYv31+R95UL5pmmtamZ+bz6rz5nvOc/5zDcX9jGLs/iTxuyvIlWYkRFeTHA2HVRFtzfhthTG5KuH96/vUgNlC4mMgyw1NJit/aAXLKazYje9xtIMZ/OZz50gW+9hcNkvoLEemEPbnrSP47QYwxQ5Ifv54RqzcXwFFvSyjaOhfavN8F7Y5ZcC/HH9JOB4LNa9Zw5YA76OZV8vIGMdZtSp7cDrtOnOavYiQhTAiPwi1AMtIQaqyngsxpBtw2GAGDKfaQmpUAa6xc4Vfp4UtEdzAMycsT9JQ1Tyctl/2eEkuTlYysF/rCUNxMqDEzgTqzSXBnpgnIHCzgjvEEuD52DLBr3rA1MAaWmNtB582wdtIljZ9G9D+IPU6aTxIPBjHCcXvg3CEh9K2fDLWvjIH6D6fwTIyheuwEqLUyhzLOALq8pkN+bgRw3HY4FBsMzxojZxP9DequLjAlQwVrbpIjhyIY4UYGQ/buhdBqPxlk3Gion2IMDQIz3kJe/ZS34I7uHkmD7VSQVgYDNyIAwsNCgfXGXoOBPjP9DKrOCAogA2etGTmTHAMcFwFZye7wS5QlVHGjoEw4A2qPCUBZ6AzNcQ5Q/YYRdO+YB1U3dsDwypLio4FJ3ECryIzWz6Cm3NgTRHN8HiPF6eHAGSbAdh8feFZkB7krzaHE9h2o85sDsiAbkIsXQMN+e2CtGyF0kzdwXCgU5++D/ouLQFV4OEU/g2Q/iNuIPNaKkQflAWBqexxGjhLDVUcL6IwSQN3SGVChe6FJg9dckCx6D1QBliDZLIAxo7eA8eyv4KE0BJqTrHkZvnL9DJKn+Twmt0NsGGHZy2Dn3kQYfsQ53Hh4/r4RNGz8AIpdzKEuaAF0RC2E57MmQgE3ATjuM/CPiANW7AqSfQJQ5vk362eQKmd3JrmXsoSRocpNIMnbB9zbceDIWUPmuHFQNMkISqa9DpUvNK6YDpW2s8DfwBK48WFQnhMCgzUBoLy0BrRVe5P0NWjPLdKUsJiR1tR1wGp8IeZwMgx/SrgRvjxuAziNcwLvyathLOcJHLflhRDYGRYFrNET2rJ5yvPLoas0tOj/oL8UpC4JHyTSU+6MNCS4gvKoAB5WiKG+MAQSg0WwLXQ/ZJ3xhao0FxB5hYCbUwAEfhEF3Td8QP2dAOQnPwFlxgrolUVq9TPoaX+ZB2nLc2Gk6awj1MU78HZZwJMid2Byb550JQwVO0NfxlJgdz14vWKeRAiK6DlQF28PLZdcoLNcBIO92bb6GTQ8Q/13RURT6tlH2gvXMlITLYD6uI+gp2ozdF0VQXumM6ivCqGvahM8kPiDItkeGo8tB025GFQ3xFrSr06zI3/4yde7oN7m0sWk5eKWDqK5JWJQvAHac9ygq3Adr9gTNNc3QG85rzPfHe5/7wDtPwuhp/Zz6CjyhaZzwi6ivfetHdH/oP77+3PJQOsuRnqkQdCa4wWqyx6gyecpL64GTaEX7ycXUJz4GJp1B4O0X/Hg0Xp1tFV+8Ei1k6c5coHofxBrrzQinbKYo0SVJ+wn6iurGHlY5gY911aDJnMFaHXXiDp9GQyvtKfUA9QFTtBZ7gPdit0tpFd9OpwwFmlA9D/o9yNLDpxIKmI8PMnNSNtviCLVpYTITzrXEGWaq4qos0WgOPdpCenIF+eRrurjB4k0PXopYZG6gMg/D/gNBUxhAbSAmKMAAAAASUVORK5CYII=">
-                    鲁公网安备37012402000285号
-                </a>
-            </div>
-            <div class="icp-info my-1">
-                <a target="_blank" rel="nofollow" href="https://beian.miit.gov.cn/">
-                    鲁ICP备2025144242号-1
-                </a>
-            </div>
-            <div class="icp-info my-1">
-                <a href="https://icp.gov.moe/?keyword=20256525" target="_blank" rel="nofollow">
-                    萌ICP备20256525号
-                </a>
-            </div>
-
-        
-            <div>
-                博客已运行 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
-            </div>
-        
-        
-            <script data-swup-reload-script>
-                try {
-                    function odometer_init() {
-                    const elements = document.querySelectorAll('.odometer');
-                    elements.forEach(el => {
-                        new Odometer({
-                            el,
-                            format: '( ddd).dd',
-                            duration: 200
-                        });
-                    });
-                    }
-                    odometer_init();
-                } catch (error) {}
-            </script>
-        
-        
-            
-                
-        
-                
-        
-        
-    </div>  
-</footer>
-		</div>
-	</div>
-
-	
-	<div class="post-tools">
-		<div class="post-tools-container">
-	<ul class="article-tools-list">
-		<!-- TOC aside toggle -->
-		
-		<li class="right-bottom-tools page-aside-toggle">
-			<i class="fa-regular fa-outdent"></i>
-		</li>
-		
-
-		<!-- go comment -->
-		
-		<li class="go-comment">
-			<i class="fa-regular fa-comments"></i>
-		</li>
-		
-	</ul>
-</div>
-	</div>
-	
-
-	<div class="right-side-tools-container">
-		<div class="side-tools-container">
-	<ul class="hidden-tools-list">
-		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
-			<i class="fa-regular fa-magnifying-glass-plus"></i>
-		</li>
-
-		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
-			<i class="fa-regular fa-magnifying-glass-minus"></i>
-		</li>
-
-		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
-			<i class="fa-regular fa-moon"></i>
-		</li>
-
-		<!-- rss -->
-		
-
-		
-
-		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
-			<i class="fa-regular fa-arrow-down"></i>
-		</li>
-	</ul>
-
-	<ul class="visible-tools-list">
-		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
-			<i class="fa-regular fa-cog fa-spin"></i>
-		</li>
-		
-		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
-			<i class="arrow-up fas fa-arrow-up"></i>
-			<span class="percent"></span>
-		</li>
-		
-		
-	</ul>
-</div>
-	</div>
-
-	<div class="image-viewer-container">
-	<img src="">
-</div>
-
-	
-	<div class="search-pop-overlay">
-	<div class="popup search-popup">
-		<div class="search-header">
-			<span class="search-input-field-pre">
-				<i class="fa-solid fa-keyboard"></i>
-			</span>
-			<div class="search-input-container">
-				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="站内搜索您需要的内容..." spellcheck="false" type="search" class="search-input">
-			</div>
-			<span class="popup-btn-close">
-				<i class="fa-solid fa-times"></i>
-			</span>
-		</div>
-		<div id="search-result">
-			<div id="no-result">
-				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
-			</div>
-		</div>
-	</div>
-</div>
-	
-
-</main>
-
-
-
-<script src="/js/build/libs/Swup.min.js"></script>
-
-<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
-
-<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
-
-<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
-
-<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
-
-<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
-
-<script>
-    const swup = new Swup({
-        plugins: [
-            new SwupScriptsPlugin({
-                optin: true,
-            }),
-            new SwupProgressPlugin(),
-            new SwupScrollPlugin({
-                offset: 80,
-            }),
-            new SwupSlideTheme({
-                mainElement: ".main-content-body",
-            }),
-            new SwupPreloadPlugin(),
-        ],
-        containers: ["#swup"],
-    });
-</script>
-
-
-
-
-	
-<script src="/js/build/tools/imageViewer.js" type="module"></script>
-
-<script src="/js/build/utils.js" type="module"></script>
-
-<script src="/js/build/main.js" type="module"></script>
-
-<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
-
-<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
-
-<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
-
-<script src="/js/build/layouts/categoryList.js" type="module"></script>
-
-
-
-    
-<script src="/js/build/tools/localSearch.js" type="module"></script>
-
-
-
-
-    
-<script src="/js/build/tools/codeBlock.js" type="module"></script>
-
-
-
-
-    
-<script src="/js/build/layouts/lazyload.js" type="module"></script>
-
-
-
-
-    
-<script src="/js/build/tools/runtime.js"></script>
-
-    
-<script src="/js/build/libs/odometer.min.js"></script>
-
-    
-<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
-
-
-
-
+  <link rel="stylesheet" crossorigin href="/assets/style.BKGHR5kC.css">
+  <script>
+    // The preceding stylesheets have settled. Watch for the first rendered
+    // page, whether it comes from static HTML or the development server.
+    {
+      const loader = document.getElementById('preloader')
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('#page-content > *')) return
+        observer.disconnect()
+        const opacity = Number(getComputedStyle(loader).opacity)
+        if (!opacity || !loader.getClientRects().length || !loader.animate || !loader.getAnimations) {
+          loader.remove()
+          return
+        }
+
+        // Let the title recede before the text underneath becomes prominent.
+        const animations = loader.getAnimations({ subtree: true })
+        const fade = loader.animate([{ opacity }, { opacity: 0 }], {
+          duration: 420 * opacity, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
+        })
+        fade.onfinish = fade.oncancel = () => loader.remove()
+
+        // Mirror the stagger from its current position, even mid-intro.
+        let elapsed = 0
+        const intro = []
+        for (const animation of animations) {
+          if (animation.animationName === 'loader-show') continue
+          const { endTime } = animation.effect.getComputedTiming()
+          if (endTime === Infinity) {
+            animation.pause()
+            continue
+          }
+          elapsed = Math.max(elapsed, Math.min(animation.currentTime, endTime))
+          intro.push({ animation, endTime })
+        }
+        for (const { animation, endTime } of intro) {
+          // Restart on the same frame as the fade, even after a long task.
+          animation.cancel()
+          animation.effect.updateTiming({ direction: 'reverse', delay: elapsed - endTime })
+          animation.playbackRate = 2.2
+          animation.play()
+        }
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+      loader.classList.add('animated')
+    }
+  </script>
   
-<script src="/js/build/libs/Typed.min.js"></script>
-
+  <div id="app"><!--[--><!--[--><!----><!--[--><!--]--><!----><!--]--><!--[--><div id="reading-progress" class="fixed top-0 left-0 z-50 h-0.5 bg-primary" role="progressbar" aria-label="阅读进度" aria-valuenow="0" style="width:0%;display:none;"></div><div id="site" class="relative w-full"><a class="skip-to-content" href="#page-content">跳到正文</a><!----><div id="page-shell" class="relative flex min-h-dvh flex-col justify-between pt-[var(--current-navbar-height)] transition-[padding] duration-200"><div id="page-header" data-state="visible" class="fixed top-0 right-0 z-40 h-[var(--current-navbar-height)] w-full transition-[translate,height] duration-200 data-[state=hidden]:-translate-y-full"><header id="navbar" class="navbar flex h-full w-full items-center justify-center"><div data-navbar-content data-navbar-width="pages" class="relative z-30 h-full"><a href="/" class="va-link navbar-brand font-title"><!--[--><img src="/images/iyutongy.webp" width="36" height="36" alt><span class="truncate">梔锿的个人博客</span><!--]--></a><nav class="navbar-primary h-full" aria-label="主导航"><ul class="navbar-links"><!--[--><li><a href="/" class="va-link navbar-link"><!--[-->首页<!--]--></a></li><li><a href="/tags/" class="va-link navbar-link"><!--[-->标签<!--]--></a></li><li><a href="/categories/" class="va-link navbar-link"><!--[-->分类<!--]--></a></li><li><a href="/masonry/" class="va-link navbar-link"><!--[-->相册<!--]--></a></li><li><a href="/archives/" class="va-link navbar-link"><!--[-->档案<!--]--></a></li><li><a href="/links/" class="va-link navbar-link"><!--[-->友商<!--]--></a></li><!--]--></ul></nav><div class="navbar-actions"><button data-search-trigger aria-label="搜索文章" title="搜索文章 (/)" aria-keyshortcuts="/" aria-haspopup="dialog" aria-controls="local-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><span>搜索文章</span><kbd>/</kbd></button><button id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题"><i class="fa-regular fa-moon dark:hidden" aria-hidden="true"></i><i class="fa-regular fa-brightness hidden dark:inline-block" aria-hidden="true"></i></button><button id="navbar-toggle" aria-controls="navbar-drawer" aria-expanded="false" aria-label="导航"><span class="navbar-toggle-line"></span></button></div></div><nav id="navbar-drawer" data-state="closed" aria-hidden="true" inert aria-label="导航" class="absolute top-0 left-0 z-20 flex h-dvh w-full translate-x-full flex-col justify-between overflow-y-auto pt-[var(--navbar-height)] pb-5 transition-transform duration-300 data-[state=open]:translate-x-0"><ul class="flex flex-col px-4"><!--[--><li><a href="/" class="va-link flex w-full items-center justify-between"><!--[--><span>首页</span><i class="fa-regular fa-house fa-sm fa-fw"></i><!--]--></a></li><li><a href="/tags/" class="va-link flex w-full items-center justify-between"><!--[--><span>标签</span><i class="fa-regular fa-tags fa-sm fa-fw"></i><!--]--></a></li><li><a href="/categories/" class="va-link flex w-full items-center justify-between"><!--[--><span>分类</span><i class="fa-regular fa-folder fa-sm fa-fw"></i><!--]--></a></li><li><a href="/masonry/" class="va-link flex w-full items-center justify-between"><!--[--><span>相册</span><i class="fa-solid fa-image fa-sm fa-fw"></i><!--]--></a></li><li><a href="/archives/" class="va-link flex w-full items-center justify-between"><!--[--><span>档案</span><i class="fa-regular fa-archive fa-sm fa-fw"></i><!--]--></a></li><li><a href="/links/" class="va-link flex w-full items-center justify-between"><!--[--><span>友商</span><i class="fa-solid fa-link fa-sm fa-fw"></i><!--]--></a></li><!--]--></ul><div class="statistics my-2.5 flex justify-around"><!--[--><a href="/tags/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">31</div><div class="label text-sm text-rd-gray-900">标签</div></a><a href="/categories/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">6</div><div class="label text-sm text-rd-gray-900">分类</div></a><a href="/archives/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">13</div><div class="label text-sm text-rd-gray-900">文章</div></a><!--]--></div></nav></header></div><main id="page-content" tabindex="-1" class="flex w-full justify-center pb-8 sm:py-10"><!--[--><!--[--><div id="main-content" class="relative h-full max-w-content transition-[max-width,width] duration-200 data-[toc-state=open]:max-w-content-with-toc" data-toc-state="closed"><div id="article-layout" class="article-layout relative flex h-full w-full justify-between" data-toc-state="closed"><article data-glass="article" class="article mb-4 px-1 py-5 transition-[width] sm:mb-8 sm:p-0"><!--[--><!--[--><!--[--><header class="relative w-full overflow-hidden"><div class="article-title flex w-full items-center"><h1 class="min-w-0">文件内容批量化替换</h1></div></header><div class="byline"><img src="/images/iyutongf.webp" width="44" height="44" alt=""><div class="byline-info"><div class="byline-name">梔锿 - iyutong - 雨桐<span class="author-level">Lv2</span></div><div class="article-meta"><time datetime="2025-01-22" title="发布于 2025-01-22 21:58:18"><i class="fa-regular fa-calendar-days"></i>2025-01-22</time><!----><ul aria-label="分类"><li data-post-category-path><!--[--><i class="fa-regular fa-folder" aria-hidden="true"></i><!--[--><!--[--><!----><a href="/categories/PowerShell/" class="">PowerShell</a><!--]--><!--]--><!--]--></li></ul><ul class="meta-tags" aria-label="标签"><!--[--><li><a href="/tags/%E5%88%86%E4%BA%AB/" class="">#分享</a></li><li><a href="/tags/%E8%84%9A%E6%9C%AC/" class="">#脚本</a></li><li><a href="/tags/PowerShell/" class="">#PowerShell</a></li><li><a href="/tags/ps1/" class="">#ps1</a></li><!--]--></ul><span><i class="fa-regular fa-file-lines"></i>1.9k 字</span><span><i class="fa-regular fa-clock"></i>7 分钟</span><span class="post-views" title="阅读量"><i class="fa-regular fa-eye"></i><span id="busuanzi_value_page_pv">—</span></span><button class="share-link hidden lg:inline-flex" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></div></div></div><nav class="article-actions lg:hidden" aria-label="阅读工具"><!----><button><i class="fa-regular fa-comments"></i>评论</button><button class="share-link" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></nav><!----><!----><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--]--><div data-post-body class="border-b border-rd-gray-alpha-400 pb-8"><!--[--><article class="markdown-body"><!--[--><!--[--><p>我做嵌入式项目时，界面由可视化工具生成。每次重新导出，工具都会把已经改好的头文件路径写回去。比如项目需要 <code>#include &quot;../custom/custom.h&quot;</code>，生成的代码却是 <code>#include &quot;custom.h&quot;</code>。手动改一个文件很快，漏掉一个就得再编译、再找。</p><p>这篇用 PowerShell 把四条规则写进一个脚本。<strong>第一次运行只列出会改动的文件</strong>，确认目录和规则正确后，再加一个开关写回磁盘。</p><!-- more --><h2 id="一、用两个文件做一次练习" tabindex="-1">一、用两个文件做一次练习 <a class="header-anchor" href="#一、用两个文件做一次练习" aria-label="Permalink to &quot;一、用两个文件做一次练习&quot;">​</a></h2><p>PowerShell 是一个能执行命令的终端环境。把几条命令按顺序存成扩展名为 <code>.ps1</code> 的纯文本文件，就是可以反复运行的脚本。下面用 Windows 演示，脚本可在 Windows PowerShell 5.1 或 PowerShell 7 中运行。</p><ol><li>在桌面新建文件夹 <code>替换练习</code>，在里面建一个 <code>ui</code> 文件夹，再在 <code>ui</code> 里建一个 <code>screens</code> 子文件夹。</li><li>在资源管理器的「查看」菜单里打开「文件扩展名」。扩展名是文件名最后一个点后面的部分。确保下面的文件叫 <code>main.c</code>，而非 <code>main.c.txt</code>。</li><li>用记事本创建 <code>ui\main.c</code>，复制下面两行，按 <code>Ctrl + S</code> 保存为 UTF-8。再把这个文件复制到 <code>ui\screens</code> 下，给副本改名为 <code>panel.h</code>。</li></ol><div class="language-c line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">c</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">#include</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;custom.h&quot;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">#include</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;lvgl/lvgl.h&quot;</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br></div></div><p>最终的目录如下。<code>Replace-Includes.ps1</code> 是下一步要创建的脚本，和 <code>ui</code> 平级。</p><div class="language-text line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span>替换练习</span></span>
+<span class="line"><span>├─ Replace-Includes.ps1</span></span>
+<span class="line"><span>└─ ui</span></span>
+<span class="line"><span>   ├─ main.c</span></span>
+<span class="line"><span>   └─ screens</span></span>
+<span class="line"><span>      └─ panel.h</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br></div></div><div class="warning custom-block"><p class="custom-block-title">不要直接对整个项目试跑</p><p>先在这个练习目录验证。处理真实项目时，请把原文件夹备份到扫描范围之外，或用 Git 保存一份能恢复的版本。写入按文件逐个进行，中途遇到错误时，前面已经写入的文件不会自动回滚。</p></div><h2 id="二、保存完整脚本" tabindex="-1">二、保存完整脚本 <a class="header-anchor" href="#二、保存完整脚本" aria-label="Permalink to &quot;二、保存完整脚本&quot;">​</a></h2><p>在「替换练习」文件夹里右键新建文本文档，改名为 <code>Replace-Includes.ps1</code>。Windows 提醒更改扩展名时，核对文件名后确认。右键选择用记事本打开。</p><details class="details custom-block"><summary>对照截图查看新建、改名和编辑的位置</summary><figure><span class="article-image"><img src="/images/wjnrplhcl/0.webp" alt="在文件夹空白处新建文本文档" loading="lazy" decoding="async" width="2562" height="1602" srcset="/assets/previews/b226a4d0ca29a066-960.webp 960w, /images/wjnrplhcl/0.webp 2562w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">在文件夹空白处新建文本文档</span></span></figure><figure><span class="article-image"><img src="/images/wjnrplhcl/1.webp" alt="把文件扩展名改为 ps1" loading="lazy" decoding="async" width="2562" height="1602" srcset="/assets/previews/ef813da2b3db0486-960.webp 960w, /images/wjnrplhcl/1.webp 2562w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">把文件扩展名改为 ps1</span></span></figure><figure><span class="article-image"><img src="/images/wjnrplhcl/2.webp" alt="通过右键菜单用编辑器打开脚本" loading="lazy" decoding="async" width="2562" height="1602" srcset="/assets/previews/1e3ceba1b7a3596c-960.webp 960w, /images/wjnrplhcl/2.webp 2562w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">通过右键菜单用编辑器打开脚本</span></span></figure><figure><span class="article-image"><img src="/images/wjnrplhcl/3.webp" alt="在记事本里保存脚本，截图为早期版本，代码以下方为准" loading="lazy" decoding="async" width="2562" height="1602" srcset="/assets/previews/3420ac6d78903bf7-960.webp 960w, /images/wjnrplhcl/3.webp 2562w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">在记事本里保存脚本，截图为早期版本，代码以下方为准</span></span></figure></details><p>复制下面的完整代码。使用 Windows PowerShell 5.1 时，请把含中文的 <strong>脚本文件</strong> 另存为「UTF-8 带 BOM」，避免中文提示变成乱码。BOM 是放在文件开头的编码标记。要处理的 <strong>源文件</strong> 可以是带或不带 BOM 的 UTF-8。</p><div class="vp-code-block-title"><div class="vp-code-block-title-bar"><span class="vp-code-block-title-text" data-title="Replace-Includes.ps1">Replace-Includes.ps1</span></div><div class="language-powershell line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">powershell</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">param</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    [</span><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;">Parameter</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span><span style="--shiki-light:#E36209;--shiki-dark:#9CDCFE;">Mandatory</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    [</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">string</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">]</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$Folder</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    [</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">switch</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">]</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$Apply</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#569CD6;">$ErrorActionPreference</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &#39;Stop&#39;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">if</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">-not</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;">Test-Path</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">LiteralPath </span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$Folder</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">PathType Container)) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">    throw</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;找不到文件夹：</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$Folder</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$rules</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">ordered</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">]</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">@</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">{</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">    &#39;#include &quot;custom.h&quot;&#39;</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">     =</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &#39;#include &quot;../custom/custom.h&quot;&#39;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">    &#39;#include &quot;lvgl/lvgl.h&quot;&#39;</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">  =</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &#39;#include &quot;lvgl.h&quot;&#39;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">    &#39;#include &quot;lv_font.h&quot;&#39;</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">    =</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &#39;#include &quot;lvgl.h&quot;&#39;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">    &#39;#include &quot;gui_guider.h&quot;&#39;</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &#39;#include &quot;../generated/gui_guider.h&quot;&#39;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$extensions</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;"> @</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&#39;.h&#39;</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">,</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &#39;.c&#39;</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$utf8</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">System.Text.UTF8Encoding</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">]::new(</span><span style="--shiki-light:#005CC5;--shiki-dark:#569CD6;">$false</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">,</span><span style="--shiki-light:#005CC5;--shiki-dark:#569CD6;"> $true</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$matched</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#B5CEA8;"> 0</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$files</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;"> Get-ChildItem</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">LiteralPath </span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$Folder</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">Recurse </span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">-</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">File </span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">|</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;">    Where-Object</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#9CDCFE;">$_</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.Extension</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -in</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $extensions</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">foreach</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$file</span><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $files</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">    $path</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $file</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.FullName</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">    $bytes</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">System.IO.File</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">]::ReadAllBytes(</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$path</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$bytes</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -contains</span><span style="--shiki-light:#005CC5;--shiki-dark:#B5CEA8;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">        throw</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;文件含空字节，请先检查编码：</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$path</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">    try</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">        $before</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $utf8</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.GetString</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$bytes</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    } </span><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">        throw</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;无法按 UTF-8 读取：</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$path</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">    $after</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $before</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">    foreach</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$old</span><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;"> in</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $rules</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.Keys</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">        $after</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $after</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.Replace</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$old</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">,</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $rules</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">[</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$old</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">])</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$after</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.Equals</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$before</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">)) { </span><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">continue</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">    $matched</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">++</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> (</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$Apply</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">        [</span><span style="--shiki-light:#D73A49;--shiki-dark:#569CD6;">System.IO.File</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">]::WriteAllBytes(</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$path</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">,</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;"> $utf8</span><span style="--shiki-light:#24292E;--shiki-dark:#DCDCAA;">.GetBytes</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">(</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$after</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">))</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;">        Write-Output</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;已修改 </span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$path</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    } </span><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">else</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;">        Write-Output</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;待修改 </span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$path</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">}</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#DCDCAA;">Write-Output</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;有改动的文件数：</span><span style="--shiki-light:#24292E;--shiki-dark:#9CDCFE;">$matched</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br><span class="line-number">33</span><br><span class="line-number">34</span><br><span class="line-number">35</span><br><span class="line-number">36</span><br><span class="line-number">37</span><br><span class="line-number">38</span><br><span class="line-number">39</span><br><span class="line-number">40</span><br><span class="line-number">41</span><br><span class="line-number">42</span><br><span class="line-number">43</span><br><span class="line-number">44</span><br><span class="line-number">45</span><br><span class="line-number">46</span><br><span class="line-number">47</span><br><span class="line-number">48</span><br><span class="line-number">49</span><br><span class="line-number">50</span><br><span class="line-number">51</span><br></div></div></div><h2 id="三、先预览，再写入" tabindex="-1">三、先预览，再写入 <a class="header-anchor" href="#三、先预览，再写入" aria-label="Permalink to &quot;三、先预览，再写入&quot;">​</a></h2><p>打开「替换练习」文件夹，单击资源管理器地址栏，输入 <code>powershell</code>，按回车。在弹出的窗口输入下面的命令。<code>.\</code> 表示当前目录，<code>-Folder</code> 后面跟着要处理的文件夹。有空格的路径也可以用引号包起来。</p><div class="language-powershell line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">powershell</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">.\Replace</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">-</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">Includes.ps1 </span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">-</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">Folder </span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;.\ui&quot;</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br></div></div><p>应该看到两行「待修改」，分别指向 <code>main.c</code> 和 <code>screens\panel.h</code>，最后显示「有改动的文件数：2」。这时打开文件，内容应该还和最初一样。若看到其他目录，先停下来核对路径。</p><p>核对清单后，在上一条命令的末尾加上 <code>-Apply</code>。这个开关表示允许脚本覆盖匹配到的文件。</p><div class="language-powershell line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">powershell</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">.\Replace</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">-</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">Includes.ps1 </span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">-</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">Folder </span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">&quot;.\ui&quot;</span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;"> -</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">Apply</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br></div></div><p>看到两行「已修改」后，重新打开这两个文件，确认内容都变成了下面这样。</p><div class="language-c line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">c</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">#include</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;../custom/custom.h&quot;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#C586C0;">#include</span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;"> &quot;lvgl.h&quot;</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br></div></div><p>再运行一次不带 <code>-Apply</code> 的命令。这次应该显示 <strong>0</strong>。换成真实项目后，还要用编辑器比较修改前后的差异，重新编译，确认新路径确实能找到对应的头文件。</p><details class="details custom-block"><summary>为什么旧截图里可以右键直接运行</summary><p>旧脚本把目录写在了代码里，右键就能执行。现在从终端传入目录，便于复核路径，也能在窗口中保留报错信息。下面是旧版的运行入口和输出。</p><figure><span class="article-image"><img src="/images/wjnrplhcl/4.webp" alt="旧版右键菜单中的使用 PowerShell 运行" loading="lazy" decoding="async" width="2562" height="1602" srcset="/assets/previews/4c3e55e0255cdbf5-960.webp 960w, /images/wjnrplhcl/4.webp 2562w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版右键菜单中的使用 PowerShell 运行</span></span></figure><figure><span class="article-image"><img src="/images/wjnrplhcl/5.webp" alt="旧版脚本的完成提示" loading="lazy" decoding="async" width="2559" height="1599" srcset="/assets/previews/9c1cbbf414613173-960.webp 960w, /images/wjnrplhcl/5.webp 2559w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版脚本的完成提示</span></span></figure></details><h2 id="四、看懂脚本，换成自己的规则" tabindex="-1">四、看懂脚本，换成自己的规则 <a class="header-anchor" href="#四、看懂脚本，换成自己的规则" aria-label="Permalink to &quot;四、看懂脚本，换成自己的规则&quot;">​</a></h2><h3 id="先选文件，再找内容" tabindex="-1">先选文件，再找内容 <a class="header-anchor" href="#先选文件，再找内容" aria-label="Permalink to &quot;先选文件，再找内容&quot;">​</a></h3><p><code>Get-ChildItem</code> 列出文件夹里的内容。<code>-LiteralPath</code> 把目录名当作原文，路径中的方括号也能正确处理。<code>-Recurse</code> 会继续进入子目录，<code>-File</code> 只取文件。竖线 <code>|</code> 把结果交给 <code>Where-Object</code>，后者只保留扩展名在 <code>$extensions</code> 里的文件。</p><p>例如只处理头文件，把那一行改成 <code>$extensions = @(&#39;.h&#39;)</code>。想多处理一种文件，就在列表里追加一项。不要在扩展名前加星号，这里比较的是文件名中实际的 <code>.h</code> 和 <code>.c</code>。</p><h3 id="把每条规则写完整" tabindex="-1">把每条规则写完整 <a class="header-anchor" href="#把每条规则写完整" aria-label="Permalink to &quot;把每条规则写完整&quot;">​</a></h3><p><code>$rules</code> 里每行等号左边是原文，右边是替换结果。<code>[ordered]</code> 让规则按书写顺序执行，后面的规则会接着处理前面的结果。先把 A 换成 B，再把 B 换成 C，原来的 A 最终也会变成 C。</p><p><code>.Replace()</code> 按字面查找并区分大小写。文件名里的点只代表点，和 PowerShell 默认把查找式当作正则表达式的 <code>-replace</code> 不同。把 <code>#include</code> 和引号也写进规则，可以避免第二次运行时给 <code>custom.h</code> 再加一层路径。</p><p>它仍然会替换注释里完全相同的文字。多一个空格、换成尖括号或改了大小写也可能匹配不到。预览只列文件名，改规则前要先看样本里的实际写法。</p><h3 id="为什么用字节读写" tabindex="-1">为什么用字节读写 <a class="header-anchor" href="#为什么用字节读写" aria-label="Permalink to &quot;为什么用字节读写&quot;">​</a></h3><p>脚本一次读入一个完整文件，按 UTF-8 解码，替换后再编码写回。原来的换行符、文件末尾是否换行、开头是否有 UTF-8 BOM 都会随原文保留。没有变化的文件直接跳过。它适合普通源码，不适合二进制文件、混合编码目录或特别大的日志。</p><h2 id="五、遇到问题时看这里" tabindex="-1">五、遇到问题时看这里 <a class="header-anchor" href="#五、遇到问题时看这里" aria-label="Permalink to &quot;五、遇到问题时看这里&quot;">​</a></h2><ul><li><strong>文件数为 0</strong>。确认目录里有 <code>.c</code> 或 <code>.h</code> 文件，再从文件中复制一条完整的旧文本，对比大小写、空格和引号。</li><li><strong>提示脚本无法运行</strong>。检查文件扩展名和当前目录。如果系统策略禁止运行脚本，先核实来源并遵守设备的管理要求。</li><li><strong>源文件编码报错</strong>。停止写入，确认出错文件的原始编码。保留备份，再用编辑器按正确编码打开副本，确认中文正常后转存为 UTF-8。</li><li><strong>只有终端提示乱码</strong>。检查脚本本身的保存编码。Windows PowerShell 5.1 和 PowerShell 7 的默认处理不同，详见微软的 <a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_character_encoding" target="_blank" rel="noreferrer">PowerShell 字符编码说明</a>。</li></ul><details class="details custom-block"><summary>旧版记事本的编码选项</summary><figure><span class="article-image"><img src="/images/wjnrplhcl/6.webp" alt="脚本提示文字乱码的旧截图" loading="lazy" decoding="async" width="2562" height="1602" srcset="/assets/previews/332106122f3041c1-960.webp 960w, /images/wjnrplhcl/6.webp 2562w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">脚本提示文字乱码的旧截图</span></span></figure><figure><span class="article-image"><img src="/images/wjnrplhcl/7.webp" alt="在另存为窗口底部找到编码选项" loading="lazy" decoding="async" width="2559" height="1599" srcset="/assets/previews/b15a41d27aa65a14-960.webp 960w, /images/wjnrplhcl/7.webp 2559w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">在另存为窗口底部找到编码选项</span></span></figure><p>旧截图只用来定位下拉框。随意另存为 ANSI 可能丢失字符，请按上面的脚本和源文件两种情况分别处理。</p></details><!--]--><!--[--><!--]--><!--]--><!----><!----></article><!--]--></div><!--[--><!--[--><!--[--><div class="article-credits my-8 w-full"><div data-glass="inner"><ul><li><strong>标题：</strong>文件内容批量化替换</li><li><strong>作者：</strong>梔锿 - iyutong - 雨桐</li><li><strong>创建于：</strong>2025-01-22 21:58:18</li><!----><li><strong>链接：</strong><a aria-current="page" href="/posts/fca88aae/" class="router-link-active router-link-exact-active">https://www.iyutong.cn/posts/fca88aae/</a></li><li><strong>版权声明：</strong>版权所有 © 梔锿 - iyutong - 雨桐，禁止转载。</li></ul></div></div><ul class="flex flex-wrap justify-center gap-2 text-sm sm:hidden"><!--[--><li><a href="/tags/%E5%88%86%E4%BA%AB/" class="">#分享</a></li><li><a href="/tags/%E8%84%9A%E6%9C%AC/" class="">#脚本</a></li><li><a href="/tags/PowerShell/" class="">#PowerShell</a></li><li><a href="/tags/ps1/" class="">#ps1</a></li><!--]--></ul><section class="recommendations"><h2>推荐阅读</h2><div class="recommendation-list"><!--[--><a href="/posts/4fc161a6/" class="" rel="bookmark"><svg class="post-art" data-motif="book" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M45 42v54q20-6 45 4 25-10 45-4V42"></path><path d="M90 44Q70 32 52 36v52q21-2 38 12 17-14 38-12V36q-18-4-38 8Z" fill="var(--lg-card-bg)"></path><path d="M90 45v54M62 50l17 4m-17 7 17 4m-17 7 10 2m29-20 17-4m-17 15 17-4m-17 15 10-3"></path><!--]--></svg><span>学习通插件安装与使用</span></a><a href="/posts/c079e252/" class="" rel="bookmark"><svg class="post-art" data-motif="book" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M45 42v54q20-6 45 4 25-10 45-4V42"></path><path d="M90 44Q70 32 52 36v52q21-2 38 12 17-14 38-12V36q-18-4-38 8Z" fill="var(--lg-card-bg)"></path><path d="M90 45v54M62 50l17 4m-17 7 17 4m-17 7 10 2m29-20 17-4m-17 15 17-4m-17 15 10-3"></path><!--]--></svg><span>Markdown 教程</span></a><a href="/posts/096532c4/" class="desktop-only" rel="bookmark"><svg class="post-art" data-motif="book" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M45 42v54q20-6 45 4 25-10 45-4V42"></path><path d="M90 44Q70 32 52 36v52q21-2 38 12 17-14 38-12V36q-18-4-38 8Z" fill="var(--lg-card-bg)"></path><path d="M90 45v54M62 50l17 4m-17 7 17 4m-17 7 10 2m29-20 17-4m-17 15 17-4m-17 15 10-3"></path><!--]--></svg><span>博客 UI 组件使用教程</span></a><!--]--></div></section><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--[--><nav class="my-8 flex items-center justify-between" aria-label="文章导航"><div class="px-4 py-2"><a href="/posts/4b11e0b6/" class="flex items-center gap-1" rel="prev"><i class="fa-solid fa-chevron-left"></i><span class="hidden max-w-48 truncate md:inline">Java 打包成 exe</span><span class="md:hidden">上一篇</span></a></div><!-- usePrevNext returns the first post for an unlisted route. --><div class="px-4 py-2"><a href="/posts/4fc161a6/" class="flex items-center gap-1" rel="next"><span class="hidden max-w-48 truncate md:inline">学习通插件安装与使用</span><span class="md:hidden">下一篇</span><i class="fa-solid fa-chevron-right"></i></a></div></nav><!--]--><!--]--><!--[--><!--]--><!--[--><!--[--><div class="article-comments pb-8"><section id="comments" data-comment data-repo="iyutongdata/blog" aria-labelledby="comment-title"><!--[--><h2 id="comment-title" class="comment-title">评论</h2><div class="comment-status" role="status">正在加载评论…</div><!--]--></section></div><!--]--><!--]--></article><!--[--><!--[--><!----><!--]--><!--]--></div><!--[--><!--[--><aside data-post-tools class="fixed top-[calc(var(--current-navbar-height)+2.5rem)] z-30 hidden transition-[top] sm:block"><!--v-if--><button id="comment-jump" class="flex size-11 items-center justify-center" aria-label="评论" title="评论"><i class="fa-regular fa-comments"></i></button></aside><!--]--><!--]--></div><!--[--><!--]--><!--]--><!--]--></main><footer id="site-footer" class="footer relative mt-auto w-full"><div class="footer-inner mx-auto grid gap-x-8 gap-y-7 py-9 lg:grid-cols-3 lg:items-center"><div class="footer-brand flex flex-col items-center gap-1 text-center lg:items-start lg:text-left"><span class="footer-brand-name">梔锿-iyutong-雨桐</span><span class="footer-brand-slogan">永远相信美好的事情即将到来</span></div><div class="footer-meta flex flex-col items-center gap-2 text-center"><div class="footer-copyright"> © 2022 - 2026  <i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration:0.5s;color:#f54545;"></i>  <a href="/" class="">梔锿-iyutong-雨桐</a></div><div class="footer-stat"><span>共撰写了 13 篇文章</span><span class="footer-sep">·</span><span>共 35.6k 字</span></div><div class="footer-runtime" role="timer" aria-live="off">博客已运行 …</div></div><div class="footer-counters flex flex-col items-center gap-1 lg:items-end lg:text-right"><div id="busuanzi_container_site_uv"><span class="footer-counter-label">访问人数</span><span id="busuanzi_value_site_uv"></span></div><div id="busuanzi_container_site_pv"><span class="footer-counter-label">总访问量</span><span id="busuanzi_value_site_pv"></span></div></div></div><div class="footer-icp-row mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pb-9 sm:gap-x-1 md:gap-x-2 lg:gap-x-6"><!--[--><!--[--><!----><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://beian.mps.gov.cn/#/query/webSearch?code=37012402000285" target="_blank"><!--[--><img class="icp-icon" src="/images/beian-gongan.png" loading="lazy" decoding="async" alt=""><span>鲁公网安备37012402000285号</span><!--]--><!----></a></span><!--]--><!--[--><span class="footer-sep hidden sm:inline">·</span><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://beian.miit.gov.cn/" target="_blank"><!--[--><!----><span>鲁ICP备2025144242号-1</span><!--]--><!----></a></span><!--]--><!--[--><span class="footer-sep hidden sm:inline">·</span><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://icp.gov.moe/?keyword=20256525" target="_blank"><!--[--><!----><span>萌ICP备20256525号</span><!--]--><!----></a></span><!--]--><!--]--></div></footer></div><aside id="side-tools" class="fixed bottom-6 z-30" style=""><div class="flex flex-col items-center"><div class="relative"><div id="side-tools-menu" class="absolute right-0 bottom-full flex flex-col" style="display:none;"><button data-side-tool aria-label="回到底部" title="回到底部"><i class="fa-regular fa-arrow-down"></i></button></div><button id="side-tools-toggle" data-side-tool aria-label="工具" title="工具" aria-controls="side-tools-menu" aria-expanded="false"><i class="fa-regular fa-cog" aria-hidden="true"></i></button></div><!--[--><!--]--><!----></div></aside><dialog id="local-search" aria-label="站内搜索"><div class="search-bar"><i class="fa-regular fa-magnifying-glass"></i><input id="local-search-input" value="" maxlength="128" type="search" aria-label="搜索文章、标签或分类" placeholder="搜索文章、标签或分类…" autocomplete="off" autofocus><button data-search-action="clear" aria-label="清空搜索"><i class="fa-regular fa-circle-xmark"></i></button><button data-search-action="close" aria-label="关闭搜索"><i class="fa-regular fa-xmark"></i></button></div><div id="local-search-results" aria-live="polite"><!--[--><h2>最近发布</h2><ul class="search-suggestions"><!--[--><li><a href="/posts/c4853ea0/" class=""><i class="fa-regular fa-file-lines"></i><span>订阅博客有什么用？</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/096532c4/" class=""><i class="fa-regular fa-file-lines"></i><span>博客 UI 组件使用教程</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/b8f5a6aa/" class=""><i class="fa-regular fa-file-lines"></i><span>思绪思维导图 VIP 破解</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/4b11e0b6/" class=""><i class="fa-regular fa-file-lines"></i><span>Java 打包成 exe</span><i class="fa-regular fa-arrow-right"></i></a></li><!--]--></ul><!--]--></div><div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div></dialog><!----></div><!--]--><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"site":{},"routerStore":{},"app":{"showLoading":true}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://www.iyutong.cn/#identity","@type":"Person","email":"2422730738@qq.com","name":"梔锿-iyutong-雨桐","url":"https://www.iyutong.cn/","image":{"@id":"https://www.iyutong.cn/posts/fca88aae/#/schema/image/1"},"sameAs":["https://github.com/iyutong"]},{"@id":"https://www.iyutong.cn/#website","@type":"WebSite","description":"给你不寻常的知识.","inLanguage":"zh-CN","name":"梔锿的个人博客","url":"https://www.iyutong.cn/","publisher":{"@id":"https://www.iyutong.cn/#identity"}},{"@id":"https://www.iyutong.cn/posts/fca88aae/#webpage","@type":"WebPage","dateModified":"2025-01-22T13:58:18.000Z","datePublished":"2025-01-22T13:58:18.000Z","description":"用 PowerShell 递归查找 .c 和 .h 文件，先预览要改的路径，再批量替换头文件引用。示例保留 UTF-8 文件原有的换行和 BOM。","name":"文件内容批量化替换","url":"https://www.iyutong.cn/posts/fca88aae/","breadcrumb":{"@id":"https://www.iyutong.cn/posts/fca88aae/#breadcrumb"},"isPartOf":{"@id":"https://www.iyutong.cn/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://www.iyutong.cn/posts/fca88aae/"]}]},{"@id":"https://www.iyutong.cn/posts/fca88aae/#article","dateModified":"2025-01-22T13:58:18.000Z","datePublished":"2025-01-22T13:58:18.000Z","description":"用 PowerShell 递归查找 .c 和 .h 文件，先预览要改的路径，再批量替换头文件引用。示例保留 UTF-8 文件原有的换行和 BOM。","headline":"文件内容批量化替换","inLanguage":"zh-CN","thumbnailUrl":"https://www.iyutong.cn/images/wjnrplhcl/0.webp","url":"https://www.iyutong.cn/posts/fca88aae/","@type":["Article","BlogPosting"],"author":{"@id":"https://www.iyutong.cn/#identity"},"image":{"@id":"https://www.iyutong.cn/posts/fca88aae/#/schema/image/2"},"isPartOf":{"@id":"https://www.iyutong.cn/posts/fca88aae/#webpage"},"mainEntityOfPage":{"@id":"https://www.iyutong.cn/posts/fca88aae/#webpage"},"publisher":{"@id":"https://www.iyutong.cn/#identity"}},{"@id":"https://www.iyutong.cn/posts/fca88aae/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"梔锿的个人博客","item":"https://www.iyutong.cn/","position":1},{"@type":"ListItem","name":"文件内容批量化替换","item":"https://www.iyutong.cn/posts/fca88aae/","position":2}]},{"@id":"https://www.iyutong.cn/posts/fca88aae/#/schema/image/1","@type":"ImageObject","contentUrl":"https://www.iyutong.cn/images/iyutongf.webp","inLanguage":"zh-CN","url":"https://www.iyutong.cn/images/iyutongf.webp"},{"@id":"https://www.iyutong.cn/posts/fca88aae/#/schema/image/2","@type":"ImageObject","contentUrl":"https://www.iyutong.cn/images/wjnrplhcl/0.webp","inLanguage":"zh-CN","url":"https://www.iyutong.cn/images/wjnrplhcl/0.webp"}]}</script>
+  <div id="valaxy-teleports"></div>
   
-<script src="/js/build/plugins/typed.js" type="module"></script>
 
-
-
-
-    
-        
-<script src="/js/build/libs/mermaid.min.js"></script>
-
-    
-    
-<script src="/js/build/plugins/mermaid.js"></script>
-
-
-
-
-    
-<script src="/js/build/libs/minimasonry.min.js"></script>
-
-    
-<script src="/js/build/plugins/masonry.js" type="module"></script>
-
-
-
-
-
-
-
-    
-<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
-
-<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
-
-<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
-
-
-
-
-<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
-
-
-<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
-
-
-
-    
-<script src="/js/build/libs/pangu.min.js"></script>
-
-<script src="/js/build/plugins/pangu.js"></script>
-
-
-
-
-	
 </body>
-
 </html>

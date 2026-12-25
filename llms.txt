@@ -1,0 +1,19 @@
+# 梔锿的个人博客
+
+> 给你不寻常的知识.
+
+## Posts
+
+- [订阅博客有什么用？](https://www.iyutong.cn/posts/c4853ea0.md): 第一次用 RSS 阅读器？从复制本站订阅地址到看到第一篇文章，学会添加订阅、检查更新和排查重复推送。
+- [博客 UI 组件使用教程](https://www.iyutong.cn/posts/096532c4.md): 从勾选后自动更新的阅读进度条开始，在 Valaxy 文章中嵌入 Vue 工具。20 个 Blog 组件都有交互示例、源码和属性、事件、插槽速查。
+- [思绪思维导图VIP破解](https://www.iyutong.cn/posts/b8f5a6aa.md): 回看 2025 年思绪思维导图桌面版的 VIP 状态实验，从网络响应到 Electron 文件结构，区分界面变化、设备标识与实际授权。
+- [Java打包成exe](https://www.iyutong.cn/posts/4b11e0b6.md): 从一个能打印文字的 Java 项目开始，用 Gradle 和 JDK 自带的 jpackage 生成 Windows 免安装目录，验证 EXE、依赖和运行环境是否齐全。
+- [文件内容批量化替换](https://www.iyutong.cn/posts/fca88aae.md): 用 PowerShell 递归查找 .c 和 .h 文件，先预览要改的路径，再批量替换头文件引用。示例保留 UTF-8 文件原有的换行和 BOM。
+- [学习通插件安装与使用](https://www.iyutong.cn/posts/4fc161a6.md): 对照 Edge 旧版截图，分清脚本管理器和学习通小助手，查看安装状态、权限与日志，了解旧版倍速、自动答题和题库 Token 的风险。
+- [达芬奇专业版安装与激活](https://www.iyutong.cn/posts/7b9ea450.md): 对照 Windows 版 DaVinci Resolve Studio 19.0.2 的截图，逐步完成组件安装、授权确认和首次设置，了解旧补丁的版本限制与风险。
+- [Office全家桶安装与激活](https://www.iyutong.cn/posts/d4a94f0f.md): 在 Windows 上用 Office Tool Plus 选择产品、位数、应用和语言包，在 Word 中核对授权状态。附旧版 HEU KMS Activator 记录与风险说明。
+- [Adobe全家桶安装与激活](https://www.iyutong.cn/posts/36c5e170.md): 在 Windows 上安装 Creative Cloud 和所需的 Adobe 应用，设置安装位置、检查账号授权。保留旧版 GenP 截图，说明版本差异和补丁风险。
+- [自动登录校园网EXE成品软件](https://www.iyutong.cn/posts/7c7ddbb7.md): 聊城大学东昌学院旧版校园网认证工具的图文说明。区分两种认证密码，先手动确认联网，再设置开机自启与自动认证。
+- [自动登录校园网](https://www.iyutong.cn/posts/bb01f2a2.md): 从聊城大学东昌学院旧版认证页面看懂设备认证、IP 认证和会话。用 Java 离线练习读取返回提示，再对照早期代码排查开机后无法联网的问题。
+- [文章编辑中](https://www.iyutong.cn/posts/5719428e.md): 网站重新部署，文章正在加急重新编写中。
+- [Markdown教程](https://www.iyutong.cn/posts/c079e252.md): 从一份拍摄清单开始，对照语法和效果练习标题、列表、图片与表格，再学本站的下载按钮、折叠提示、公式、图表、代码高亮和 Vue 组件。

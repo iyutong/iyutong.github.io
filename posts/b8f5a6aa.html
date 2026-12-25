@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html  lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="style" crossorigin href="/assets/style.BKGHR5kC.css">
+  <link rel="icon" href="/images/iyutongy.webp">
+    <script>
+    ;(function () {
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+      const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+      if (setting === 'dark' || (prefersDark && setting !== 'light'))
+        document.documentElement.classList.toggle('dark', true)
+    })()
+    </script>
+  <style type="text/css">
+    :root { color-scheme: light dark; --va-c-bg: #fff; }
+    html.dark { --va-c-bg: #000; }
+    html { background-color: var(--va-c-bg); }
+  </style><style id="valaxy-fouc">body{margin:0;opacity:0!important}</style><noscript><style>body{opacity:1!important}</style></noscript><script>(function foucGuardScript(maxDuration) {
+  var done = 0;
+  var observer = new MutationObserver(check);
+  var timer = maxDuration ? setTimeout(reveal, maxDuration) : void 0;
+  function reveal() {
+    if (done) return;
+    done = 1;
+    observer.disconnect();
+    clearTimeout(timer);
+    document.removeEventListener("load", check, true);
+    removeEventListener("load", reveal);
+    var s = document.getElementById("valaxy-fouc");
+    if (s) s.remove();
+  }
+  function check() {
+    if (!document.body) return;
+    var links = document.head.querySelectorAll('link[rel~="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (!link.disabled && !link.sheet) return;
+    }
+    reveal();
+  }
+  observer.observe(document.documentElement, { childList: true });
+  observer.observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["media", "rel", "disabled"]
+  });
+  document.addEventListener("load", check, true);
+  addEventListener("load", reveal);
+})(5000)</script>
+    <script>
+    (function() {
+      var fallback = "zh-CN";
+      var supported = ["zh-CN"];
+      var stored = '';
+      try { stored = localStorage.getItem('valaxy-locale') || ''; } catch (e) {}
+      var normalized = stored.trim().toLowerCase();
+      var matched = supported.find(function(lang) { return lang.toLowerCase() === normalized; });
+      document.documentElement.setAttribute('lang', matched || fallback);
+    })();
+    </script>
+    
+<script>
+    // Carry the previous theme preference over to Valaxy on first visit.
+    try {
+      const saved = JSON.parse(localStorage.getItem('IYUTONG-THEME-STATUS') || '{}')
+      if (!localStorage.getItem('vueuse-color-scheme') && typeof saved.isDark === 'boolean') {
+        localStorage.setItem('vueuse-color-scheme', saved.isDark ? 'dark' : 'light')
+        document.documentElement.classList.toggle('dark', saved.isDark)
+      }
+    } catch {}
+  </script>
+  <style>
+    #preloader { display: none; }
+
+    @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      #preloader {
+        --sky: #f2f6fb;
+        --haze: #dceafa;
+        --peak: #4271ab;
+        --snow: #fff;
+        --sun: #ec9b50;
+        --loader-ease: cubic-bezier(.22,.78,.24,1);
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        z-index: 10000;
+        pointer-events: none;
+        animation: loader-show .12s ease-out .2s backwards;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        color: #1d2d44;
+        background: var(--sky);
+        font: 600 clamp(1.6rem, 7.5vw, 2.75rem)/1.25 system-ui, "Microsoft YaHei", sans-serif;
+        letter-spacing: .045em;
+        text-align: center;
+      }
+      #preloader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        /* Fade out inside the layer so scaling never exposes a hard edge. */
+        background: radial-gradient(ellipse closest-side at 50% 42%, var(--haze), transparent 98%);
+        transform-origin: 50% 42%;
+        animation: loader-glow .7s ease-out both;
+      }
+      .dark #preloader {
+        --sky: #111c2e;
+        --haze: #213759;
+        --peak: #8babdc;
+        --snow: #e3efff;
+        --sun: #ffe2ae;
+        color: #edf3ff;
+      }
+      #preloader svg { width: 2.6em; height: 1.3em; color: var(--peak); }
+      #preloader .loader-far {
+        --from-x: -6px;
+        fill: color-mix(in srgb, currentColor 42%, var(--haze));
+        animation: loader-rise .48s var(--loader-ease) both;
+      }
+      #preloader .loader-near {
+        --from-x: 6px;
+        animation: loader-rise .5s var(--loader-ease) 70ms both;
+      }
+      #preloader .loader-sun {
+        animation: loader-rise .58s var(--loader-ease) .14s both,
+                   loader-sun 2.8s ease-in-out .72s infinite alternate backwards;
+      }
+      #preloader .loader-sun circle:first-child, #preloader .loader-water {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      #preloader .loader-sun circle:first-child { animation: loader-glow .48s ease-out .25s both; }
+      #preloader .loader-water { animation: loader-spread .42s var(--loader-ease) .25s both; }
+      #preloader div:empty::before { content: "正在加载"; }
+      #preloader div:empty::before, #preloader span {
+        display: inline-block;
+        white-space: pre;
+        animation: loader-enter .4s var(--loader-ease) both;
+        animation-delay: calc(100ms + min(var(--i, 0) * 32ms, 200ms));
+      }
+      #preloader i {
+        width: 3.5em;
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        color: var(--peak);
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        animation: loader-spread .44s var(--loader-ease) .32s both;
+      }
+      #preloader i::after {
+        content: "";
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: currentColor;
+        animation: loader-glide 1.1s ease-in-out .54s infinite alternate;
+      }
+    }
+    @keyframes loader-glow { from { opacity: 0; transform: scale(.6); } }
+    @keyframes loader-rise { from { opacity: 0; translate: var(--from-x, 0) 30px; } }
+    @keyframes loader-spread { from { opacity: 0; transform: scaleX(0); } }
+    @keyframes loader-sun { from { transform: translate(-3px, 7px); } to { transform: translate(3px, -3px); } }
+    @keyframes loader-enter { from { opacity: 0; transform: translateY(.35em); } }
+    @keyframes loader-glide { to { transform: translateX(150%); } }
+    @keyframes loader-show { from { opacity: 0; } }
+  </style>
+  <script type="module" crossorigin src="/assets/index.C7UklDVd.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.9C0vUP4u.js">
+  <link rel="modulepreload" crossorigin href="/assets/post.Delzobcg.js">
+<link rel="modulepreload" crossorigin href="/assets/思绪思维导图VIP破解.DqJSUBMa.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.DNEaQJlT.js">
+<link rel="modulepreload" crossorigin href="/assets/PostArt.wfiH32zw.js">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>思绪思维导图VIP破解 - 梔锿的个人博客</title>
+<meta name="description" content="回看 2025 年思绪思维导图桌面版的 VIP 状态实验，从网络响应到 Electron 文件结构，区分界面变化、设备标识与实际授权。">
+<meta property="og:description" content="回看 2025 年思绪思维导图桌面版的 VIP 状态实验，从网络响应到 Electron 文件结构，区分界面变化、设备标识与实际授权。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:locale:alternate" content>
+<meta property="og:site_name" content="梔锿的个人博客">
+<meta property="og:title" content="思绪思维导图VIP破解">
+<meta property="og:image" content="https://www.iyutong.cn/images/sxswdtvippj/yt00.webp">
+<meta property="og:image:alt" content="思绪思维导图VIP破解">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.iyutong.cn/posts/b8f5a6aa/">
+<meta name="generator" content="Valaxy 1.7.1">
+<link rel="alternate" type="application/rss+xml" title="梔锿的个人博客" href="https://www.iyutong.cn/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="梔锿的个人博客" href="https://www.iyutong.cn/atom.xml">
+<link rel="canonical" href="https://www.iyutong.cn/posts/b8f5a6aa/">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="1200">
+</head>
+<body>
+  <div id="preloader" role="status" aria-label="正在加载">
+    <svg viewBox="0 0 120 60" aria-hidden="true">
+      <clipPath id="loader-horizon"><rect width="120" height="49"/></clipPath>
+      <g clip-path="url(#loader-horizon)">
+        <g class="loader-sun" fill="var(--sun)">
+          <circle cx="77" cy="22" r="19" opacity=".14"/>
+          <circle cx="77" cy="22" r="12"/>
+        </g>
+        <path class="loader-far" fill="currentColor" d="M2 49 35 15 52 31 63 22 85 42 98 34 118 49Z"/>
+        <g class="loader-near">
+          <path fill="currentColor" d="M2 49 22 36 30 40 52 20 76 41 88 33 118 49Z"/>
+          <path fill="var(--snow)" d="M40 31 52 20 65 31.4 54 27 50 30 48 27Z"/>
+        </g>
+      </g>
+      <path class="loader-water" stroke="currentColor" stroke-linecap="round" stroke-width="2" opacity=".6" d="M24 54h35m8 0h26m-53 5h38"/>
+    </svg>
+    <div><span style="--i:0">梔</span><span style="--i:1">锿</span><span style="--i:2">的</span><span style="--i:3">个</span><span style="--i:4">人</span><span style="--i:5">博</span><span style="--i:6">客</span></div>
+    <i aria-hidden="true"></i>
+  </div>
+  <link rel="stylesheet" crossorigin href="/assets/style.BKGHR5kC.css">
+  <script>
+    // The preceding stylesheets have settled. Watch for the first rendered
+    // page, whether it comes from static HTML or the development server.
+    {
+      const loader = document.getElementById('preloader')
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('#page-content > *')) return
+        observer.disconnect()
+        const opacity = Number(getComputedStyle(loader).opacity)
+        if (!opacity || !loader.getClientRects().length || !loader.animate || !loader.getAnimations) {
+          loader.remove()
+          return
+        }
+
+        // Let the title recede before the text underneath becomes prominent.
+        const animations = loader.getAnimations({ subtree: true })
+        const fade = loader.animate([{ opacity }, { opacity: 0 }], {
+          duration: 420 * opacity, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
+        })
+        fade.onfinish = fade.oncancel = () => loader.remove()
+
+        // Mirror the stagger from its current position, even mid-intro.
+        let elapsed = 0
+        const intro = []
+        for (const animation of animations) {
+          if (animation.animationName === 'loader-show') continue
+          const { endTime } = animation.effect.getComputedTiming()
+          if (endTime === Infinity) {
+            animation.pause()
+            continue
+          }
+          elapsed = Math.max(elapsed, Math.min(animation.currentTime, endTime))
+          intro.push({ animation, endTime })
+        }
+        for (const { animation, endTime } of intro) {
+          // Restart on the same frame as the fade, even after a long task.
+          animation.cancel()
+          animation.effect.updateTiming({ direction: 'reverse', delay: elapsed - endTime })
+          animation.playbackRate = 2.2
+          animation.play()
+        }
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+      loader.classList.add('animated')
+    }
+  </script>
+  
+  <div id="app"><!--[--><!--[--><!----><!--[--><!--]--><!----><!--]--><!--[--><div id="reading-progress" class="fixed top-0 left-0 z-50 h-0.5 bg-primary" role="progressbar" aria-label="阅读进度" aria-valuenow="0" style="width:0%;display:none;"></div><div id="site" class="relative w-full"><a class="skip-to-content" href="#page-content">跳到正文</a><!----><div id="page-shell" class="relative flex min-h-dvh flex-col justify-between pt-[var(--current-navbar-height)] transition-[padding] duration-200"><div id="page-header" data-state="visible" class="fixed top-0 right-0 z-40 h-[var(--current-navbar-height)] w-full transition-[translate,height] duration-200 data-[state=hidden]:-translate-y-full"><header id="navbar" class="navbar flex h-full w-full items-center justify-center"><div data-navbar-content data-navbar-width="pages" class="relative z-30 h-full"><a href="/" class="va-link navbar-brand font-title"><!--[--><img src="/images/iyutongy.webp" width="36" height="36" alt><span class="truncate">梔锿的个人博客</span><!--]--></a><nav class="navbar-primary h-full" aria-label="主导航"><ul class="navbar-links"><!--[--><li><a href="/" class="va-link navbar-link"><!--[-->首页<!--]--></a></li><li><a href="/tags/" class="va-link navbar-link"><!--[-->标签<!--]--></a></li><li><a href="/categories/" class="va-link navbar-link"><!--[-->分类<!--]--></a></li><li><a href="/masonry/" class="va-link navbar-link"><!--[-->相册<!--]--></a></li><li><a href="/archives/" class="va-link navbar-link"><!--[-->档案<!--]--></a></li><li><a href="/links/" class="va-link navbar-link"><!--[-->友商<!--]--></a></li><!--]--></ul></nav><div class="navbar-actions"><button data-search-trigger aria-label="搜索文章" title="搜索文章 (/)" aria-keyshortcuts="/" aria-haspopup="dialog" aria-controls="local-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><span>搜索文章</span><kbd>/</kbd></button><button id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题"><i class="fa-regular fa-moon dark:hidden" aria-hidden="true"></i><i class="fa-regular fa-brightness hidden dark:inline-block" aria-hidden="true"></i></button><button id="navbar-toggle" aria-controls="navbar-drawer" aria-expanded="false" aria-label="导航"><span class="navbar-toggle-line"></span></button></div></div><nav id="navbar-drawer" data-state="closed" aria-hidden="true" inert aria-label="导航" class="absolute top-0 left-0 z-20 flex h-dvh w-full translate-x-full flex-col justify-between overflow-y-auto pt-[var(--navbar-height)] pb-5 transition-transform duration-300 data-[state=open]:translate-x-0"><ul class="flex flex-col px-4"><!--[--><li><a href="/" class="va-link flex w-full items-center justify-between"><!--[--><span>首页</span><i class="fa-regular fa-house fa-sm fa-fw"></i><!--]--></a></li><li><a href="/tags/" class="va-link flex w-full items-center justify-between"><!--[--><span>标签</span><i class="fa-regular fa-tags fa-sm fa-fw"></i><!--]--></a></li><li><a href="/categories/" class="va-link flex w-full items-center justify-between"><!--[--><span>分类</span><i class="fa-regular fa-folder fa-sm fa-fw"></i><!--]--></a></li><li><a href="/masonry/" class="va-link flex w-full items-center justify-between"><!--[--><span>相册</span><i class="fa-solid fa-image fa-sm fa-fw"></i><!--]--></a></li><li><a href="/archives/" class="va-link flex w-full items-center justify-between"><!--[--><span>档案</span><i class="fa-regular fa-archive fa-sm fa-fw"></i><!--]--></a></li><li><a href="/links/" class="va-link flex w-full items-center justify-between"><!--[--><span>友商</span><i class="fa-solid fa-link fa-sm fa-fw"></i><!--]--></a></li><!--]--></ul><div class="statistics my-2.5 flex justify-around"><!--[--><a href="/tags/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">31</div><div class="label text-sm text-rd-gray-900">标签</div></a><a href="/categories/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">6</div><div class="label text-sm text-rd-gray-900">分类</div></a><a href="/archives/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">13</div><div class="label text-sm text-rd-gray-900">文章</div></a><!--]--></div></nav></header></div><main id="page-content" tabindex="-1" class="flex w-full justify-center pb-8 sm:py-10"><!--[--><!--[--><div id="main-content" class="relative h-full max-w-content transition-[max-width,width] duration-200 data-[toc-state=open]:max-w-content-with-toc" data-toc-state="closed"><div id="article-layout" class="article-layout relative flex h-full w-full justify-between" data-toc-state="closed"><article data-glass="article" class="article mb-4 px-1 py-5 transition-[width] sm:mb-8 sm:p-0"><!--[--><!--[--><!--[--><header class="relative w-full overflow-hidden"><div class="article-title flex w-full items-center"><h1 class="min-w-0">思绪思维导图 VIP 破解</h1></div></header><div class="byline"><img src="/images/iyutongf.webp" width="44" height="44" alt=""><div class="byline-info"><div class="byline-name">梔锿 - iyutong - 雨桐<span class="author-level">Lv2</span></div><div class="article-meta"><time datetime="2025-05-25" title="发布于 2025-05-25 20:23:04"><i class="fa-regular fa-calendar-days"></i>2025-05-25</time><!----><ul aria-label="分类"><li data-post-category-path><!--[--><i class="fa-regular fa-folder" aria-hidden="true"></i><!--[--><!--[--><!----><a href="/categories/%E6%95%99%E7%A8%8B/" class="">教程</a><!--]--><!--[--><i class="fa-regular fa-angle-right" aria-hidden="true"></i><a href="/categories/%E6%95%99%E7%A8%8B/%E7%A0%B4%E8%A7%A3/" class="">破解</a><!--]--><!--]--><!--]--></li></ul><ul class="meta-tags" aria-label="标签"><!--[--><li><a href="/tags/%E6%95%99%E7%A8%8B/" class="">#教程</a></li><li><a href="/tags/%E7%A0%B4%E8%A7%A3/" class="">#破解</a></li><li><a href="/tags/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/" class="">#思维导图</a></li><li><a href="/tags/%E6%80%9D%E7%BB%AA%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/" class="">#思绪思维导图</a></li><li><a href="/tags/VIP/" class="">#VIP</a></li><!--]--></ul><span><i class="fa-regular fa-file-lines"></i>2.0k 字</span><span><i class="fa-regular fa-clock"></i>6 分钟</span><span class="post-views" title="阅读量"><i class="fa-regular fa-eye"></i><span id="busuanzi_value_page_pv">—</span></span><button class="share-link hidden lg:inline-flex" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></div></div></div><nav class="article-actions lg:hidden" aria-label="阅读工具"><!----><button><i class="fa-regular fa-comments"></i>评论</button><button class="share-link" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></nav><!----><!----><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--]--><div data-post-body class="border-b border-rd-gray-alpha-400 pb-8"><!--[--><article class="markdown-body"><!--[--><!--[--><p>用思绪思维导图画第一张图时，主界面能正常打开，点进会员页却能看到一部分功能需要 VIP。既然编辑器能在本地运行，它又是怎么知道这台电脑有没有会员资格的？这是我在 2025 年 5 月做那次实验的起点。</p><!-- more --><h2 id="一、先看实验前的两个页面" tabindex="-1">一、先看实验前的两个页面 <a class="header-anchor" href="#一、先看实验前的两个页面" aria-label="Permalink to &quot;一、先看实验前的两个页面&quot;">​</a></h2><p>思维导图把一个主题放在中心，再用分支整理想法。比如写教程时，可以先列出「准备」「操作」「检查」三个分支，后面再给每个分支补细节。下图是当时桌面版的入口。</p><figure><span class="article-image"><img src="/images/sxswdtvippj/yt00.webp" alt="思绪思维导图桌面版的工作区和新建入口" loading="lazy" decoding="async" width="1800" height="1200" srcset="/assets/previews/013e0f8f92ffe314-960.webp 960w, /images/sxswdtvippj/yt00.webp 1800w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">思绪思维导图桌面版的工作区和新建入口</span></span></figure><p>再看会员页。当时，这个版本把部分功能放在了 VIP 权限下。软件有公开的源代码，和某项服务是否需要付费，是两个独立的问题。使用功能前要看对应版本的说明和许可。</p><figure><span class="article-image"><img src="/images/sxswdtvippj/yt01.webp" alt="当时的赞助与会员功能说明页" loading="lazy" decoding="async" width="1800" height="1200" srcset="/assets/previews/11d8a61096f63621-960.webp 960w, /images/sxswdtvippj/yt01.webp 1800w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时的赞助与会员功能说明页</span></span></figure><div class="warning custom-block"><p class="custom-block-title">这次实验能说明什么</p><p>下面保留的是旧版客户端的实验记录。原文没有记下完整版本号，也没有验证后续版本。界面中的 VIP 提示只能说明这台电脑当时显示了什么，不能证明服务端给账号或设备授予了会员权益。修改安装文件还可能导致更新失败、配置损坏或个人文档泄露。</p></div><h2 id="二、回看当时的网络分析" tabindex="-1">二、回看当时的网络分析 <a class="header-anchor" href="#二、回看当时的网络分析" aria-label="Permalink to &quot;二、回看当时的网络分析&quot;">​</a></h2><h3 id="1-读图前先认识三个词" tabindex="-1">1. 读图前先认识三个词 <a class="header-anchor" href="#1-读图前先认识三个词" aria-label="Permalink to &quot;1. 读图前先认识三个词&quot;">​</a></h3><ul><li><strong>客户端</strong>是运行在电脑上的思绪思维导图，负责画出窗口、按钮和会员状态。</li><li><strong>请求和响应</strong>是一问一答。客户端向远端服务询问信息，服务返回一段数据，客户端再决定如何显示。</li><li><strong>机器码</strong>是软件用来区分设备的标识。原文用这个名字描述当时看到的一串字符。仅凭截图无法确认它如何生成、是否会变化，也无法确认每个值对应哪一台设备。</li></ul><p>当时我观察到，刷新会员状态会触发一次网络请求，返回内容里有一组标识符。原文把这组值称为「所有 VIP 用户的机器码」。现在回头看，截图能证明当时收到了这组数据，但看不出它是否完整、是否实时，也无法确认记录与用户是一一对应的。</p><div class="warning custom-block"><p class="custom-block-title">以下两张是未经重新脱敏的原图</p><p>图中可见成串标识符，无法确认它们是否仍然有效或能否关联到其他用户。请勿复制、查询或转发这些值。自己写分析记录时，建议用「设备 A」「设备 B」替代真实标识，并同时遮住地址、凭据和会话信息。</p></div><details class="details custom-block"><summary>查看旧版网络观察原图，含设备标识符</summary><figure><span class="article-image"><img src="/images/sxswdtvippj/yt02.webp" alt="旧客户端收到的响应摘要，可能包含设备标识" loading="lazy" decoding="async" width="1482" height="1064" srcset="/assets/previews/57e4328e1d75d752-960.webp 960w, /images/sxswdtvippj/yt02.webp 1482w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧客户端收到的响应摘要，可能包含设备标识</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt03.webp" alt="当年对照实验中的响应内容，可能包含设备标识" loading="lazy" decoding="async" width="1482" height="1064" srcset="/assets/previews/d32db04a8cb8dd70-960.webp 960w, /images/sxswdtvippj/yt03.webp 1482w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当年对照实验中的响应内容，可能包含设备标识</span></span></figure></details><h3 id="2-为什么刷新后界面会变化" tabindex="-1">2. 为什么刷新后界面会变化 <a class="header-anchor" href="#2-为什么刷新后界面会变化" aria-label="Permalink to &quot;2. 为什么刷新后界面会变化&quot;">​</a></h3><p>原来的对照实验改变了客户端收到的内容。刷新之后，会员页的提示跟着变化。这个现象说明旧客户端显示的状态受响应数据影响。它没能回答另一个问题，即服务端是否还会在使用具体功能时单独校验权限。</p><figure><span class="article-image"><img src="/images/sxswdtvippj/yt04.webp" alt="旧版客户端刷新后出现的状态提示" loading="lazy" decoding="async" width="1800" height="1200" srcset="/assets/previews/662c57d087065164-960.webp 960w, /images/sxswdtvippj/yt04.webp 1800w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版客户端刷新后出现的状态提示</span></span></figure><p>把当时的观察写成一份不含真实数据的笔记，会更容易分清现象和猜测。</p><div class="language-text line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span>观察对象    同一台电脑上的旧版客户端</span></span>
+<span class="line"><span>变化条件    客户端读到的测试数据发生变化</span></span>
+<span class="line"><span>可见结果    会员页面的状态提示随之变化</span></span>
+<span class="line"><span>尚未验证    账号权益、远端功能、其他设备和后续版本</span></span></code></pre><button class="code-block-unfold-btn"></button><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br></div></div><h2 id="三、为什么桌面软件里会有网页代码" tabindex="-1">三、为什么桌面软件里会有网页代码 <a class="header-anchor" href="#三、为什么桌面软件里会有网页代码" aria-label="Permalink to &quot;三、为什么桌面软件里会有网页代码&quot;">​</a></h2><h3 id="1-认识-Electron-和-ASAR" tabindex="-1">1. 认识 Electron 和 ASAR <a class="header-anchor" href="#1-认识-Electron-和-ASAR" aria-label="Permalink to &quot;1. 认识 Electron 和 ASAR&quot;">​</a></h3><p>Electron 让开发者用 HTML、CSS 和 JavaScript 编写桌面应用。HTML 负责页面里的内容，CSS 控制排版和颜色，JavaScript 响应点击、读取数据、更新界面。于是，一个看起来和其他 Windows 程序一样的软件，内部也可能有不少网页代码。</p><figure><span class="article-image"><img src="/images/sxswdtvippj/yt05.webp" alt="当时 Windows 安装目录中的程序和资源文件" loading="lazy" decoding="async" width="1926" height="1158" srcset="/assets/previews/c81980b92cc6744e-960.webp 960w, /images/sxswdtvippj/yt05.webp 1926w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时 Windows 安装目录中的程序和资源文件</span></span></figure><p>在这份旧安装目录中，<code>resources</code> 是资源文件夹，<code>app.asar</code> 是应用归档。可以把归档理解为装着许多文件的一个包。Electron 能按路径读取其中的资源，详见 <a href="https://www.electronjs.org/zh/docs/latest/tutorial/asar-archives" target="_blank" rel="noreferrer">Electron 的 ASAR 归档说明</a>。</p><figure><span class="article-image"><img src="/images/sxswdtvippj/yt06.webp" alt="resources 文件夹中的 app.asar 归档" loading="lazy" decoding="async" width="1926" height="1158" srcset="/assets/previews/9569ad0446210496-960.webp 960w, /images/sxswdtvippj/yt06.webp 1926w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">resources 文件夹中的 app.asar 归档</span></span></figure><p>原文把查看归档统称为「反编译」。这里更准确的说法是<strong>解包</strong>，也就是把收在一起的文件取出来查看。解包能看到的是随客户端一起发布的内容，有些文件已经合并或压缩，变量名和目录结构可能与作者开发时不同。</p><details class="details custom-block"><summary>当年的归档工具和项目目录截图</summary><figure><span class="article-image"><img src="/images/sxswdtvippj/yt07.webp" alt="原文记录的 ASAR 工具环境" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/c649ed13ef845f97-960.webp 960w, /images/sxswdtvippj/yt07.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">原文记录的 ASAR 工具环境</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt08.webp" alt="当时查看到的应用资源目录" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/46805555071e8c72-960.webp 960w, /images/sxswdtvippj/yt08.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时查看到的应用资源目录</span></span></figure></details><h3 id="2-怎样读懂原文的代码分析" tabindex="-1">2. 怎样读懂原文的代码分析 <a class="header-anchor" href="#2-怎样读懂原文的代码分析" aria-label="Permalink to &quot;2. 怎样读懂原文的代码分析&quot;">​</a></h3><p>回看当时的代码，我想弄清楚两件事。一是程序从哪里读到状态，二是窗口根据什么显示不同的内容。读代码时先区分输入、判断和显示三个环节，比从第一行开始逐字读更容易。</p><table><thead><tr><th>环节</th><th>用普通界面举例</th><th>应该关注什么</th></tr></thead><tbody><tr><td>输入</td><td>用户打开一份导图</td><td>文件有没有加载完成，失败时有没有提示</td></tr><tr><td>判断</td><td>程序判断导图是否有未保存的改动</td><td><code>true</code> 表示条件成立，<code>false</code> 表示不成立，这两个值叫布尔值</td></tr><tr><td>显示</td><td>标题栏出现「未保存」</td><td>显示一行文字和真正把文件写入磁盘是两件事</td></tr></tbody></table><p>原实验中，本地判断影响了会员页的呈现。就像把「未保存」三个字从窗口上拿掉，并不会让文件自动写入磁盘，改变会员提示也不能证明服务端的授权记录已经更新。</p><details class="details custom-block"><summary>旧版代码阅读与本地修改的历史截图</summary><figure><span class="article-image"><img src="/images/sxswdtvippj/yt09.webp" alt="当时的编辑器搜索结果" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/af49f7901bfe5b11-960.webp 960w, /images/sxswdtvippj/yt09.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时的编辑器搜索结果</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt10.webp" alt="客户端数据处理相关的代码片段" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/1b428cd8c28379d8-960.webp 960w, /images/sxswdtvippj/yt10.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">客户端数据处理相关的代码片段</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt11.webp" alt="原文对照的另一段客户端逻辑" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/ad30cf84676caa2e-960.webp 960w, /images/sxswdtvippj/yt11.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">原文对照的另一段客户端逻辑</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt12.webp" alt="旧版实验中的本地编辑记录之一" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/76b39e45a349a5af-960.webp 960w, /images/sxswdtvippj/yt12.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版实验中的本地编辑记录之一</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt13.webp" alt="旧版实验中的本地编辑记录之二" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/14043c1d9a08bb3d-960.webp 960w, /images/sxswdtvippj/yt13.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版实验中的本地编辑记录之二</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt14.webp" alt="当时留存的编辑器画面" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/84a78854d8fdc423-960.webp 960w, /images/sxswdtvippj/yt14.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时留存的编辑器画面</span></span></figure></details><h2 id="四、打包后看到了什么" tabindex="-1">四、打包后看到了什么 <a class="header-anchor" href="#四、打包后看到了什么" aria-label="Permalink to &quot;四、打包后看到了什么&quot;">​</a></h2><p>当时我重新打包了本地文件，替换后再次启动应用，看到的会员页面和实验前不同。下面是那次实验的记录。它只覆盖当时的启动和显示结果，原文没有测试换设备、更新软件或恢复官方文件后的状态。</p><details class="details custom-block"><summary>原文的归档和文件替换记录</summary><figure><span class="article-image"><img src="/images/sxswdtvippj/yt15.webp" alt="当时生成归档的终端记录" loading="lazy" decoding="async" width="2560" height="1498" srcset="/assets/previews/21f87e60a05b5afc-960.webp 960w, /images/sxswdtvippj/yt15.webp 2560w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">当时生成归档的终端记录</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt16.webp" alt="Windows 的同名文件替换提示" loading="lazy" decoding="async" width="1926" height="1158" srcset="/assets/previews/c83c6c128bfd7320-960.webp 960w, /images/sxswdtvippj/yt16.webp 1926w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">Windows 的同名文件替换提示</span></span></figure></details><figure><span class="article-image"><img src="/images/sxswdtvippj/yt17.webp" alt="旧版客户端重新启动后的工作区" loading="lazy" decoding="async" width="1800" height="1200" srcset="/assets/previews/0afc71b533f1406d-960.webp 960w, /images/sxswdtvippj/yt17.webp 1800w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">旧版客户端重新启动后的工作区</span></span></figure><figure><span class="article-image"><img src="/images/sxswdtvippj/yt18.webp" alt="实验结束时本机会员页显示的状态" loading="lazy" decoding="async" width="1800" height="1200" srcset="/assets/previews/8908addb5f0e8af0-960.webp 960w, /images/sxswdtvippj/yt18.webp 1800w" sizes="(max-width: 960px) 100vw, 960px"><span class="image-caption">实验结束时本机会员页显示的状态</span></span></figure><h2 id="五、会员状态异常时怎么检查" tabindex="-1">五、会员状态异常时怎么检查 <a class="header-anchor" href="#五、会员状态异常时怎么检查" aria-label="Permalink to &quot;五、会员状态异常时怎么检查&quot;">​</a></h2><p>如果你已经购买会员，换电脑或更新应用后却发现权益不见了，可以先做这几件事。</p><ol><li>记录客户端版本、系统和问题出现的时间。区分是整个程序打不开、会员页加载失败，还是某一项功能无法使用。</li><li>核对购买时使用的账号或设备，查看当前版本的绑定说明。不要把机器码、订单号或整份日志发在公开评论里。</li><li>如果用过改动版程序，先备份个人导图并检查备份能否打开，再从项目正式渠道恢复客户端。仍然异常时，通过作者的私下支持渠道提供必要且已脱敏的信息。</li></ol><p>从开发者角度看，这次实验也留下两个值得检查的问题。客户端是否收到超出当前设备所需的数据？需要授权的远端操作是否由服务端独立核验？如果你也在做桌面应用，可以从 <a href="https://www.electronjs.org/zh/docs/latest/tutorial/security" target="_blank" rel="noreferrer">Electron 安全建议</a>开始检查依赖和权限。</p><!--]--><!--[--><!--]--><!--]--><!----><!----></article><!--]--></div><!--[--><!--[--><!--[--><div class="article-credits my-8 w-full"><div data-glass="inner"><ul><li><strong>标题：</strong>思绪思维导图 VIP 破解</li><li><strong>作者：</strong>梔锿 - iyutong - 雨桐</li><li><strong>创建于：</strong>2025-05-25 20:23:04</li><!----><li><strong>链接：</strong><a aria-current="page" href="/posts/b8f5a6aa/" class="router-link-active router-link-exact-active">https://www.iyutong.cn/posts/b8f5a6aa/</a></li><li><strong>版权声明：</strong>版权所有 © 梔锿 - iyutong - 雨桐，禁止转载。</li></ul></div></div><ul class="flex flex-wrap justify-center gap-2 text-sm sm:hidden"><!--[--><li><a href="/tags/%E6%95%99%E7%A8%8B/" class="">#教程</a></li><li><a href="/tags/%E7%A0%B4%E8%A7%A3/" class="">#破解</a></li><li><a href="/tags/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/" class="">#思维导图</a></li><li><a href="/tags/%E6%80%9D%E7%BB%AA%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/" class="">#思绪思维导图</a></li><li><a href="/tags/VIP/" class="">#VIP</a></li><!--]--></ul><section class="recommendations"><h2>推荐阅读</h2><div class="recommendation-list"><!--[--><a href="/posts/c079e252/" class="" rel="bookmark"><svg class="post-art" data-motif="book" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M45 42v54q20-6 45 4 25-10 45-4V42"></path><path d="M90 44Q70 32 52 36v52q21-2 38 12 17-14 38-12V36q-18-4-38 8Z" fill="var(--lg-card-bg)"></path><path d="M90 45v54M62 50l17 4m-17 7 17 4m-17 7 10 2m29-20 17-4m-17 15 17-4m-17 15 10-3"></path><!--]--></svg><span>Markdown 教程</span></a><a href="/posts/7b9ea450/" class="" rel="bookmark"><svg class="post-art" data-motif="photo" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M52 42l73-12q6-1 7 6l9 51q1 6-6 7l-11 2"></path><rect x="44" y="40" width="80" height="63" rx="7" fill="var(--lg-card-bg)"></rect><path d="M45 86l21-19 14 13 20-23 23 26M46 91h76"></path><circle cx="79" cy="57" r="6"></circle><!--]--></svg><span>达芬奇专业版安装与激活</span></a><a href="/posts/36c5e170/" class="desktop-only" rel="bookmark"><svg class="post-art" data-motif="photo" viewBox="0 0 180 132" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="66" r="47" fill="currentColor" opacity=".08" stroke="none"></circle><g opacity=".6" stroke-width="1.6"><path d="M26 44h8m-4-4v8m117 38h8m-4-4v8M124 18v6m-3-3h6"></path><circle cx="44" cy="102" r="2.3"></circle><circle cx="146" cy="39" r="2"></circle></g><!--[--><path d="M52 42l73-12q6-1 7 6l9 51q1 6-6 7l-11 2"></path><rect x="44" y="40" width="80" height="63" rx="7" fill="var(--lg-card-bg)"></rect><path d="M45 86l21-19 14 13 20-23 23 26M46 91h76"></path><circle cx="79" cy="57" r="6"></circle><!--]--></svg><span>Adobe 全家桶安装与激活</span></a><!--]--></div></section><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--[--><nav class="my-8 flex items-center justify-between" aria-label="文章导航"><div class="px-4 py-2"><a href="/posts/096532c4/" class="flex items-center gap-1" rel="prev"><i class="fa-solid fa-chevron-left"></i><span class="hidden max-w-48 truncate md:inline">博客 UI 组件使用教程</span><span class="md:hidden">上一篇</span></a></div><!-- usePrevNext returns the first post for an unlisted route. --><div class="px-4 py-2"><a href="/posts/4b11e0b6/" class="flex items-center gap-1" rel="next"><span class="hidden max-w-48 truncate md:inline">Java 打包成 exe</span><span class="md:hidden">下一篇</span><i class="fa-solid fa-chevron-right"></i></a></div></nav><!--]--><!--]--><!--[--><!--]--><!--[--><!--[--><div class="article-comments pb-8"><section id="comments" data-comment data-repo="iyutongdata/blog" aria-labelledby="comment-title"><!--[--><h2 id="comment-title" class="comment-title">评论</h2><div class="comment-status" role="status">正在加载评论…</div><!--]--></section></div><!--]--><!--]--></article><!--[--><!--[--><!----><!--]--><!--]--></div><!--[--><!--[--><aside data-post-tools class="fixed top-[calc(var(--current-navbar-height)+2.5rem)] z-30 hidden transition-[top] sm:block"><!--v-if--><button id="comment-jump" class="flex size-11 items-center justify-center" aria-label="评论" title="评论"><i class="fa-regular fa-comments"></i></button></aside><!--]--><!--]--></div><!--[--><!--]--><!--]--><!--]--></main><footer id="site-footer" class="footer relative mt-auto w-full"><div class="footer-inner mx-auto grid gap-x-8 gap-y-7 py-9 lg:grid-cols-3 lg:items-center"><div class="footer-brand flex flex-col items-center gap-1 text-center lg:items-start lg:text-left"><span class="footer-brand-name">梔锿-iyutong-雨桐</span><span class="footer-brand-slogan">永远相信美好的事情即将到来</span></div><div class="footer-meta flex flex-col items-center gap-2 text-center"><div class="footer-copyright"> © 2022 - 2026  <i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration:0.5s;color:#f54545;"></i>  <a href="/" class="">梔锿-iyutong-雨桐</a></div><div class="footer-stat"><span>共撰写了 13 篇文章</span><span class="footer-sep">·</span><span>共 35.6k 字</span></div><div class="footer-runtime" role="timer" aria-live="off">博客已运行 …</div></div><div class="footer-counters flex flex-col items-center gap-1 lg:items-end lg:text-right"><div id="busuanzi_container_site_uv"><span class="footer-counter-label">访问人数</span><span id="busuanzi_value_site_uv"></span></div><div id="busuanzi_container_site_pv"><span class="footer-counter-label">总访问量</span><span id="busuanzi_value_site_pv"></span></div></div></div><div class="footer-icp-row mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pb-9 sm:gap-x-1 md:gap-x-2 lg:gap-x-6"><!--[--><!--[--><!----><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://beian.mps.gov.cn/#/query/webSearch?code=37012402000285" target="_blank"><!--[--><img class="icp-icon" src="/images/beian-gongan.png" loading="lazy" decoding="async" alt=""><span>鲁公网安备37012402000285号</span><!--]--><!----></a></span><!--]--><!--[--><span class="footer-sep hidden sm:inline">·</span><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://beian.miit.gov.cn/" target="_blank"><!--[--><!----><span>鲁ICP备2025144242号-1</span><!--]--><!----></a></span><!--]--><!--[--><span class="footer-sep hidden sm:inline">·</span><span class="icp-info"><a class="va-link" rel="nofollow noopener" href="https://icp.gov.moe/?keyword=20256525" target="_blank"><!--[--><!----><span>萌ICP备20256525号</span><!--]--><!----></a></span><!--]--><!--]--></div></footer></div><aside id="side-tools" class="fixed bottom-6 z-30" style=""><div class="flex flex-col items-center"><div class="relative"><div id="side-tools-menu" class="absolute right-0 bottom-full flex flex-col" style="display:none;"><button data-side-tool aria-label="回到底部" title="回到底部"><i class="fa-regular fa-arrow-down"></i></button></div><button id="side-tools-toggle" data-side-tool aria-label="工具" title="工具" aria-controls="side-tools-menu" aria-expanded="false"><i class="fa-regular fa-cog" aria-hidden="true"></i></button></div><!--[--><!--]--><!----></div></aside><dialog id="local-search" aria-label="站内搜索"><div class="search-bar"><i class="fa-regular fa-magnifying-glass"></i><input id="local-search-input" value="" maxlength="128" type="search" aria-label="搜索文章、标签或分类" placeholder="搜索文章、标签或分类…" autocomplete="off" autofocus><button data-search-action="clear" aria-label="清空搜索"><i class="fa-regular fa-circle-xmark"></i></button><button data-search-action="close" aria-label="关闭搜索"><i class="fa-regular fa-xmark"></i></button></div><div id="local-search-results" aria-live="polite"><!--[--><h2>最近发布</h2><ul class="search-suggestions"><!--[--><li><a href="/posts/c4853ea0/" class=""><i class="fa-regular fa-file-lines"></i><span>订阅博客有什么用？</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/096532c4/" class=""><i class="fa-regular fa-file-lines"></i><span>博客 UI 组件使用教程</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a aria-current="page" href="/posts/b8f5a6aa/" class="router-link-active router-link-exact-active"><i class="fa-regular fa-file-lines"></i><span>思绪思维导图 VIP 破解</span><i class="fa-regular fa-arrow-right"></i></a></li><li><a href="/posts/4b11e0b6/" class=""><i class="fa-regular fa-file-lines"></i><span>Java 打包成 exe</span><i class="fa-regular fa-arrow-right"></i></a></li><!--]--></ul><!--]--></div><div class="search-help"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div></dialog><!----></div><!--]--><!--]--></div><script>window.__INITIAL_STATE__='{"pinia":{"site":{},"routerStore":{},"app":{"showLoading":true}}}'</script><script type="application/ld+json" data-hid="schema-org-graph">{"@context":"https://schema.org","@graph":[{"@id":"https://www.iyutong.cn/#identity","@type":"Person","email":"2422730738@qq.com","name":"梔锿-iyutong-雨桐","url":"https://www.iyutong.cn/","image":{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#/schema/image/1"},"sameAs":["https://github.com/iyutong"]},{"@id":"https://www.iyutong.cn/#website","@type":"WebSite","description":"给你不寻常的知识.","inLanguage":"zh-CN","name":"梔锿的个人博客","url":"https://www.iyutong.cn/","publisher":{"@id":"https://www.iyutong.cn/#identity"}},{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#webpage","@type":"WebPage","dateModified":"2025-05-25T12:23:04.000Z","datePublished":"2025-05-25T12:23:04.000Z","description":"回看 2025 年思绪思维导图桌面版的 VIP 状态实验，从网络响应到 Electron 文件结构，区分界面变化、设备标识与实际授权。","name":"思绪思维导图VIP破解","url":"https://www.iyutong.cn/posts/b8f5a6aa/","breadcrumb":{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#breadcrumb"},"isPartOf":{"@id":"https://www.iyutong.cn/#website"},"potentialAction":[{"@type":"ReadAction","target":["https://www.iyutong.cn/posts/b8f5a6aa/"]}]},{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#article","dateModified":"2025-05-25T12:23:04.000Z","datePublished":"2025-05-25T12:23:04.000Z","description":"回看 2025 年思绪思维导图桌面版的 VIP 状态实验，从网络响应到 Electron 文件结构，区分界面变化、设备标识与实际授权。","headline":"思绪思维导图VIP破解","inLanguage":"zh-CN","thumbnailUrl":"https://www.iyutong.cn/images/sxswdtvippj/yt00.webp","url":"https://www.iyutong.cn/posts/b8f5a6aa/","@type":["Article","BlogPosting"],"author":{"@id":"https://www.iyutong.cn/#identity"},"image":{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#/schema/image/2"},"isPartOf":{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#webpage"},"mainEntityOfPage":{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#webpage"},"publisher":{"@id":"https://www.iyutong.cn/#identity"}},{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#breadcrumb","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","name":"梔锿的个人博客","item":"https://www.iyutong.cn/","position":1},{"@type":"ListItem","name":"思绪思维导图VIP破解","item":"https://www.iyutong.cn/posts/b8f5a6aa/","position":2}]},{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#/schema/image/1","@type":"ImageObject","contentUrl":"https://www.iyutong.cn/images/iyutongf.webp","inLanguage":"zh-CN","url":"https://www.iyutong.cn/images/iyutongf.webp"},{"@id":"https://www.iyutong.cn/posts/b8f5a6aa/#/schema/image/2","@type":"ImageObject","contentUrl":"https://www.iyutong.cn/images/sxswdtvippj/yt00.webp","inLanguage":"zh-CN","url":"https://www.iyutong.cn/images/sxswdtvippj/yt00.webp"}]}</script>
+  <div id="valaxy-teleports"></div>
+  
+
+</body>
+</html>
