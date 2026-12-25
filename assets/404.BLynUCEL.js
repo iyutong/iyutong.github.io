@@ -1,1 +1,0 @@
-import{m as e}from"./theme.B4VeXx1_.js";import{j as t}from"./index.C7UklDVd.js";import{$ as n,Et as r,at as i,s as a,zt as o}from"./framework.DvIm4CpD.js";var s=a({},[[`render`,function(a,s){let c=t,l=e;return r(),n(l,null,{default:o(()=>[i(c)]),_:1})}]]);export{s as default};
