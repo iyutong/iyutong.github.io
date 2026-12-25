@@ -115,6 +115,12 @@ var headers = {
   "Content-Type": "application/json",
   Accept: "application/vnd.github+json"
 };
+var rateLimitError = () => new Fault("GitHub 暂时限制了请求次数，请稍后再试。", 429);
+function checkRateLimit(response, errors) {
+  const limited = response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after");
+  if (response.status === 429 || limited && (response.status === 403 || errors) || Array.isArray(errors) && errors.some((e) => e?.type === "RATE_LIMITED" || /rate limit/i.test(e?.message)))
+    throw rateLimitError();
+}
 
 // addons/comments/edge/oauth.ts
 var loginValue = /^[\w-]{43}$/;
@@ -190,7 +196,8 @@ async function authorize(c, req, url) {
       return popupResult(state, "failed", clearCookie);
     }
   }
-  if (!code) throw new Fault("登录已取消或过期，请回到文章重新登录。");
+  if (url.searchParams.has("error") || !code)
+    throw new Fault("登录已取消或过期，请回到文章重新登录。");
   target.hash = "comment-auth=" + (await exchange(c, grant, key, false)).transfer;
   return new Response(null, {
     status: 303,
@@ -210,6 +217,10 @@ async function seal(secret, context, data) {
   );
   return b64(iv) + "." + b64(new Uint8Array(encrypted));
 }
+function lifetime(value) {
+  const seconds = typeof value === "string" && /^\d+$/.test(value) ? Number(value) : value;
+  return typeof seconds === "number" && Number.isSafeInteger(seconds) && seconds > 0 ? seconds : 0;
+}
 async function exchange(c, grant, secret, remember = true) {
   const result = await fetch("https://github.com/login/oauth/access_token", {
     method: "POST",
@@ -217,20 +228,29 @@ async function exchange(c, grant, secret, remember = true) {
     headers: { ...headers, Accept: "application/json" },
     body: JSON.stringify({ client_id: c.clientId, client_secret: c.secret, ...grant })
   });
-  const { access_token, expires_in, refresh_token, refresh_token_expires_in, error } = await result.json();
+  checkRateLimit(result);
+  const failed = new Fault("GitHub 暂时无法完成授权。", 502);
+  if (!result.ok && result.status !== 400 && result.status !== 401) throw failed;
+  const data = await result.json().catch(() => null);
+  if (!data) throw failed;
+  const { access_token, expires_in = 28800, refresh_token, refresh_token_expires_in, error } = data;
   if (error === "bad_refresh_token" || error === "invalid_grant")
     throw new Fault("登录已过期，请重新登录。", 401);
-  if (!result.ok || typeof access_token !== "string" || !access_token)
-    throw new Fault("GitHub 暂时无法完成授权。", 502);
+  const ttl = lifetime(expires_in);
+  if (!result.ok || error || typeof access_token !== "string" || !access_token || /\s/.test(access_token) || !ttl)
+    throw failed;
   const at = Date.now();
-  const until = at + 1e3 * Math.min(Number(expires_in) || 28800, 28800);
+  const until = at + 1e3 * Math.min(ttl, 28800);
   let cookie = "";
   let renewal;
-  if (remember && typeof refresh_token === "string" && refresh_token && Number.isSafeInteger(refresh_token_expires_in) && refresh_token_expires_in > 0) {
+  if (remember && ("grant_type" in grant || refresh_token != null || refresh_token_expires_in != null)) {
+    const refreshTtl = lifetime(refresh_token_expires_in);
+    if (typeof refresh_token !== "string" || !refresh_token || /\s/.test(refresh_token) || !refreshTtl) throw failed;
     const proof = random();
-    const expires = at + refresh_token_expires_in * 1e3;
+    const expires = at + refreshTtl * 1e3;
+    if (!Number.isSafeInteger(expires)) throw failed;
     const value = await seal(await cookieKey(c), refreshContext(c, proof), { token: refresh_token, expires });
-    cookie = refreshName(c) + "=" + value + "; Path=" + authorizePath + "; Max-Age=" + refresh_token_expires_in + "; HttpOnly; SameSite=Strict" + (c.preview ? "" : "; Secure");
+    cookie = refreshName(c) + "=" + value + "; Path=" + authorizePath + "; Max-Age=" + refreshTtl + "; HttpOnly; SameSite=Strict" + (c.preview ? "" : "; Secure");
     renewal = { proof, expires };
   }
   const transfer = await seal(secret, c.host, { token: access_token, at, until, renewal });

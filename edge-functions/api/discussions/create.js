@@ -63,9 +63,11 @@ function settings(env, previewOrigin) {
   return { host: previewOrigin || publicHost, publicHost, repo, clientId, secret, missing, preview: !!previewOrigin };
 }
 function readKey(e) {
-  const n = Number(e.GITHUB_PRIVATE_KEY_PARTS);
-  if (!n) return (e.GITHUB_PRIVATE_KEY || "").trim().replace(/\\n/g, "\n");
-  if (!Number.isInteger(n) || n < 1 || n > 24) return "";
+  const parts = e.GITHUB_PRIVATE_KEY_PARTS?.trim();
+  if (!parts) return (e.GITHUB_PRIVATE_KEY || "").trim().replace(/(?:\\r)?\\n/g, "\n");
+  if (!/^\d+$/.test(parts)) return "";
+  const n = Number(parts);
+  if (n < 1 || n > 24) return "";
   let result = "";
   for (let i = 1; i <= n; i++) {
     const part = e["GITHUB_PRIVATE_KEY_" + i]?.trim();
@@ -131,21 +133,30 @@ var headers = {
   "Content-Type": "application/json",
   Accept: "application/vnd.github+json"
 };
-function githubApi(path, authorization, body) {
-  return fetch("https://api.github.com" + path, {
+var rateLimitError = () => new Fault("GitHub 暂时限制了请求次数，请稍后再试。", 429);
+function checkRateLimit(response, errors) {
+  const limited = response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after");
+  if (response.status === 429 || limited && (response.status === 403 || errors) || Array.isArray(errors) && errors.some((e) => e?.type === "RATE_LIMITED" || /rate limit/i.test(e?.message)))
+    throw rateLimitError();
+}
+async function githubApi(path, authorization, body) {
+  const response = await fetch("https://api.github.com" + path, {
     method: body ? "POST" : "GET",
     redirect: "error",
     headers: { ...headers, Authorization: authorization },
     body: body && JSON.stringify(body)
   });
+  checkRateLimit(response);
+  return response;
 }
 async function verifyViewer(c, token) {
   const auth = "Basic " + btoa(c.clientId + ":" + c.secret);
   const check = await githubApi("/applications/" + c.clientId + "/token", auth, { access_token: token });
   if (check.status === 404) throw new Fault("Bad credentials", 401);
-  if (!check.ok) throw new Fault("GitHub 暂时无法验证登录，请稍后再试。", 502);
-  if ((await check.json())?.app?.client_id !== c.clientId)
-    throw new Fault("Bad credentials", 401);
+  const clientId = check.ok && (await check.json().catch(() => null))?.app?.client_id;
+  if (typeof clientId !== "string" || !clientId.trim())
+    throw new Fault("GitHub 暂时无法验证登录，请稍后再试。", 502);
+  if (clientId !== c.clientId) throw new Fault("Bad credentials", 401);
 }
 function der(tag, seq) {
   const n = seq.length;
@@ -183,6 +194,9 @@ async function appJWT(c) {
   }
 }
 var cached;
+function forgetInstallation(token) {
+  if (cached?.token === token) cached = void 0;
+}
 async function installation(c) {
   if (cached && cached.repo === c.repo && cached.app === c.appId && cached.until > Date.now())
     return cached.token;
@@ -198,12 +212,47 @@ async function installation(c) {
   });
   if (!res.ok) throw new Fault("未能取得安装令牌，请检查 Discussions 读写权限。", 502);
   const { token, expires_at } = await res.json();
-  if (typeof token !== "string" || !token) throw new Fault("安装令牌无效。", 502);
+  if (typeof token !== "string" || !token || /\s/.test(token)) throw new Fault("安装令牌无效。", 502);
   cached = { repo: c.repo, app: c.appId, until: Date.parse(expires_at) - 12e4, token };
   return token;
 }
 
+// addons/comments/edge/readJson.ts
+async function readJson(source, limit, invalid, tooLarge = invalid) {
+  if (Number(source.headers.get("content-length")) > limit) throw tooLarge;
+  const body = source.body;
+  if (!body || body.locked) throw invalid;
+  const reader = body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let size = 0;
+  let text = "";
+  try {
+    for (; ; ) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = chunkBytes(value);
+      size += chunk.byteLength;
+      if (size > limit) throw tooLarge;
+      text += decoder.decode(chunk, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } catch (e) {
+    void reader.cancel().catch(() => {
+    });
+    throw e === tooLarge ? tooLarge : invalid;
+  } finally {
+    reader.releaseLock();
+  }
+}
+function chunkBytes(value) {
+  if (typeof value === "string") return new TextEncoder().encode(value);
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  return new Uint8Array(value);
+}
+
 // addons/comments/edge/createDiscussion.ts
+var maxPages = 64 - 1 - 2 - 1;
+var maxPageBytes = 8 * 1024 * 1024;
 var LIST_DISCUSSIONS_QUERY = `query($owner:String!, $name:String!, $categoryId:ID!, $after:String){
   repository(owner:$owner,name:$name){
     id isPrivate hasDiscussionsEnabled discussionCategories(first:100){nodes{id}}
@@ -223,10 +272,16 @@ var CREATE_DISCUSSION_QUERY = `
   }`;
 async function graphql(token, query, variables) {
   const response = await githubApi("/graphql", "Bearer " + token, { query, variables });
-  const result = await response.json();
-  if (!response.ok || result?.errors?.length || !result?.data)
-    throw new Fault("GitHub 讨论请求失败，请检查权限或稍后再试。", 502);
-  return result.data;
+  if (response.status === 401) forgetInstallation(token);
+  const failed = new Fault("GitHub 讨论请求失败，请检查权限或稍后再试。", 502);
+  if (!response.ok) throw failed;
+  const result = await readJson(response, maxPageBytes, failed);
+  if (result?.errors != null && (!Array.isArray(result.errors) || result.errors.length)) {
+    checkRateLimit(response, result.errors);
+    throw failed;
+  }
+  if (!result?.data) throw failed;
+  return { data: result.data, exhausted: response.headers.get("x-ratelimit-remaining") === "0" };
 }
 async function findDiscussion(token, repoName, target, marker) {
   const [owner, name] = repoName.split("/");
@@ -234,25 +289,29 @@ async function findDiscussion(token, repoName, target, marker) {
   const incomplete = new Fault("未能确认现有讨论，请稍后再试。", 502);
   const seen = /* @__PURE__ */ new Set();
   let after = null;
-  for (; ; ) {
-    const { repository } = await graphql(token, LIST_DISCUSSIONS_QUERY, { owner, name, categoryId, after });
-    if (!repository) throw incomplete;
-    if (repository.id !== repositoryId || repository.isPrivate !== false || repository.hasDiscussionsEnabled !== true || !repository.discussionCategories?.nodes?.some((x) => x?.id === categoryId))
+  for (let page = 0; page < maxPages; page++) {
+    const { data, exhausted } = await graphql(token, LIST_DISCUSSIONS_QUERY, { owner, name, categoryId, after });
+    const { repository } = data;
+    if (!Array.isArray(repository?.discussionCategories?.nodes)) throw incomplete;
+    if (repository.id !== repositoryId || repository.isPrivate !== false || repository.hasDiscussionsEnabled !== true || !repository.discussionCategories.nodes.some((x) => x?.id === categoryId))
       throw new Fault("请检查公开仓库和讨论分类。", 403);
     const { nodes, pageInfo } = repository.discussions ?? {};
     if (!Array.isArray(nodes) || typeof pageInfo?.hasNextPage !== "boolean") throw incomplete;
     for (const d of nodes) {
       if (typeof d?.body !== "string") throw incomplete;
       if (!d.body.includes(marker)) continue;
-      if (d.locked !== false) throw new Fault("讨论已锁定。", 403);
+      if (typeof d.locked !== "boolean") throw incomplete;
+      if (d.locked) throw new Fault("讨论已锁定。", 403);
       return { id: d.id, number: d.number };
     }
+    if (exhausted) throw rateLimitError();
     if (!pageInfo.hasNextPage) return null;
     const cursor = pageInfo.endCursor;
     if (!nodes.length || typeof cursor !== "string" || !cursor || seen.has(cursor)) throw incomplete;
     seen.add(cursor);
     after = cursor;
   }
+  throw incomplete;
 }
 async function findOrCreate(config, target) {
   const { title, description, repositoryId, categoryId } = target;
@@ -262,8 +321,8 @@ async function findOrCreate(config, target) {
   if (!discussion) {
     const body = ["# " + title, description, config.publicHost + "/" + title, marker].join("\n\n");
     const input = { categoryId, repositoryId, title, body };
-    const result = await graphql(token, CREATE_DISCUSSION_QUERY, { input });
-    discussion = result.createDiscussion?.discussion;
+    const { data } = await graphql(token, CREATE_DISCUSSION_QUERY, { input });
+    discussion = data.createDiscussion?.discussion;
   }
   if (typeof discussion?.id !== "string" || !discussion.id || !Number.isSafeInteger(discussion.number) || discussion.number < 1)
     throw new Fault("建帖失败，请检查 GitHub App 权限和讨论分类。", 502);
@@ -282,30 +341,6 @@ function ensureDiscussion(config, target) {
 }
 
 // addons/comments/edge/create.ts
-async function readInput(req) {
-  const tooLarge = new Fault("请求过长。", 413);
-  if (Number(req.headers.get("content-length")) > maxRequestBytes) throw tooLarge;
-  const reader = req.body?.getReader();
-  if (!reader) throw new Fault("无效请求。");
-  const bytes2 = new Uint8Array(maxRequestBytes);
-  let size = 0;
-  for (; ; ) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (size + value.byteLength > maxRequestBytes) {
-      void reader.cancel().catch(() => {
-      });
-      throw tooLarge;
-    }
-    bytes2.set(value, size);
-    size += value.byteLength;
-  }
-  try {
-    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes2.subarray(0, size)));
-  } catch {
-    throw new Fault("无效请求。");
-  }
-}
 function isRecord(input) {
   return !!input && typeof input === "object" && !Array.isArray(input);
 }
@@ -327,10 +362,17 @@ var onRequestPost = route(createPath, "POST", async ({ config, env, request }) =
   if (headers2.get("x-comment") !== "1" || headers2.get("origin") !== app.host)
     throw new Fault("请通过本域名的评论组件访问。", 403);
   if (headers2.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json")
-    throw new Fault("无效请求。", 415);
+    throw new Fault("创建讨论需要 JSON 格式的请求。", 415);
   const auth = headers2.get("authorization") || "";
   if (!/^Bearer [\w.-]{6,512}$/.test(auth)) throw new Fault("请先登录。", 401);
-  const target = await discussionTarget(app.repo, await readInput(request));
+  if (!request.body) throw new Fault("没有收到创建讨论所需的数据，请重试。");
+  const input = await readJson(
+    request,
+    maxRequestBytes,
+    new Fault("无法读取创建讨论所需的数据，请重试。"),
+    new Fault("请求过长。", 413)
+  );
+  const target = await discussionTarget(app.repo, input);
   await verifyViewer(app, auth.slice(7));
   return json(await ensureDiscussion(app, target));
 });
