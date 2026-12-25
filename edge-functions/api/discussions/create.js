@@ -28,6 +28,10 @@ var unbase = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 var b64 = (data) => btoa(String.fromCharCode(...data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
 // addons/comments/lib/site.mjs
+function commentClientId(value) {
+  const raw = typeof value === "string" ? value.trim() : "";
+  return /^[a-zA-Z0-9_.-]+$/.test(raw) ? raw : "";
+}
 function commentHost(value) {
   const raw = typeof value === "string" ? value.trim() : "";
   if (!/^https?:\/\/[^/?#@\\\s]+\/?$/i.test(raw)) return "";
@@ -49,12 +53,12 @@ function commentRepo(value) {
 function settings(env, previewOrigin) {
   const publicHost = commentHost(env.COMMENT_HOST);
   const repo = commentRepo(env.COMMENT_REPO);
-  const clientId = env.GITHUB_CLIENT_ID?.trim() || "";
+  const clientId = commentClientId(env.GITHUB_CLIENT_ID);
   const secret = env.GITHUB_CLIENT_SECRET?.trim() || "";
   const missing = [];
   if (!publicHost) missing.push("COMMENT_HOST");
   if (!repo) missing.push("COMMENT_REPO");
-  if (!/^[a-zA-Z0-9_.-]+$/.test(clientId)) missing.push("GITHUB_CLIENT_ID");
+  if (!clientId) missing.push("GITHUB_CLIENT_ID");
   if (!secret) missing.push("GITHUB_CLIENT_SECRET");
   return { host: previewOrigin || publicHost, publicHost, repo, clientId, secret, missing, preview: !!previewOrigin };
 }

@@ -1,0 +1,1 @@
+import{m as e}from"./theme.BgW1-NDa.js";import{$ as t,At as n,Et as r,at as i,s as a,zt as o}from"./framework.DvIm4CpD.js";var s=a({},[[`render`,function(a,s){let c=n(`RouterView`),l=e;return r(),t(l,null,{default:o(()=>[i(c)]),_:1})}]]);export{s as default};

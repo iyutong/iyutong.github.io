@@ -89,7 +89,6 @@
         width: 100vw;
         z-index: 10000;
         pointer-events: none;
-        animation: loader-show .12s ease-out .2s backwards;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -171,13 +170,12 @@
     @keyframes loader-sun { from { transform: translate(-3px, 7px); } to { transform: translate(3px, -3px); } }
     @keyframes loader-enter { from { opacity: 0; transform: translateY(.35em); } }
     @keyframes loader-glide { to { transform: translateX(150%); } }
-    @keyframes loader-show { from { opacity: 0; } }
   </style>
-  <script type="module" crossorigin src="/assets/index.OXtylLuQ.js"></script>
+  <script type="module" crossorigin src="/assets/index.Cl7_dhOc.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.9C0vUP4u.js">
-  <link rel="modulepreload" crossorigin href="/assets/links.Bo8qP4D-.js">
-<link rel="modulepreload" crossorigin href="/assets/links.oCxpEQq0.js">
-<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.C69It4j4.js">
+  <link rel="modulepreload" crossorigin href="/assets/links.DwbaDVk-.js">
+<link rel="modulepreload" crossorigin href="/assets/links.Q8qv_UfS.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.D1fvxkXm.js">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>友商 - 梔锿的个人博客</title>
@@ -218,45 +216,45 @@
     <div><span style="--i:0">梔</span><span style="--i:1">锿</span><span style="--i:2">的</span><span style="--i:3">个</span><span style="--i:4">人</span><span style="--i:5">博</span><span style="--i:6">客</span></div>
     <i aria-hidden="true"></i>
   </div>
-  <link rel="stylesheet" crossorigin href="/assets/style.BLLTg5Vf.css">
   <script>
-    // The preceding stylesheets have settled. Watch for the first rendered
-    // page, whether it comes from static HTML or the development server.
     {
       const loader = document.getElementById('preloader')
-      const observer = new MutationObserver(() => {
+      // Start the second on the first frame, before a slow stylesheet blocks parsing.
+      const ready = Promise.all([
+        new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 1000))),
+        new Promise(resolve => window.addEventListener('load', resolve, { once: true })),
+      ])
+      // The development server can render the first page after window.load.
+      const observer = new MutationObserver(async () => {
         if (!document.querySelector('#page-content > *')) return
         observer.disconnect()
-        const opacity = Number(getComputedStyle(loader).opacity)
-        if (!opacity || !loader.getClientRects().length || !loader.animate || !loader.getAnimations) {
-          loader.remove()
-          return
-        }
+        if (!loader.getClientRects().length) return loader.remove()
+        await ready
+        if (!loader.animate || !loader.getAnimations) return loader.remove()
 
         // Let the title recede before the text underneath becomes prominent.
         const animations = loader.getAnimations({ subtree: true })
-        const fade = loader.animate([{ opacity }, { opacity: 0 }], {
-          duration: 420 * opacity, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
+        const fade = loader.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 420, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
         })
         fade.onfinish = fade.oncancel = () => loader.remove()
 
-        // Mirror the stagger from its current position, even mid-intro.
-        let elapsed = 0
+        // Play the completed intro in reverse, preserving the stagger.
+        let introDuration = 0
         const intro = []
         for (const animation of animations) {
-          if (animation.animationName === 'loader-show') continue
           const { endTime } = animation.effect.getComputedTiming()
           if (endTime === Infinity) {
             animation.pause()
             continue
           }
-          elapsed = Math.max(elapsed, Math.min(animation.currentTime, endTime))
+          introDuration = Math.max(introDuration, endTime)
           intro.push({ animation, endTime })
         }
         for (const { animation, endTime } of intro) {
           // Restart on the same frame as the fade, even after a long task.
           animation.cancel()
-          animation.effect.updateTiming({ direction: 'reverse', delay: elapsed - endTime })
+          animation.effect.updateTiming({ direction: 'reverse', delay: introDuration - endTime })
           animation.playbackRate = 2.2
           animation.play()
         }
@@ -265,6 +263,7 @@
       loader.classList.add('animated')
     }
   </script>
+  <link rel="stylesheet" crossorigin href="/assets/style.BLLTg5Vf.css">
   
   <div id="app"><!--[--><!--[--><!----><!--[--><!--]--><!----><!--]--><!--[--><div id="reading-progress" class="fixed top-0 left-0 z-50 h-0.5 bg-primary" role="progressbar" aria-label="阅读进度" aria-valuenow="0" style="width:0%;display:none;"></div><div id="site" class="relative w-full"><a class="skip-to-content" href="#page-content">跳到正文</a><!----><div id="page-shell" class="relative flex min-h-dvh flex-col justify-between pt-[var(--current-navbar-height)] transition-[padding] duration-200"><div id="page-header" data-state="visible" class="fixed top-0 right-0 z-40 h-[var(--current-navbar-height)] w-full transition-[translate,height] duration-200 data-[state=hidden]:-translate-y-full"><header id="navbar" class="navbar flex h-full w-full items-center justify-center"><div data-navbar-content data-navbar-width="pages" class="relative z-30 h-full"><a href="/" class="va-link navbar-brand font-title"><!--[--><img src="/images/iyutongy.webp" width="36" height="36" alt><span class="truncate">梔锿的个人博客</span><!--]--></a><nav class="navbar-primary h-full" aria-label="主导航"><ul class="navbar-links"><!--[--><li><a href="/" class="va-link navbar-link"><!--[-->首页<!--]--></a></li><li><a href="/tags/" class="va-link navbar-link"><!--[-->标签<!--]--></a></li><li><a href="/categories/" class="va-link navbar-link"><!--[-->分类<!--]--></a></li><li><a href="/masonry/" class="va-link navbar-link"><!--[-->相册<!--]--></a></li><li><a href="/archives/" class="va-link navbar-link"><!--[-->档案<!--]--></a></li><li><a aria-current="page" href="/links/" class="router-link-active router-link-exact-active va-link navbar-link"><!--[-->友商<!--]--></a></li><!--]--></ul></nav><div class="navbar-actions"><button data-search-trigger aria-label="搜索文章" title="搜索文章 (/)" aria-keyshortcuts="/" aria-haspopup="dialog" aria-controls="local-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><span>搜索文章</span><kbd>/</kbd></button><button id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题"><i class="fa-regular fa-moon dark:hidden" aria-hidden="true"></i><i class="fa-regular fa-brightness hidden dark:inline-block" aria-hidden="true"></i></button><button id="navbar-toggle" aria-controls="navbar-drawer" aria-expanded="false" aria-label="导航"><span class="navbar-toggle-line"></span></button></div></div><nav id="navbar-drawer" data-state="closed" aria-hidden="true" inert aria-label="导航" class="absolute top-0 left-0 z-20 flex h-dvh w-full translate-x-full flex-col justify-between overflow-y-auto pt-[var(--navbar-height)] pb-5 transition-transform duration-300 data-[state=open]:translate-x-0"><ul class="flex flex-col px-4"><!--[--><li><a href="/" class="va-link flex w-full items-center justify-between"><!--[--><span>首页</span><i class="fa-regular fa-house fa-sm fa-fw"></i><!--]--></a></li><li><a href="/tags/" class="va-link flex w-full items-center justify-between"><!--[--><span>标签</span><i class="fa-regular fa-tags fa-sm fa-fw"></i><!--]--></a></li><li><a href="/categories/" class="va-link flex w-full items-center justify-between"><!--[--><span>分类</span><i class="fa-regular fa-folder fa-sm fa-fw"></i><!--]--></a></li><li><a href="/masonry/" class="va-link flex w-full items-center justify-between"><!--[--><span>相册</span><i class="fa-solid fa-image fa-sm fa-fw"></i><!--]--></a></li><li><a href="/archives/" class="va-link flex w-full items-center justify-between"><!--[--><span>档案</span><i class="fa-regular fa-archive fa-sm fa-fw"></i><!--]--></a></li><li><a aria-current="page" href="/links/" class="router-link-active router-link-exact-active va-link flex w-full items-center justify-between"><!--[--><span>友商</span><i class="fa-solid fa-link fa-sm fa-fw"></i><!--]--></a></li><!--]--></ul><div class="statistics my-2.5 flex justify-around"><!--[--><a href="/tags/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">31</div><div class="label text-sm text-rd-gray-900">标签</div></a><a href="/categories/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">6</div><div class="label text-sm text-rd-gray-900">分类</div></a><a href="/archives/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">13</div><div class="label text-sm text-rd-gray-900">文章</div></a><!--]--></div></nav></header></div><main id="page-content" tabindex="-1" class="flex w-full justify-center pb-8 sm:py-10"><!--[--><div id="main-content" class="relative h-full max-w-content"><div data-glass="panel" data-flat-mobile><div class="page-title"><h1><!---->友商</h1><!----></div><!--[--><div class="friends"><!--[--><section><h2>推荐</h2><ul class="grid gap-4 sm:grid-cols-2"><!--[--><li class="min-w-0"><a class="va-link friend-card" href="https://yh.iyutong.cn" target="_self"><!--[--><img class="friend-cover" loading="lazy" src="/images/yh.webp" alt=""><div class="friend-details"><span class="friend-avatar" aria-hidden="true">烟<img loading="lazy" src="/images/iyutongf.webp" alt=""></span><div class="min-w-0"><h3>烟花秀</h3><p>一个好看的烟花模拟器</p></div><i class="fa-regular fa-arrow-up-right"></i></div><!--]--><!----></a></li><!--]--></ul></section><section><h2>友商</h2><ul class="grid gap-4 sm:grid-cols-2"><!--[--><li class="min-w-0"><a class="va-link friend-card" href="https://github.com/" target="_self"><!--[--><!----><div class="friend-details"><span class="friend-avatar" aria-hidden="true">G<img loading="lazy" src="/images/qt/github.webp" alt=""></span><div class="min-w-0"><h3>Github</h3><p>全球最大的开源社区</p></div><i class="fa-regular fa-arrow-up-right"></i></div><!--]--><!----></a></li><li class="min-w-0"><a class="va-link friend-card" href="https://blg.myfz.fun/" target="_self"><!--[--><!----><div class="friend-details"><span class="friend-avatar" aria-hidden="true">沐<img loading="lazy" src="https://myfz.fun/blg/logo/logo.png" alt=""></span><div class="min-w-0"><h3>沐雨酆臻博客</h3><p>沐雨酆臻的个人博客</p></div><i class="fa-regular fa-arrow-up-right"></i></div><!--]--><!----></a></li><!--]--></ul></section><!--]--></div><!--]--><!--[--><!--[--><article class="markdown-body"><!--[--><!--[--><hr><blockquote><h2 id="申请友链" tabindex="-1">申请友链 <a class="header-anchor" href="#申请友链" aria-label="Permalink to &quot;申请友链&quot;">​</a></h2><h5 id="发送内容到邮箱2422730738@qq-com申请添加友链吧" tabindex="-1">发送内容到邮箱<a href="mailto:2422730738@qq.com">2422730738@qq.com</a>申请添加友链吧！ <a class="header-anchor" href="#发送内容到邮箱2422730738@qq-com申请添加友链吧" aria-label="Permalink to &quot;发送内容到邮箱&lt;a href=&quot;mailto:2422730738@qq.com&quot;&gt;2422730738@qq.com&lt;/a&gt;申请添加友链吧!&quot;">​</a></h5><h5 id="请按照以下格式发送：" tabindex="-1">请按照以下格式发送： <a class="header-anchor" href="#请按照以下格式发送：" aria-label="Permalink to &quot;请按照以下格式发送：&quot;">​</a></h5><div class="language-yaml line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">yaml</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#569CD6;">name</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">: </span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">梔锿的个人博客</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A9955;"> #网站名称</span></span>
 <span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#569CD6;">link</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">: </span><span style="--shiki-light:#032F62;--shiki-dark:#CE9178;">https://www.iyutong.cn/</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A9955;"> #网站地址</span></span>

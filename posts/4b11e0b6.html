@@ -89,7 +89,6 @@
         width: 100vw;
         z-index: 10000;
         pointer-events: none;
-        animation: loader-show .12s ease-out .2s backwards;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -171,13 +170,12 @@
     @keyframes loader-sun { from { transform: translate(-3px, 7px); } to { transform: translate(3px, -3px); } }
     @keyframes loader-enter { from { opacity: 0; transform: translateY(.35em); } }
     @keyframes loader-glide { to { transform: translateX(150%); } }
-    @keyframes loader-show { from { opacity: 0; } }
   </style>
-  <script type="module" crossorigin src="/assets/index.OXtylLuQ.js"></script>
+  <script type="module" crossorigin src="/assets/index.Cl7_dhOc.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime.9C0vUP4u.js">
-  <link rel="modulepreload" crossorigin href="/assets/post.BZQqIZmF.js">
-<link rel="modulepreload" crossorigin href="/assets/Java打包成exe.DuoSvvzf.js">
-<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.C69It4j4.js">
+  <link rel="modulepreload" crossorigin href="/assets/post.QLLsXTlP.js">
+<link rel="modulepreload" crossorigin href="/assets/Java打包成exe.CN4w5BPI.js">
+<link rel="modulepreload" crossorigin href="/assets/ValaxyMain.D1fvxkXm.js">
 <link rel="modulepreload" crossorigin href="/assets/PostArt.wfiH32zw.js">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -219,45 +217,45 @@
     <div><span style="--i:0">梔</span><span style="--i:1">锿</span><span style="--i:2">的</span><span style="--i:3">个</span><span style="--i:4">人</span><span style="--i:5">博</span><span style="--i:6">客</span></div>
     <i aria-hidden="true"></i>
   </div>
-  <link rel="stylesheet" crossorigin href="/assets/style.BLLTg5Vf.css">
   <script>
-    // The preceding stylesheets have settled. Watch for the first rendered
-    // page, whether it comes from static HTML or the development server.
     {
       const loader = document.getElementById('preloader')
-      const observer = new MutationObserver(() => {
+      // Start the second on the first frame, before a slow stylesheet blocks parsing.
+      const ready = Promise.all([
+        new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 1000))),
+        new Promise(resolve => window.addEventListener('load', resolve, { once: true })),
+      ])
+      // The development server can render the first page after window.load.
+      const observer = new MutationObserver(async () => {
         if (!document.querySelector('#page-content > *')) return
         observer.disconnect()
-        const opacity = Number(getComputedStyle(loader).opacity)
-        if (!opacity || !loader.getClientRects().length || !loader.animate || !loader.getAnimations) {
-          loader.remove()
-          return
-        }
+        if (!loader.getClientRects().length) return loader.remove()
+        await ready
+        if (!loader.animate || !loader.getAnimations) return loader.remove()
 
         // Let the title recede before the text underneath becomes prominent.
         const animations = loader.getAnimations({ subtree: true })
-        const fade = loader.animate([{ opacity }, { opacity: 0 }], {
-          duration: 420 * opacity, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
+        const fade = loader.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 420, easing: 'cubic-bezier(.74, 0, .66, 1)', fill: 'forwards',
         })
         fade.onfinish = fade.oncancel = () => loader.remove()
 
-        // Mirror the stagger from its current position, even mid-intro.
-        let elapsed = 0
+        // Play the completed intro in reverse, preserving the stagger.
+        let introDuration = 0
         const intro = []
         for (const animation of animations) {
-          if (animation.animationName === 'loader-show') continue
           const { endTime } = animation.effect.getComputedTiming()
           if (endTime === Infinity) {
             animation.pause()
             continue
           }
-          elapsed = Math.max(elapsed, Math.min(animation.currentTime, endTime))
+          introDuration = Math.max(introDuration, endTime)
           intro.push({ animation, endTime })
         }
         for (const { animation, endTime } of intro) {
           // Restart on the same frame as the fade, even after a long task.
           animation.cancel()
-          animation.effect.updateTiming({ direction: 'reverse', delay: elapsed - endTime })
+          animation.effect.updateTiming({ direction: 'reverse', delay: introDuration - endTime })
           animation.playbackRate = 2.2
           animation.play()
         }
@@ -266,6 +264,7 @@
       loader.classList.add('animated')
     }
   </script>
+  <link rel="stylesheet" crossorigin href="/assets/style.BLLTg5Vf.css">
   
   <div id="app"><!--[--><!--[--><!----><!--[--><!--]--><!----><!--]--><!--[--><div id="reading-progress" class="fixed top-0 left-0 z-50 h-0.5 bg-primary" role="progressbar" aria-label="阅读进度" aria-valuenow="0" style="width:0%;display:none;"></div><div id="site" class="relative w-full"><a class="skip-to-content" href="#page-content">跳到正文</a><!----><div id="page-shell" class="relative flex min-h-dvh flex-col justify-between pt-[var(--current-navbar-height)] transition-[padding] duration-200"><div id="page-header" data-state="visible" class="fixed top-0 right-0 z-40 h-[var(--current-navbar-height)] w-full transition-[translate,height] duration-200 data-[state=hidden]:-translate-y-full"><header id="navbar" class="navbar flex h-full w-full items-center justify-center"><div data-navbar-content data-navbar-width="pages" class="relative z-30 h-full"><a href="/" class="va-link navbar-brand font-title"><!--[--><img src="/images/iyutongy.webp" width="36" height="36" alt><span class="truncate">梔锿的个人博客</span><!--]--></a><nav class="navbar-primary h-full" aria-label="主导航"><ul class="navbar-links"><!--[--><li><a href="/" class="va-link navbar-link"><!--[-->首页<!--]--></a></li><li><a href="/tags/" class="va-link navbar-link"><!--[-->标签<!--]--></a></li><li><a href="/categories/" class="va-link navbar-link"><!--[-->分类<!--]--></a></li><li><a href="/masonry/" class="va-link navbar-link"><!--[-->相册<!--]--></a></li><li><a href="/archives/" class="va-link navbar-link"><!--[-->档案<!--]--></a></li><li><a href="/links/" class="va-link navbar-link"><!--[-->友商<!--]--></a></li><!--]--></ul></nav><div class="navbar-actions"><button data-search-trigger aria-label="搜索文章" title="搜索文章 (/)" aria-keyshortcuts="/" aria-haspopup="dialog" aria-controls="local-search"><i class="fa-regular fa-magnifying-glass" aria-hidden="true"></i><span>搜索文章</span><kbd>/</kbd></button><button id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题"><i class="fa-regular fa-moon dark:hidden" aria-hidden="true"></i><i class="fa-regular fa-brightness hidden dark:inline-block" aria-hidden="true"></i></button><button id="navbar-toggle" aria-controls="navbar-drawer" aria-expanded="false" aria-label="导航"><span class="navbar-toggle-line"></span></button></div></div><nav id="navbar-drawer" data-state="closed" aria-hidden="true" inert aria-label="导航" class="absolute top-0 left-0 z-20 flex h-dvh w-full translate-x-full flex-col justify-between overflow-y-auto pt-[var(--navbar-height)] pb-5 transition-transform duration-300 data-[state=open]:translate-x-0"><ul class="flex flex-col px-4"><!--[--><li><a href="/" class="va-link flex w-full items-center justify-between"><!--[--><span>首页</span><i class="fa-regular fa-house fa-sm fa-fw"></i><!--]--></a></li><li><a href="/tags/" class="va-link flex w-full items-center justify-between"><!--[--><span>标签</span><i class="fa-regular fa-tags fa-sm fa-fw"></i><!--]--></a></li><li><a href="/categories/" class="va-link flex w-full items-center justify-between"><!--[--><span>分类</span><i class="fa-regular fa-folder fa-sm fa-fw"></i><!--]--></a></li><li><a href="/masonry/" class="va-link flex w-full items-center justify-between"><!--[--><span>相册</span><i class="fa-solid fa-image fa-sm fa-fw"></i><!--]--></a></li><li><a href="/archives/" class="va-link flex w-full items-center justify-between"><!--[--><span>档案</span><i class="fa-regular fa-archive fa-sm fa-fw"></i><!--]--></a></li><li><a href="/links/" class="va-link flex w-full items-center justify-between"><!--[--><span>友商</span><i class="fa-solid fa-link fa-sm fa-fw"></i><!--]--></a></li><!--]--></ul><div class="statistics my-2.5 flex justify-around"><!--[--><a href="/tags/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">31</div><div class="label text-sm text-rd-gray-900">标签</div></a><a href="/categories/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">6</div><div class="label text-sm text-rd-gray-900">分类</div></a><a href="/archives/" class="item flex w-20 flex-col items-center justify-center"><div class="number text-xl font-semibold text-rd-gray-1000">13</div><div class="label text-sm text-rd-gray-900">文章</div></a><!--]--></div></nav></header></div><main id="page-content" tabindex="-1" class="flex w-full justify-center pb-8 sm:py-10"><!--[--><!--[--><div id="main-content" class="relative h-full max-w-content transition-[max-width,width] duration-200 data-[toc-state=open]:max-w-content-with-toc" data-toc-state="closed"><div id="article-layout" class="article-layout relative flex h-full w-full justify-between" data-toc-state="closed"><article data-glass="article" class="article mb-4 px-1 py-5 transition-[width] sm:mb-8 sm:p-0"><!--[--><!--[--><!--[--><header class="relative w-full overflow-hidden"><div class="article-title flex w-full items-center"><h1 class="min-w-0">Java 打包成 exe</h1></div></header><div class="byline"><img src="/images/iyutongf.webp" width="44" height="44" alt=""><div class="byline-info"><div class="byline-name">梔锿 - iyutong - 雨桐<span class="author-level">Lv2</span></div><div class="article-meta"><time datetime="2025-04-13" title="发布于 2025-04-13 11:02:28"><i class="fa-regular fa-calendar-days"></i>2025-04-13</time><!----><ul aria-label="分类"><li data-post-category-path><!--[--><i class="fa-regular fa-folder" aria-hidden="true"></i><!--[--><!--[--><!----><a href="/categories/Java/" class="">Java</a><!--]--><!--]--><!--]--></li></ul><ul class="meta-tags" aria-label="标签"><!--[--><li><a href="/tags/Java/" class="">#Java</a></li><li><a href="/tags/%E6%89%93%E5%8C%85/" class="">#打包</a></li><li><a href="/tags/exe/" class="">#exe</a></li><!--]--></ul><span><i class="fa-regular fa-file-lines"></i>2.0k 字</span><span><i class="fa-regular fa-clock"></i>7 分钟</span><span class="post-views" title="阅读量"><i class="fa-regular fa-eye"></i><span id="busuanzi_value_page_pv">—</span></span><button class="share-link hidden lg:inline-flex" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></div></div></div><nav class="article-actions lg:hidden" aria-label="阅读工具"><!----><button><i class="fa-regular fa-comments"></i>评论</button><button class="share-link" aria-live="polite"><i class="fa-regular fa-link"></i>复制链接</button></nav><!----><!----><!--]--><!--]--><!--]--><!--[--><!--]--><!--[--><!--]--><div data-post-body class="border-b border-rd-gray-alpha-400 pb-8"><!--[--><article class="markdown-body"><!--[--><!--[--><p>把 Java 程序发给朋友，对方电脑上没有安装 Java，怎样才能直接打开？我用 Gradle 整理项目，再用 JDK 自带的 <code>jpackage</code> 生成一个文件夹。里面有 <code>myapp.exe</code>、程序本身和它需要的运行环境。<strong>交付时要把整个文件夹一起压缩</strong>，单独发那个 EXE 会缺文件。</p><!-- more --><h2 id="一、先看懂要做出什么" tabindex="-1">一、先看懂要做出什么 <a class="header-anchor" href="#一、先看懂要做出什么" aria-label="Permalink to &quot;一、先看懂要做出什么&quot;">​</a></h2><p>Windows 下，<code>jpackage</code> 有两种容易混淆的输出。本文用 <code>app-image</code>，解压文件夹就能运行。另一个选项 <code>exe</code> 生成的是安装程序。它们都可能有 <code>.exe</code> 后缀，用途不同。</p><ul><li><strong>JDK</strong> 是开发工具包，提供编译器和打包工具。<strong>JVM</strong> 是运行 Java 程序的虚拟机。这次会把运行所需的 Java 环境一起带上，对方可以省去单独安装 Java 的步骤。</li><li><strong>Gradle</strong> 按项目配置编译代码，把编译结果和依赖放在一起。<strong>JAR</strong> 是用来装这些类和资源的归档文件。</li><li><strong>入口类</strong>决定程序从哪里开始执行。本例的入口类是 <code>cn.iyutong.myapp.Main</code>，Java 从它的 <code>main</code> 方法开始运行。</li></ul><p>我用 Windows、JDK 25 和 Gradle 9.9.2 演示。Windows 应用要在 Windows 上打包，分发前还要在目标系统和处理器架构上试运行。其他版本组合可查 <a href="https://docs.gradle.org/current/userguide/compatibility.html" target="_blank" rel="noreferrer">Gradle 的 Java 兼容表</a>。</p><h2 id="二、检查命令和项目目录" tabindex="-1">二、检查命令和项目目录 <a class="header-anchor" href="#二、检查命令和项目目录" aria-label="Permalink to &quot;二、检查命令和项目目录&quot;">​</a></h2><p>在资源管理器打开项目最外层的文件夹，单击地址栏，输入 <code>powershell</code>，按回车。下面的命令一次执行一行，先检查开发工具能否找到。</p><div class="language-powershell line-numbers-mode"><button title="Copy code" class="copy"></button><span class="lang">powershell</span><pre class="shiki shiki-themes github-light dark-plus vp-code"><code v-pre><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">java </span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">--</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">version</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">javac </span><span style="--shiki-light:#D73A49;--shiki-dark:#D4D4D4;">--</span><span style="--shiki-light:#24292E;--shiki-dark:#D4D4D4;">version</span></span>

@@ -12,8 +12,25 @@ function decode(s) {
   return unbase(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4));
 }
 var random = (count = 32) => b64(crypto.getRandomValues(new Uint8Array(count)));
+var sha256 = async (s) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes(s)));
+function decryptionKey(secret) {
+  return crypto.subtle.importKey("raw", decode(secret), "AES-GCM", false, ["decrypt"]);
+}
+async function openEnvelope(envelope, key, context) {
+  const [iv, ciphertext] = envelope.split(".");
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: decode(iv), additionalData: bytes(context) },
+    key,
+    decode(ciphertext)
+  );
+  return JSON.parse(new TextDecoder().decode(plain));
+}
 
 // addons/comments/lib/site.mjs
+function commentClientId(value) {
+  const raw = typeof value === "string" ? value.trim() : "";
+  return /^[a-zA-Z0-9_.-]+$/.test(raw) ? raw : "";
+}
 function commentHost(value) {
   const raw = typeof value === "string" ? value.trim() : "";
   if (!/^https?:\/\/[^/?#@\\\s]+\/?$/i.test(raw)) return "";
@@ -35,12 +52,12 @@ function commentRepo(value) {
 function settings(env, previewOrigin) {
   const publicHost = commentHost(env.COMMENT_HOST);
   const repo = commentRepo(env.COMMENT_REPO);
-  const clientId = env.GITHUB_CLIENT_ID?.trim() || "";
+  const clientId = commentClientId(env.GITHUB_CLIENT_ID);
   const secret = env.GITHUB_CLIENT_SECRET?.trim() || "";
   const missing = [];
   if (!publicHost) missing.push("COMMENT_HOST");
   if (!repo) missing.push("COMMENT_REPO");
-  if (!/^[a-zA-Z0-9_.-]+$/.test(clientId)) missing.push("GITHUB_CLIENT_ID");
+  if (!clientId) missing.push("GITHUB_CLIENT_ID");
   if (!secret) missing.push("GITHUB_CLIENT_SECRET");
   return { host: previewOrigin || publicHost, publicHost, repo, clientId, secret, missing, preview: !!previewOrigin };
 }
@@ -143,75 +160,108 @@ function popupResult(state, transfer, clearCookie) {
 async function authorize(c, req, url) {
   const secure = url.protocol === "https:";
   const name = secure ? "__Host-comment-oauth" : "comment-local";
-  const state = url.searchParams.get("state");
-  if (!state || !loginValue.test(state)) throw new Fault("登录已取消或过期，请重新登录。");
+  const state = url.searchParams.get("state") || "";
   const cookies = req.headers.get("cookie")?.split(/;\s*/) || [];
   const popupName = name + "-" + state;
-  const popup = cookies.some((pair) => pair.startsWith(popupName + "="));
+  const popup = loginValue.test(state) && cookies.some((pair) => pair.startsWith(popupName + "="));
   const cookie = popup ? popupName : name;
   const raw = cookies.find((pair) => pair.startsWith(cookie + "="))?.slice(cookie.length + 1);
   const clearCookie = cookie + "=; Path=/; Max-Age=0; SameSite=Lax" + (secure ? "; Secure" : "");
+  if (popup && c.missing.length) {
+    readLogin(url.origin, state, raw || "");
+    return popupResult(state, "unavailable", clearCookie);
+  }
+  requireSettings(c);
+  if (!loginValue.test(state)) throw new Fault("登录已取消或过期，请重新登录。");
   const { target, key, verifier } = readLogin(c.host, state, raw || "");
   const code = url.searchParams.get("code");
+  const grant = { code, redirect_uri: c.host + authorizePath, code_verifier: verifier };
   if (popup) {
     if (url.searchParams.has("error") || !code) {
       const cancelled = url.searchParams.get("error") === "access_denied";
       return popupResult(state, cancelled ? "cancelled" : "failed", clearCookie);
     }
     try {
-      const transfer = await exchange(c, code, verifier, key);
-      return popupResult(state, transfer, clearCookie);
+      const session = await exchange(c, grant, key);
+      const response = popupResult(state, session.transfer, clearCookie);
+      if (session.cookie) response.headers.append("Set-Cookie", session.cookie);
+      return response;
     } catch {
       return popupResult(state, "failed", clearCookie);
     }
   }
   if (!code) throw new Fault("登录已取消或过期，请回到文章重新登录。");
-  target.hash = "comment-auth=" + await exchange(c, code, verifier, key);
+  target.hash = "comment-auth=" + (await exchange(c, grant, key, false)).transfer;
   return new Response(null, {
     status: 303,
     headers: { ...privateHeaders, Location: target.href, "Set-Cookie": clearCookie }
   });
 }
-async function exchange(c, code, verifier, secret) {
-  const result = await fetch("https://github.com/login/oauth/access_token", {
-    method: "POST",
-    redirect: "error",
-    headers: { ...headers, Accept: "application/json" },
-    body: JSON.stringify({
-      client_id: c.clientId,
-      client_secret: c.secret,
-      code,
-      redirect_uri: c.host + authorizePath,
-      code_verifier: verifier
-    })
-  });
-  const { access_token, expires_in } = await result.json();
-  if (!result.ok || typeof access_token !== "string" || !access_token)
-    throw new Fault("GitHub 授权失败，请检查回调网址与 Client secret。", 401);
-  const key = await crypto.subtle.importKey("raw", decode(secret), "AES-GCM", false, [
-    "encrypt"
-  ]);
+var refreshName = (c) => c.preview ? "comment-local-refresh" : "__Secure-comment-refresh";
+var cookieKey = async (c) => b64(await sha256("comment:refresh:v1:" + c.secret));
+var refreshContext = (c, proof) => JSON.stringify([c.host, c.clientId, proof]);
+async function seal(secret, context, data) {
+  const key = await crypto.subtle.importKey("raw", decode(secret), "AES-GCM", false, ["encrypt"]);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const at = Date.now();
-  const data = {
-    token: access_token,
-    at,
-    until: at + 1e3 * Math.min(Number(expires_in) || 28800, 28800)
-  };
   const encrypted = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv, additionalData: bytes(c.host) },
+    { name: "AES-GCM", iv, additionalData: bytes(context) },
     key,
     bytes(JSON.stringify(data))
   );
   return b64(iv) + "." + b64(new Uint8Array(encrypted));
 }
+async function exchange(c, grant, secret, remember = true) {
+  const result = await fetch("https://github.com/login/oauth/access_token", {
+    method: "POST",
+    redirect: "error",
+    headers: { ...headers, Accept: "application/json" },
+    body: JSON.stringify({ client_id: c.clientId, client_secret: c.secret, ...grant })
+  });
+  const { access_token, expires_in, refresh_token, refresh_token_expires_in, error } = await result.json();
+  if (error === "bad_refresh_token" || error === "invalid_grant")
+    throw new Fault("登录已过期，请重新登录。", 401);
+  if (!result.ok || typeof access_token !== "string" || !access_token)
+    throw new Fault("GitHub 暂时无法完成授权。", 502);
+  const at = Date.now();
+  const until = at + 1e3 * Math.min(Number(expires_in) || 28800, 28800);
+  let cookie = "";
+  let renewal;
+  if (remember && typeof refresh_token === "string" && refresh_token && Number.isSafeInteger(refresh_token_expires_in) && refresh_token_expires_in > 0) {
+    const proof = random();
+    const expires = at + refresh_token_expires_in * 1e3;
+    const value = await seal(await cookieKey(c), refreshContext(c, proof), { token: refresh_token, expires });
+    cookie = refreshName(c) + "=" + value + "; Path=" + authorizePath + "; Max-Age=" + refresh_token_expires_in + "; HttpOnly; SameSite=Strict" + (c.preview ? "" : "; Secure");
+    renewal = { proof, expires };
+  }
+  const transfer = await seal(secret, c.host, { token: access_token, at, until, renewal });
+  return { transfer, cookie };
+}
+async function renew(c, request) {
+  const proof = request.headers.get("x-comment-refresh") || "";
+  const next = request.headers.get("x-comment-key") || "";
+  const name = refreshName(c) + "=";
+  const value = request.headers.get("cookie")?.split(/;\s*/).find((p) => p.startsWith(name))?.slice(name.length);
+  const invalid = new Fault("登录已过期，请重新登录。", 401);
+  if (!value || !loginValue.test(proof) || !loginValue.test(next)) throw invalid;
+  const key = await decryptionKey(await cookieKey(c));
+  const saved = await openEnvelope(value, key, refreshContext(c, proof)).catch(() => null);
+  if (typeof saved?.token !== "string" || !saved.token || !(saved.expires > Date.now())) throw invalid;
+  const session = await exchange(c, { grant_type: "refresh_token", refresh_token: saved.token }, next);
+  return json({ transfer: session.transfer }, 200, session.cookie ? { "Set-Cookie": session.cookie } : {});
+}
 
 // addons/comments/edge/authorized.ts
 var onRequestGet = route(authorizePath, "GET", ({ config, request, url }) => {
   if (url.search === "?client=1") return json({ clientId: config.missing.length ? "" : config.clientId });
-  requireSettings(config);
   return authorize(config, request, url);
 });
+var onRequestPost = route(authorizePath, "POST", ({ config, request }) => {
+  requireSettings(config);
+  if (request.headers.get("origin") !== config.host || request.headers.get("x-comment") !== "1")
+    return json({ error: "请通过本域名的评论组件访问。" }, 403);
+  return renew(config, request);
+});
 export {
-  onRequestGet
+  onRequestGet,
+  onRequestPost
 };
