@@ -1,0 +1,1 @@
+import{Jn as e,M as t,Qt as n,nr as r}from"./framework.BWbYWmBW.js";var i=t({},[[`render`,function(t,i){let a=r(`RouterView`);return e(),n(a)}]]);export{i as default};

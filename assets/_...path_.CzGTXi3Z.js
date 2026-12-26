@@ -1,1 +1,0 @@
-import{Et as e,Mt as t,Ut as n,Zt as r,et as i,tt as a}from"./framework.BlFyOx2o.js";import{t as o}from"./route-block.ChiJXsfH.js";var s=t({__name:`[...path]`,setup(t){let o=a(),s=i();return n(()=>{s.path!==`/`&&s.path.endsWith(`/`)&&o.replace(s.path.slice(0,-1))}),(t,n)=>(r(),e(`div`))}});typeof o==`function`&&o(s);var c=s;export{c as default};

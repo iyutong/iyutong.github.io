@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://www.iyutong.cn/</id>
     <title>梔锿的个人博客</title>
-    <updated>2026-12-26T05:40:45.556Z</updated>
+    <updated>2026-12-26T08:13:12.499Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>梔锿-iyutong-雨桐</name>
@@ -16,33 +16,54 @@
     <icon>https://www.iyutong.cn/images/iyutongy.webp</icon>
     <rights>CC BY-NC-SA 4.0 2026 © 梔锿-iyutong-雨桐</rights>
     <entry>
-        <title type="html"><![CDATA[订阅博客有什么用？]]></title>
+        <title type="html"><![CDATA[如何订阅博客，接收新文章？]]></title>
         <id>https://www.iyutong.cn/posts/c4853ea0</id>
         <link href="https://www.iyutong.cn/posts/c4853ea0/"/>
         <updated>2026-12-25T01:11:00.000Z</updated>
-        <summary type="html"><![CDATA[第一次用 RSS 阅读器？从复制本站订阅地址到看到第一篇文章，学会添加订阅、检查更新和排查重复推送。]]></summary>
-        <content type="html"><![CDATA[<p>假如你收藏了十个博客，想看看今天谁发了新文章，挨个打开十个首页有点累。用 RSS 阅读器订阅一次，以后打开一个未读列表就够了。下面拿本站试一次，看到「梔锿的个人博客」和最近的文章就算成功。</p>
+        <summary type="html"><![CDATA[复制本站的 Atom 地址，在阅读器中添加订阅，打开第一篇文章。遇到 XML 页面、空列表或重复推送时，按显示的情况处理。]]></summary>
+        <content type="html"><![CDATA[<p>打开你常用的 RSS 阅读器，找一下「＋」或「添加订阅」。把下方 <strong>Atom 1.0</strong> 那行的网址复制进去，以后在阅读器的未读列表就能看到本站更新。整个过程不用在博客注册，也不用留邮箱。</p>
 <!-- more -->
-<h2>先分清阅读器和订阅源</h2>
-<p><strong>阅读器</strong>是帮你收集文章的应用或网站。打开它，找一找「添加订阅」「添加源」或「＋」。如果手头还没有阅读器，先选一个支持 RSS 或 Atom、能粘贴网址添加订阅的应用。</p>
-<p><strong>订阅源</strong>是博客给阅读器准备的文章列表。每篇文章都有标题、日期、原文链接和正文。发布新文章时我会更新这份列表，阅读器下次刷新时就能发现新内容。你不用在本站注册，也不用留下邮箱。</p>
-<h2>怎么订阅本站</h2>
-<p>下面三个地址对应同一批文章的三种格式。第一次用，先试 <a href="https://www.iyutong.cn/atom.xml">Atom</a>。如果阅读器只支持 RSS，选 <a href="https://www.iyutong.cn/feed.xml">RSS 2.0</a>。明确支持 JSON Feed 的阅读器也可以用 <a href="https://www.iyutong.cn/feed.json">JSON Feed</a>。<strong>只添加其中一个</strong>，否则一篇文章可能出现好几次。</p>
+<h2>第一步，复制一个订阅地址</h2>
 <!-- @include: @/snippets/blog-subscription.md -->
+<p>如果你已经点了「订阅博客」，并且阅读器弹出了本站名称，直接点「订阅」就好。浏览器里出现一页代码也没关系，回到这里，点第一行的 <strong>复制地址</strong>，等按钮变成「已复制」。</p>
+<table>
+<thead>
+<tr>
+<th>阅读器支持什么</th>
+<th>复制哪一行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次用，拿不准</td>
+<td><a href="https://www.iyutong.cn/atom.xml">Atom 1.0</a></td>
+</tr>
+<tr>
+<td>导入时提示仅支持 RSS</td>
+<td><a href="https://www.iyutong.cn/feed.xml">RSS 2.0</a></td>
+</tr>
+<tr>
+<td>添加窗口里明确写着 JSON Feed</td>
+<td><a href="https://www.iyutong.cn/feed.json">JSON Feed</a></td>
+</tr>
+</tbody>
+</table>
+<p>三个地址提供同一批文章，选一个就够了。手机上复制按钮没反应时，长按网址，选「复制链接」。</p>
+<h2>第二步，把网址粘到阅读器里</h2>
 <ol>
-<li>在「Atom 1.0」这一行点「复制地址」。按钮短暂显示「已复制」时，网址就进了剪贴板。</li>
-<li>切到阅读器，点「添加订阅」，把网址粘贴到输入框。检查地址末尾是 <code>/atom.xml</code>，再点「搜索」或「下一步」。</li>
-<li>在结果中找到「梔锿的个人博客」，点「订阅」或「关注」。有的阅读器还会让你选文件夹，先用默认分组就行。</li>
-<li>打开刚添加的博客，手动刷新一次，再点一篇文章。能读到正文，说明阅读器已经取到了订阅源。</li>
+<li>切到阅读器，点「＋」，选「添加订阅」「添加源」或「通过网址订阅」。还没有阅读器的话，选一款支持粘贴 RSS 或 Atom 网址的应用即可。</li>
+<li>在网址框里粘贴。选了第一行，就应该看到 <code>https://www.iyutong.cn/atom.xml</code>。如果里面只有博客首页地址，回去重新复制一次。</li>
+<li>点「搜索」或「下一步」。等结果里出现 <strong>梔锿的个人博客</strong>，点它旁边的「订阅」或「关注」。如果需要选文件夹，可以新建一个叫「技术博客」的分组。</li>
 </ol>
-<p>本站提供全文订阅。平时可以直接在阅读器里读文章、标记已读。遇到 <a href="/posts/c079e252/">Markdown 教程</a> 里的练习工具、流程图或评论，点文章标题回到原网页体验。</p>
-<h2>为什么打开后只看到代码</h2>
-<p>浏览器直接打开订阅地址时，可能显示一串带尖括号的 XML、满是花括号的 JSON，或提示下载文件。这些都是阅读器用来识别文章的内容。关掉下载提示，回到上面的订阅卡片复制网址，再粘贴到阅读器里。</p>
-<h2>已经订阅，怎么找不到新文章</h2>
+<h2>第三步，试着读一篇，再找回它</h2>
+<p>先从订阅列表打开「梔锿的个人博客」，把筛选条件切到「全部文章」，刷新一次。随便选一篇，打开后标记为已读。切回「未读」时，这篇会从列表里消失。要找回来，再切到「全部文章」即可。</p>
+<p>想试试阅读器和原网页有什么区别？在列表中找到 <a href="/posts/c079e252/">Markdown 教程</a>，读一段文字，再点标题或「查看原文」，就能在网页里操作练习工具、看流程图和评论。</p>
+<h2>为什么看不到文章，或者收到两份？</h2>
 <ul>
-<li><strong>列表是空的</strong>。先把「仅看未读」切到「全部文章」。有的阅读器会把订阅前的文章标为已读。</li>
-<li><strong>刷新后仍然报错</strong>。检查粘贴的内容是否只有一条完整网址。复制按钮没有响应时，可以长按或右键点击卡片里的网址，选择「复制链接地址」。如果阅读器不识别 Atom，换用 RSS 2.0。</li>
-<li><strong>同一篇文章出现了两次</strong>。查看订阅列表里有没有两个本站地址，保留常用的一个。以后想停止接收更新，也在这里取消订阅。</li>
+<li><strong>浏览器打开后全是尖括号，或者让我保存文件。</strong> 这是订阅源里的数据。关闭下载提示，把地址粘到阅读器的「添加订阅」里。</li>
+<li><strong>添加成功，列表却是空的。</strong> 先退出「仅看未读」和日期筛选。仍然为空时，到订阅设置核对完整网址，手动刷新。提示格式不支持时换用 RSS 2.0。</li>
+<li><strong>博客首页有一篇，阅读器里却没有。</strong> 先等阅读器刷新。标题前带锁的整篇加密文章不进订阅源。文章只有一部分加密时，阅读器里能看到公开段落，点原文才能输入密码。</li>
+<li><strong>同一篇出现两次。</strong> 打开订阅管理，看看是否同时添加了 <code>atom.xml</code> 和 <code>feed.xml</code>。确认要保留的那一份能正常更新，再取消另一份。</li>
 </ul>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/c4853ea0/" target="_blank">https://www.iyutong.cn/posts/c4853ea0/</a> 查看原文。</p>]]></content>
         <author>
@@ -53,1219 +74,117 @@
         <published>2026-12-25T01:11:00.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[博客 UI 组件使用教程]]></title>
-        <id>https://www.iyutong.cn/posts/096532c4</id>
-        <link href="https://www.iyutong.cn/posts/096532c4/"/>
-        <updated>2026-12-24T15:02:00.000Z</updated>
-        <summary type="html"><![CDATA[从勾选后自动更新的阅读进度条开始，在 Valaxy 文章中嵌入 Vue 工具。20 个 Blog 组件都有交互示例、源码和属性、事件、插槽速查。]]></summary>
-        <content type="html"><![CDATA[<p>想在教程结尾放一个「读完本节」的复选框，勾上以后进度条就从 0% 走到 100%？这个小工具只需要记住一件事，读者有没有勾选。我们先用它学会把 Vue 组件放进 Markdown，再按需要查下面 20 个组件的用法。</p>
-<!-- more -->
-<h2>组件速查</h2>
-<p><strong>先试用</strong>。不用下载任何东西，跳到<a href="#%E6%8C%89%E9%92%AE-BlogButton">按钮</a>，点一次「读完一节」，再点示例右上角的「重置」。看到计数从 0 变成 1 再回到 0，就体验了一次完整交互。每个示例都可以单独试，点「查看源码」能看到实现这个示例的 Vue 文件。</p>
-<p><strong>再动手</strong>。第一次写组件，先看<a href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9C%A8%E6%96%87%E7%AB%A0%E4%B8%AD%E4%BD%BF%E7%94%A8">阅读记录练习</a>。已经写过 Vue，可以从表里直接找要用的控件。UI 指页面上读者能看到和操作的界面，组件就是其中可以重复使用的一部分。</p>
-<table>
-<thead>
-<tr>
-<th>想做什么</th>
-<th>直接跳到示例和 API</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>组织内容、触发操作</td>
-<td><a href="#%E6%BC%94%E7%A4%BA%E5%AE%B9%E5%99%A8-BlogDemo">演示容器</a> · <a href="#%E5%8D%A1%E7%89%87-BlogCard">卡片</a> · <a href="#%E6%8C%89%E9%92%AE-BlogButton">按钮</a></td>
-</tr>
-<tr>
-<td>输入文字、调整数值</td>
-<td><a href="#%E8%BE%93%E5%85%A5%E6%A1%86-BlogInput">输入框</a> · <a href="#%E6%96%87%E6%9C%AC%E5%9F%9F-BlogTextarea">文本域</a> · <a href="#%E6%95%B0%E5%AD%97%E8%BE%93%E5%85%A5%E6%A1%86-BlogInputNumber">数字输入框</a> · <a href="#%E6%BB%91%E5%9D%97-BlogSlider">滑块</a></td>
-</tr>
-<tr>
-<td>选择一项或多项</td>
-<td><a href="#%E5%BC%80%E5%85%B3-BlogSwitch">开关</a> · <a href="#%E4%B8%8B%E6%8B%89%E9%80%89%E6%8B%A9-BlogSelect">下拉选择</a> · <a href="#%E5%A4%8D%E9%80%89%E6%A1%86-BlogCheckbox">复选框</a> · <a href="#%E5%A4%8D%E9%80%89%E6%A1%86%E7%BB%84-BlogCheckboxGroup">复选框组</a> · <a href="#%E5%8D%95%E9%80%89%E6%A1%86-BlogRadio">单选框</a> · <a href="#%E5%8D%95%E9%80%89%E6%A1%86%E7%BB%84-BlogRadioGroup">单选框组</a></td>
-</tr>
-<tr>
-<td>选择文件、管理上传</td>
-<td><a href="#%E4%B8%8A%E4%BC%A0-BlogUpload">本地选择</a> · <a href="#%E6%A8%A1%E6%8B%9F%E4%B8%8A%E4%BC%A0%E4%B8%8E%E9%87%8D%E8%AF%95">进度、取消与重试</a></td>
-</tr>
-<tr>
-<td>切换内容、确认操作</td>
-<td><a href="#%E9%80%89%E9%A1%B9%E5%8D%A1-BlogTabs">选项卡</a> · <a href="#%E6%8A%98%E5%8F%A0%E9%9D%A2%E6%9D%BF-BlogCollapse">折叠面板</a> · <a href="#%E5%AF%B9%E8%AF%9D%E6%A1%86-BlogDialog">对话框</a></td>
-</tr>
-<tr>
-<td>标记状态、展示结果</td>
-<td><a href="#%E6%A0%87%E7%AD%BE-BlogTag">标签</a> · <a href="#%E8%BF%9B%E5%BA%A6%E6%9D%A1-BlogProgress">进度条</a> · <a href="#%E6%8F%90%E7%A4%BA%E6%A1%86-BlogAlert">提示框</a></td>
-</tr>
-</tbody>
-</table>
-<h2>第一次在文章中使用</h2>
-<p>下面以本站的 Valaxy 项目为例。先找到同时包含 <code>package.json</code>、<code>components/</code> 和 <code>pages/</code> 的文件夹，这就是项目根目录。本文的 <code>Blog</code> 系列控件来自本站主题，复制到其他站点时也需要对应的组件与样式。</p>
-<h3>第一步，保存一个 Vue 文件</h3>
-<p>在 <code>components/</code> 下新建 <code>ReadingMark.vue</code>，复制下面的代码。文件名要保留大小写。第一部分 <code>&lt;script setup&gt;</code> 放数据和逻辑，第二部分 <code>&lt;template&gt;</code> 决定页面显示什么。本站会自动导入主题组件，<code>ref</code> 这样的 Vue 函数仍然要在文件里导入。</p>
-<pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
-import { ref } from 'vue'
-
-const read = ref(false)
-&lt;/script&gt;
-
-&lt;template&gt;
-  &lt;BlogDemo title=&quot;阅读记录&quot;&gt;
-    &lt;BlogCheckbox v-model=&quot;read&quot;&gt;读完本节&lt;/BlogCheckbox&gt;
-    &lt;BlogProgress label=&quot;本节进度&quot; :value=&quot;read ? 1 : 0&quot; :max=&quot;1&quot; /&gt;
-  &lt;/BlogDemo&gt;
-&lt;/template&gt;
-</code></pre>
-<p>从上往下读这几行，就能看出复选框和进度条为什么会一起变。</p>
-<table>
-<thead>
-<tr>
-<th>关键写法</th>
-<th>在练习里做了什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ref(false)</code></td>
-<td>创建一个会通知页面更新的值，叫 <code>read</code>。<code>false</code> 表示一开始没勾选。</td>
-</tr>
-<tr>
-<td><code>&lt;BlogDemo&gt;</code></td>
-<td>把标题、复选框和进度条放在同一个区域，配色跟随博客主题。</td>
-</tr>
-<tr>
-<td><code>v-model=&quot;read&quot;</code></td>
-<td>把选框和 <code>read</code> 连起来。勾上时 <code>read</code> 变为 <code>true</code>，取消时变回 <code>false</code>。</td>
-</tr>
-<tr>
-<td><code>:value=&quot;read ? 1 : 0&quot;</code></td>
-<td>问「读完了吗？」。如果是，就把完成数设为 1，否则传 0。</td>
-</tr>
-<tr>
-<td><code>:max=&quot;1&quot;</code></td>
-<td>总共只有一节，所以完成数是 1 时，进度就是 100%。</td>
-</tr>
-</tbody>
-</table>
-<p>这个例子只把状态存在当前页面。刷新后会回到未勾选状态。想换个初始值，可以把 <code>ref(false)</code> 改成 <code>ref(true)</code>，保存后重新打开页面对照。</p>
-<h3>第二步，把组件放进文章</h3>
-<p>打开 <code>pages/posts/</code> 里要编辑的 <code>.md</code> 文件。在文章头信息的第二条 <code>---</code> 之后，另起一行写组件名，标签前后各留一行空白。Markdown 里只需要引用这个文件，具体逻辑保留在 Vue 文件里。</p>
-<pre><code class="language-markdown">读完本节后勾选下面的方框。
-
-&lt;ReadingMark /&gt;
-</code></pre>
-<p>如果只需要读者勾选，到这里就够了。想像本文一样同时提供「重置」和「查看源码」，就把上面的标签换成下面的 <code>demo</code> 围栏。</p>
-<p>围栏里只写注册名 <code>ReadingMark</code>，不带路径、尖括号或 <code>.vue</code> 后缀。Valaxy 会公开整份示例文件，别在里面放私密信息。要演示带必填属性的组件，先像上面的 <code>ReadingMark.vue</code> 一样建一个示例文件，在里面把参数传好。</p>
-<pre><code class="language-markdown">```demo
-ReadingMark
-```
-</code></pre>
-<h3>第三步，打开预览并检查</h3>
-<ol>
-<li>在站点根目录运行 <code>pnpm dev</code>。如果开发服务已经启动，直接用终端中 Preview 后面的地址。找到刚编辑的文章。</li>
-<li>勾选「读完本节」，检查进度是否从 0% 变成 100%。再取消勾选，应该回到 0%。也可以按 <code>Tab</code> 移动到复选框，按空格切换。</li>
-<li>如果用了 <code>demo</code> 围栏，再试「重置」和「查看源码」。如果用了普通标签，页面只显示阅读记录工具。两种写法都能操作复选框。</li>
-</ol>
-<p>想提供「重置」但不展示整份源码，可以参考 <a href="/posts/c079e252/#2-%E5%B1%95%E7%A4%BA%E5%8F%AF%E4%BA%A4%E4%BA%92%E7%A4%BA%E4%BE%8B%E5%92%8C%E6%BA%90%E7%A0%81">Markdown 教程中的 ArticlePreview</a>。本文的示例文件在 <code>components/ui-guide/</code>，实际控件在 <code>theme/components/</code>。例如 <code>UiGuideButton.vue</code> 负责统计读了几节，<code>BlogButton.vue</code> 负责显示按钮。</p>
-<h3>怎样读 API 表</h3>
-<p>API 表告诉你使用组件时可以传入什么，以及它会把哪些操作告诉你。第一次看表，先找标为「必填」的行，其他选项可以等示例跑通后再加。</p>
-<ul>
-<li><strong>属性</strong>控制组件怎么显示。<code>label=&quot;本节进度&quot;</code> 传入一段文字，<code>:max=&quot;1&quot;</code> 传入一个数字。</li>
-<li><strong>事件</strong>告诉外层组件刚刚发生了什么。<code>@click=&quot;count++&quot;</code> 表示每点一次按钮，计数就加一。</li>
-<li><strong>插槽</strong>是放内容的位置。例如 <code>&lt;BlogButton&gt;保存&lt;/BlogButton&gt;</code> 中的「保存」就是按钮的内容。</li>
-</ul>
-<p>读懂这三类以后，再看绑定和类型。</p>
-<ul>
-<li><code>v-model</code> 是 <code>:model-value</code> 和 <code>@update:model-value</code> 的简写。只想显示结果时用单向绑定，例如 <code>:value=&quot;done.length&quot;</code>。同一份数据可以传给多个组件。</li>
-<li><code>:max=&quot;3&quot;</code> 传数字，<code>max=&quot;3&quot;</code> 传字符串。布尔属性直接写 <code>disabled</code> 即为真，要关闭则写 <code>:disabled=&quot;false&quot;</code> 或省略这个默认关闭的属性。</li>
-<li>表中「—」表示没有显式默认值。「原生」表示监听浏览器元素上的事件。<code>@change</code> 的参数因组件而异，下拉选择给出 <code>Event</code>，上传给出 <code>File[]</code>。</li>
-<li>默认插槽就是写在首尾标签之间的内容。具名插槽用 <code>&lt;template #footer&gt;…&lt;/template&gt;</code>。下文的插槽都没有额外作用域参数。</li>
-</ul>
-<p>选项、标签颜色和选项卡在下文沿用这几个类型。普通用法直接写对象即可。</p>
-<pre><code class="language-ts">type Choice = string | number
-type ChoiceOption = { label: string, value: Choice, disabled?: boolean }
-type Tone = 'info' | 'success' | 'warning' | 'danger'
-type Tab = { label: string, value: string }
-</code></pre>
-<p>表格里的 <code>string</code> 表示文字，<code>number</code> 表示数字，<code>boolean</code> 表示真或假。类型后面有 <code>[]</code> 表示一组值，例如 <code>File[]</code> 是文件列表。竖线 <code>|</code> 表示几种类型可以选其一，<code>null</code> 常用来表示还没选。</p>
-<p>选项中的 <code>label</code> 给读者看，<code>value</code> 留给代码用。某个选项可以显示「5 篇」，实际保存数字 <code>5</code>。同一组里的 <code>value</code> 要唯一，数字 <code>5</code> 和字符串 <code>'5'</code> 要区分开。</p>
-<h2>容器与按钮</h2>
-<h3>演示容器 BlogDemo</h3>
-<p>一个独立工具用一个容器，把输入、说明和结果放在一起。先选 <code>card</code>，再选 <code>flat</code>，对照「阅读小工具」周围的边框、底色和留白。已有外框时用 <code>flat</code> 可以避免出现两层卡片，<code>glass</code> 适合叠在其他内容上方。</p>
-<pre><code class="language-demo">UiGuideDemo
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>title</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>顶部标题，同时作为这组内容的无障碍名称</td>
-</tr>
-<tr>
-<td><code>variant</code></td>
-<td><code>string</code></td>
-<td><code>'card'</code></td>
-<td><code>card</code> 带浅底和边框，<code>flat</code> 去掉内边距与背景，<code>glass</code> 适合叠在其他内容上</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　无自定义事件。把操作绑定到里面的按钮或表单控件。</p>
-<p><strong>插槽</strong>　默认插槽放整个工具。<code>BlogDemo</code> 负责布局和配色，源码与重置由 Markdown 中的 <code>demo</code> 围栏提供。示例用外层的 <code>blog-ui</code> 类为选择器和预览区留出间距。</p>
-<h3>卡片 BlogCard</h3>
-<p>卡片把正文和操作区放在一起。点「稍后读」，底部的阅读时间会换成「已加入本页书单」，按钮变为「移出书单」。再点一次，检查能否恢复原来的状态。</p>
-<pre><code class="language-demo">UiGuideCard
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>title</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>卡片标题，也用作分组名称</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　无自定义事件。示例的收藏状态由底部按钮的 <code>@click</code> 更新，只在本页有效。</p>
-<p><strong>插槽</strong>　默认插槽放正文，<code>#footer</code> 放操作区。省略 <code>#footer</code> 就不会生成底部容器。</p>
-<h3>按钮 BlogButton</h3>
-<p>开始时已读 0 节，「撤销」和「清零」都不可用。连续点两次「读完一节」，再点一次「撤销」，计数会从 2 退回 1。最后点「清零」，两个按钮又会禁用。看源码里的 <code>:disabled=&quot;!count&quot;</code>，它把按钮是否可用和计数联系起来。</p>
-<pre><code class="language-demo">UiGuideButton
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>variant</code></td>
-<td><code>string</code></td>
-<td><code>'primary'</code></td>
-<td>可选 <code>primary</code>、<code>secondary</code>、<code>ghost</code></td>
-</tr>
-<tr>
-<td><code>type</code></td>
-<td><code>string</code></td>
-<td><code>'button'</code></td>
-<td>原生按钮类型。表单提交用 <code>submit</code>，表单重置用 <code>reset</code></td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>透传给原生按钮，禁用后不能点击</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@click(event: MouseEvent)</code> 是原生点击事件。要清空 Vue 里的计数，像示例一样在处理函数里给 <code>ref</code> 赋初值。</p>
-<p><strong>插槽</strong>　默认插槽放按钮文字或图标。只有图标时补上 <code>aria-label</code>，例如 <code>aria-label=&quot;重置进度&quot;</code>。</p>
-<h2>输入与调整</h2>
-<h3>输入框 BlogInput</h3>
-<p>把「雨夜摄影」改成「日出摄影」。预览会跟着输入变化，「上次确认的标题」仍保持原样。按一次回车，第二行才会更新。这里用 <code>v-model</code> 保存正在输入的文字，用 <code>@keyup.enter</code> 记录确认时的内容。</p>
-<pre><code class="language-demo">UiGuideInput
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>string | number</code></td>
-<td>—</td>
-<td>当前值。<code>number</code> 类型输入有效数字时得到数字，清空后可以是空字符串</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>输入框上方的文字</td>
-</tr>
-<tr>
-<td><code>type</code></td>
-<td><code>string</code></td>
-<td><code>'text'</code></td>
-<td>支持 <code>text</code>、<code>search</code>、<code>email</code>、<code>password</code>、<code>tel</code>、<code>url</code>、<code>number</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(value)</code> 给出新值。<code>@input</code>、<code>@change</code>、<code>@blur</code>、<code>@keyup.enter</code> 直接监听内部的 <code>input</code> 元素。</p>
-<p><strong>插槽</strong>　无。<code>placeholder</code>、<code>maxlength</code>、<code>autocomplete</code>、<code>disabled</code>、<code>readonly</code> 等原生属性也传给输入框。</p>
-<h3>文本域 BlogTextarea</h3>
-<p>写摘要或多行备忘时用文本域。先在末尾按两次回车，观察字符数和输入框高度。空行没有正文，所以仍是两条备忘。再输入「检查电量」，备忘数就变成三条。</p>
-<pre><code class="language-demo">UiGuideTextarea
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>string</code></td>
-<td><code>''</code></td>
-<td>文本内容，保留换行</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>字段标题</td>
-</tr>
-<tr>
-<td><code>rows</code></td>
-<td><code>number</code></td>
-<td><code>3</code></td>
-<td>文本域行数</td>
-</tr>
-<tr>
-<td><code>maxlength</code></td>
-<td><code>number | string</code></td>
-<td>—</td>
-<td>原生输入长度上限</td>
-</tr>
-<tr>
-<td><code>show-count</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>显示 <code>text.length</code>，设置上限时同时显示上限</td>
-</tr>
-<tr>
-<td><code>autosize</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>随内容调整高度，最多 360 px</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(text: string)</code> 同步文本。<code>@input</code>、<code>@change</code>、<code>@focus</code> 和 <code>@blur</code> 为原生事件。</p>
-<p><strong>插槽</strong>　无。<code>placeholder</code>、<code>disabled</code> 等属性直接传给 <code>textarea</code>。</p>
-<h3>数字输入框 BlogInputNumber</h3>
-<p>已知准确数字时，直接输入比拖动滑块更方便。默认速度是每分钟 400 字，读完 2400 字需要 6 分钟。把速度改成 500，估算结果向上取整为 5 分钟。清空输入并移开焦点，示例会提示你重新填写。</p>
-<pre><code class="language-demo">UiGuideInputNumber
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>number | null</code></td>
-<td>—</td>
-<td>建议用 <code>null</code> 表示未填写</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>字段标题，也用于生成加减按钮的名称</td>
-</tr>
-<tr>
-<td><code>id</code></td>
-<td><code>string</code></td>
-<td>自动生成</td>
-<td>关联输入框与标签</td>
-</tr>
-<tr>
-<td><code>min</code>、<code>max</code></td>
-<td><code>number</code></td>
-<td>—</td>
-<td>下限与上限，提交更改时会把越界值移回边界</td>
-</tr>
-<tr>
-<td><code>step</code></td>
-<td><code>number</code></td>
-<td><code>1</code></td>
-<td>加减按钮的步长，用正数，可以是小数</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用输入框和加减按钮</td>
-</tr>
-<tr>
-<td><code>readonly</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>保留只读输入框，停用加减按钮</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(value)</code> 在有效输入时同步数字，清空后在原生 <code>change</code> 时同步 <code>null</code>。<code>@input</code>、<code>@change</code> 也能拿到原生事件，加减按钮会依次触发这两种事件。</p>
-<p><strong>插槽</strong>　无。需要自定义单位时，可直接写进 <code>label</code>。</p>
-<h3>滑块 BlogSlider</h3>
-<p>想一边调整一边看效果时用滑块。用 <code>Tab</code> 把焦点移到滑块，按三次右方向键。字号应该从 18 变成 24，下面的句子也会变大。这里每移动一格增加 2，对应 <code>:step=&quot;2&quot;</code>。</p>
-<pre><code class="language-demo">UiGuideSlider
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>number</code></td>
-<td>—</td>
-<td>当前值，建议初始化为范围内的数字</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>提供后在标题右侧显示当前值</td>
-</tr>
-<tr>
-<td><code>min</code></td>
-<td><code>number</code></td>
-<td><code>0</code></td>
-<td>最小值</td>
-</tr>
-<tr>
-<td><code>max</code></td>
-<td><code>number</code></td>
-<td><code>100</code></td>
-<td>最大值</td>
-</tr>
-<tr>
-<td><code>step</code></td>
-<td><code>number</code></td>
-<td><code>1</code></td>
-<td>每次移动的间隔</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(value: number)</code> 用于连续预览。原生 <code>@input</code> 在调整时触发，<code>@change</code> 适合在结束一次调整后执行操作。</p>
-<p><strong>插槽</strong>　无。<code>disabled</code>、<code>name</code> 等属性传给内部的 <code>input[type=&quot;range&quot;]</code>。</p>
-<h2>选择一项或多项</h2>
-<p>拿不准该选哪个控件时，先看读者能选几项。一个立即生效的设置用开关，一项待办用复选框。少量选项中只能选一个，用单选框组。允许选多个，用复选框组。列表很长或需要搜索时，再用下拉选择。</p>
-<h3>开关 BlogSwitch</h3>
-<p>点「显示中文译文」，英文下面会多出一行中文。再点一次，译文就隐藏了。开关只需要一个布尔值，也可以用 <code>Tab</code> 选中后按空格操作。</p>
-<pre><code class="language-demo">UiGuideSwitch
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>开启时为 <code>true</code></td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>透传给原生输入元素，锁定开关</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(checked: boolean)</code> 给出开关状态。也可监听原生 <code>@change(event)</code>。</p>
-<p><strong>插槽</strong>　默认插槽放说明文字，例如「显示中文译文」。文字本身也可以点击。</p>
-<h3>下拉选择 BlogSelect</h3>
-<p>先把「每页篇数」改成「10 篇」，看结果里的数字变化。再在「筛选主题」里输入「旅」，按回车选中「旅行」。下方会出现 <code>photo</code> 和 <code>trip</code>，这是两个选项对应的值。</p>
-<p>第一个框只存一个数字，清空后变成 <code>null</code>，页面显示「默认」。第二个框保存数组，清空后变成 <code>[]</code>，页面显示「全部」。用多选时，初始值也要给数组。</p>
-<pre><code class="language-demo">UiGuideSelect
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>Choice | Choice[] | null</code></td>
-<td>—</td>
-<td>单选绑定一个值或 <code>null</code>，多选绑定数组</td>
-</tr>
-<tr>
-<td><code>options</code></td>
-<td><code>readonly ChoiceOption[]</code></td>
-<td>—</td>
-<td>传入数组显示主题菜单。可以单独禁用某项</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>字段标题和菜单名称</td>
-</tr>
-<tr>
-<td><code>id</code></td>
-<td><code>string</code></td>
-<td>自动生成</td>
-<td>可见控件的标识</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>表单提交时原生 <code>select</code> 的字段名</td>
-</tr>
-<tr>
-<td><code>placeholder</code></td>
-<td><code>string</code></td>
-<td><code>'请选择'</code></td>
-<td>主题模式下未选择时的提示</td>
-</tr>
-<tr>
-<td><code>multiple</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>多选，选中项显示为标签</td>
-</tr>
-<tr>
-<td><code>filterable</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>主题模式下按 <code>label</code> 搜索，忽略大小写</td>
-</tr>
-<tr>
-<td><code>clearable</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>主题模式下有选中项时显示清空按钮</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用整个选择器</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong></p>
-<table>
-<thead>
-<tr>
-<th>监听方式</th>
-<th>参数</th>
-<th>触发时机</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>@update:model-value</code></td>
-<td><code>Choice | Choice[] | null</code></td>
-<td>选择发生变化。单选清空得到 <code>null</code>，多选清空得到 <code>[]</code></td>
-</tr>
-<tr>
-<td><code>@change</code></td>
-<td><code>event: Event</code></td>
-<td>选择或清空时转发原生 <code>select</code> 的事件。要保留数字类型请读模型值</td>
-</tr>
-<tr>
-<td><code>@search</code></td>
-<td><code>query: string</code></td>
-<td>在可搜索的主题菜单中输入时给出原始关键词</td>
-</tr>
-<tr>
-<td><code>@clear</code></td>
-<td>无</td>
-<td>点清空按钮。移除单个标签只更新选择</td>
-</tr>
-</tbody>
-</table>
-<p><strong>插槽</strong>　省略默认插槽并传 <code>:options</code> 可以获得主题弹层。默认插槽也可以放原生 <code>&lt;option&gt;</code> 或 <code>&lt;optgroup&gt;</code>，这时使用浏览器的原生选择器。两种写法选一种即可。</p>
-<p><strong>键盘操作</strong>　菜单打开后用上下键移动，<code>Home</code> 和 <code>End</code> 跳到首尾可选项，回车选中，<code>Esc</code> 收起。多选且搜索框为空时，退格键会移除最后一个可移除的标签。</p>
-<h3>复选框 BlogCheckbox</h3>
-<p>开始时只有标题一项打了勾，「全选」处于半选状态。勾上「封面已压缩」，两项都完成，「全选」随之选中。再取消标题，第一行恢复半选。示例用 <code>indeterminate</code> 表示部分完成。</p>
-<pre><code class="language-demo">UiGuideCheckbox
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>单独使用时表示勾选状态。放进组内时由组接管</td>
-</tr>
-<tr>
-<td><code>value</code></td>
-<td><code>Choice</code></td>
-<td><code>'on'</code></td>
-<td>在组内对应数组中的一个值，组内各项需显式设置不同值</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>未提供默认插槽时的文字</td>
-</tr>
-<tr>
-<td><code>indeterminate</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>只改变半选外观，需自行计算和更新</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用当前项</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　单独使用时 <code>@update:model-value(checked: boolean)</code> 返回勾选状态。组内监听组的更新，单项仍能监听原生 <code>@change(event)</code>。</p>
-<p><strong>插槽</strong>　默认插槽覆盖 <code>label</code>，可以包含加粗文字等行内内容。</p>
-<h3>复选框组 BlogCheckboxGroup</h3>
-<p>这里要求选 1 至 2 项。开始时只选了「日期」，不能再减少。勾选「作者」就达到上限，「阅读时间」会暂时不可选。想换一项，先取消「日期」。组会把当前选中的值放进同一个数组。</p>
-<pre><code class="language-demo">UiGuideCheckboxGroup
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>Choice[]</code></td>
-<td><code>[]</code></td>
-<td>已选值组成的数组</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>整组的可见标题</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>传给子项的表单字段名</td>
-</tr>
-<tr>
-<td><code>options</code></td>
-<td><code>readonly ChoiceOption[]</code></td>
-<td>—</td>
-<td>由数据生成复选框</td>
-</tr>
-<tr>
-<td><code>min</code></td>
-<td><code>number</code></td>
-<td><code>0</code></td>
-<td>达到下限时阻止继续取消，初始值要自己选好</td>
-</tr>
-<tr>
-<td><code>max</code></td>
-<td><code>number</code></td>
-<td>不限</td>
-<td>达到上限时阻止继续添加</td>
-</tr>
-<tr>
-<td><code>vertical</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>纵向排列</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用整组</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(values: Choice[])</code> 返回新的完整数组。原生 <code>change</code> 也会从子项冒泡到组。</p>
-<p><strong>插槽</strong>　默认插槽可手写多个 <code>BlogCheckbox</code>，会替代 <code>options</code>。需要在选项旁加说明时可参考<a href="#%E8%BF%9B%E5%BA%A6%E6%9D%A1-BlogProgress">进度条示例</a>。</p>
-<h3>单选框 BlogRadio</h3>
-<p>少量互斥选项可以分别写在不同位置。让它们绑定同一个变量，使用同一个 <code>name</code> 和各自不同的 <code>value</code>。切换简写和完整日期，看看输出。</p>
-<pre><code class="language-demo">UiGuideRadio
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>value</code></td>
-<td><code>Choice</code></td>
-<td>—</td>
-<td><strong>必填</strong>。选中后写入模型的值</td>
-</tr>
-<tr>
-<td><code>v-model</code></td>
-<td><code>Choice | null</code></td>
-<td>—</td>
-<td>单独使用时保存当前值，放进组内时由组接管</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>默认文字</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>原生属性。独立写法中用它把多个单选框归为一组</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用当前项</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　独立使用时 <code>@update:model-value(value: Choice)</code> 给出所选值。组内从组上读取新值。<code>@change</code> 为原生事件。</p>
-<p><strong>插槽</strong>　默认插槽覆盖 <code>label</code>。同一页面复用这个工具时，用 <code>useId()</code> 给每个实例生成独立的组名。</p>
-<h3>单选框组 BlogRadioGroup</h3>
-<p>一组固定选项共用一个标题时，把 <code>v-model</code> 绑在组上更方便。试试用方向键切换间隔，注意「关闭」传的是数字 <code>0</code>。</p>
-<pre><code class="language-demo">UiGuideRadioGroup
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>Choice | null</code></td>
-<td>—</td>
-<td>当前选项值，可用 <code>null</code> 初始化为未选</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>整组标题</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td><code>string</code></td>
-<td>自动生成</td>
-<td>所有子项共用的原生组名</td>
-</tr>
-<tr>
-<td><code>options</code></td>
-<td><code>readonly ChoiceOption[]</code></td>
-<td>—</td>
-<td>由数据生成单选框</td>
-</tr>
-<tr>
-<td><code>vertical</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>纵向排列</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用整组</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(value)</code> 给出新选项的 <code>value</code>。原生 <code>change</code> 可以从子项冒泡到组。</p>
-<p><strong>插槽</strong>　默认插槽放 <code>BlogRadio</code> 子项，优先于 <code>options</code>。数据写法可参考<a href="#%E6%8F%90%E7%A4%BA%E6%A1%86-BlogAlert">提示框示例</a>。</p>
-<h2>文件处理</h2>
-<p>先想清楚读者的文件要去哪里。下面第一个示例只在浏览器里统计大小，第二个示例用计时器模拟发送。两者都不会把文件发到服务器。接入真实服务时，请在选择区写明文件的去向、用途和大小限制。</p>
-<h3>上传 BlogUpload</h3>
-<p>准备一份小于 32 KB 的 <code>.txt</code> 或 <code>.md</code> 测试文件。点选择区或把它拖进来，列表会出现文件名和总字节数。再拖入同一份文件，应该提示「文件已添加」，数量仍为 1。最后点移除，检查总字节数是否回到 0。</p>
-<p>文件列表始终用 <code>File[]</code> 保存。只允许选一个文件时也要先检查列表非空，再用 <code>files[0]</code> 取出第一项。</p>
-<pre><code class="language-demo">UiGuideUpload
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>File[]</code></td>
-<td><code>[]</code></td>
-<td>文件列表。单选时新文件通过检查后会替换旧文件</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>选择区标题。省略时无障碍名称为「上传文件」</td>
-</tr>
-<tr>
-<td><code>accept</code></td>
-<td><code>string</code></td>
-<td>不限</td>
-<td>逗号分隔的扩展名或 MIME 类型，例如 <code>.md,.txt</code>、<code>image/*</code></td>
-</tr>
-<tr>
-<td><code>multiple</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>允许多选和追加文件</td>
-</tr>
-<tr>
-<td><code>max</code></td>
-<td><code>number</code></td>
-<td>多选不限</td>
-<td>多选时的数量上限。单选始终最多 1 个</td>
-</tr>
-<tr>
-<td><code>max-size</code></td>
-<td><code>number</code></td>
-<td>不限</td>
-<td>每个文件的字节上限，例如 32 KB 写作 <code>:max-size=&quot;32 * 1024&quot;</code></td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用选择、拖放和列表操作</td>
-</tr>
-<tr>
-<td><code>action</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>接收文件的 URL。每个文件单独通过 <code>multipart/form-data</code> 发起 POST</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td><code>string</code></td>
-<td><code>'file'</code></td>
-<td>内置 POST 请求的表单字段名</td>
-</tr>
-<tr>
-<td><code>custom-request</code></td>
-<td><code>(request: UploadRequest) =&gt; Promise&lt;unknown&gt;</code></td>
-<td>—</td>
-<td>自定义请求，同时提供时优先于 <code>action</code></td>
-</tr>
-<tr>
-<td><code>default-upload</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>已配置请求时，自动发送刚通过检查的文件</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong></p>
-<table>
-<thead>
-<tr>
-<th>监听方式</th>
-<th>参数（按顺序）</th>
-<th>触发时机</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>@update:model-value</code></td>
-<td><code>files: File[]</code></td>
-<td>组件更新文件列表</td>
-</tr>
-<tr>
-<td><code>@change</code></td>
-<td><code>files: File[]</code></td>
-<td>成功添加、替换或移除后，给出完整列表</td>
-</tr>
-<tr>
-<td><code>@remove</code></td>
-<td><code>file: File</code></td>
-<td>点击移除，正在传输的文件会先取消</td>
-</tr>
-<tr>
-<td><code>@reject</code></td>
-<td><code>file: File, message: string</code></td>
-<td>文件类型、大小、重复或数量检查未通过，每个被拒文件单独触发</td>
-</tr>
-<tr>
-<td><code>@finish</code></td>
-<td><code>file: File, response: unknown</code></td>
-<td>单个请求成功，第二个参数为响应或自定义函数的返回值</td>
-</tr>
-<tr>
-<td><code>@error</code></td>
-<td><code>file: File, error: unknown</code></td>
-<td>单个请求失败。主动取消不会触发此事件</td>
-</tr>
-</tbody>
-</table>
-<p><strong>插槽</strong>　默认插槽替换拖放区的主文案。<code>#tip</code> 在拖放区下方补充说明，适合写清文件用途和去向。</p>
-<p><strong>实例方法</strong>　通过模板引用调用 <code>submit(): Promise&lt;void[]&gt;</code>，尝试并行发送待上传和曾失败的文件，跳过正在上传和已成功的项。组件会分别处理每项的失败，判断结果要看 <code>@finish</code> 和 <code>@error</code>。</p>
-<h3>模拟上传与重试</h3>
-<ol>
-<li>选择一份测试文稿，打开「模拟失败」，点「全部模拟上传」。等进度走完，文件旁会出现失败提示。</li>
-<li>关掉「模拟失败」，点该文件旁的「重试」，确认状态变为「已上传」。这行文字来自本地模拟，<strong>不会发送文件</strong>。</li>
-<li>再加一份不同的文稿。上传过程中点「取消」，对比主动取消和请求失败的提示。前一份已经成功的文件不会再次上传。</li>
-</ol>
-<pre><code class="language-demo">UiGuideUploadRequest
-</code></pre>
-<p><code>custom-request</code> 每次收到一个对象，使用下面的类型。进度用 0 到 100 的百分数表示。请求成功时返回响应，失败时抛出错误。移除文件、点取消或销毁示例都会中止正在进行的请求，自己的请求逻辑也要响应 <code>signal</code>。</p>
-<pre><code class="language-ts">interface UploadRequest {
-  file: File
-  signal: AbortSignal
-  onProgress: (percent: number) =&gt; void
-}
-</code></pre>
-<p>如果有自己的上传服务，用 <code>action</code> 指定接收文件的地址。下面的 <code>/api/upload</code> 只是占位路径，需替换成真实接口，并在 Vue 脚本里用 <code>const files = ref&lt;File[]&gt;([])</code> 初始化文件列表。<code>name=&quot;attachment&quot;</code> 要和服务器读取的表单字段名一致。省略 <code>default-upload</code> 时，读者选完文件还要手动点上传。服务器仍需自行检查权限、文件类型和大小。</p>
-<pre><code class="language-vue">&lt;BlogUpload v-model=&quot;files&quot; label=&quot;提交附件&quot; action=&quot;/api/upload&quot; name=&quot;attachment&quot; /&gt;
-</code></pre>
-<h2>切换内容与确认操作</h2>
-<h3>选项卡 BlogTabs</h3>
-<p>在「编辑」里改一段摘录，切到「预览」，下面的当前插槽从 <code>#write</code> 变成 <code>#preview</code>。再切回「编辑」，刚才的文字还在。两个面板共用同一份文本，切换时只改变可见性。</p>
-<pre><code class="language-demo">UiGuideTabs
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>tabs</code></td>
-<td><code>readonly Tab[]</code></td>
-<td>—</td>
-<td><strong>必填</strong>。每项有 <code>label</code> 和唯一的字符串 <code>value</code>。传空数组时不显示</td>
-</tr>
-<tr>
-<td><code>v-model</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>当前的 <code>value</code>。未指定或匹配不到时显示第一项</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td><code>'选项卡'</code></td>
-<td>选项卡列表的无障碍名称</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(value: string)</code> 在点击或键盘切换时给出选中的值。左右键循环切换，<code>Home</code> 和 <code>End</code> 分别切到首尾。</p>
-<p><strong>插槽</strong>　按 <code>value</code> 动态命名。例如 <code>{ label: '编辑', value: 'write' }</code> 对应 <code>#write</code>。如果页签能切换但内容空白，先检查插槽名是否和 <code>value</code> 一致。</p>
-<h3>折叠面板 BlogCollapse</h3>
-<p>适合放解题提示、答案或高级参数。先看提示再看答案，观察共用同一个 <code>name</code> 的两个面板如何交替展开。</p>
-<pre><code class="language-demo">UiGuideCollapse
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>title</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td><strong>必填</strong>。折叠状态下依然可见的标题</td>
-</tr>
-<tr>
-<td><code>v-model</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>是否展开，可以省略</td>
-</tr>
-<tr>
-<td><code>name</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>同名的原生 <code>details</code> 在支持分组的浏览器中互斥展开。省略时可以同时打开</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　原生 <code>@toggle</code> 在展开状态变化后触发，组件通过 <code>@update:model-value(open: boolean)</code> 同步状态。</p>
-<p><strong>插槽</strong>　默认插槽放展开后的内容。同一篇文章里有多组问答时，给每组使用不同的 <code>name</code>。</p>
-<h3>对话框 BlogDialog</h3>
-<p>适合清空输入前再确认一次。先打开对话框，按 <code>Esc</code> 返回，再打开并点「确认清空」。只有最后一步会修改草稿。</p>
-<pre><code class="language-demo">UiGuideDialog
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>v-model</code></td>
-<td><code>boolean</code></td>
-<td>—</td>
-<td><strong>必填</strong>。对话框是否打开，建议初始化为 <code>false</code></td>
-</tr>
-<tr>
-<td><code>title</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td><strong>必填</strong>。标题同时作为对话框的无障碍名称</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@update:model-value(open: boolean)</code> 同步开关状态。关闭按钮、点击遮罩和 <code>Esc</code> 都可以关闭。可以监听原生 <code>@cancel</code> 和 <code>@close</code>，确认操作要显式绑定在按钮上。</p>
-<p><strong>插槽</strong>　默认插槽放正文或表单，<code>#footer</code> 放取消和确认按钮。执行操作后给绑定值赋 <code>false</code> 即可关闭。</p>
-<h2>状态与反馈</h2>
-<h3>标签 BlogTag</h3>
-<p>点击标签的关闭按钮，再点「恢复标签」。关闭按钮会通知父组件，由父组件更新数组，标签才会从列表中消失。</p>
-<pre><code class="language-demo">UiGuideTag
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>type</code></td>
-<td><code>Tone</code></td>
-<td>—</td>
-<td>留空使用普通样式，也可选 <code>info</code>、<code>success</code>、<code>warning</code>、<code>danger</code></td>
-</tr>
-<tr>
-<td><code>closable</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>显示关闭按钮</td>
-</tr>
-<tr>
-<td><code>disabled</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>禁用关闭按钮</td>
-</tr>
-<tr>
-<td><code>close-label</code></td>
-<td><code>string</code></td>
-<td><code>'移除标签'</code></td>
-<td>关闭按钮的无障碍名称。多个标签时建议加上标签名</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　<code>@close(event: MouseEvent)</code> 在点击关闭按钮时触发。删除哪一项可以直接用循环里的变量判断。</p>
-<p><strong>插槽</strong>　默认插槽放标签内容。</p>
-<h3>进度条 BlogProgress</h3>
-<p>这个例子把开头的「阅读记录」扩展到了四步。默认勾选「拟标题」，完成 1 项，进度为 25%。勾选「配图」后，<code>done.length</code> 从 1 变成 2，<code>steps.length</code> 仍然是 4，进度自然变为 50%。只保存已完成项，就不用再维护另一份百分比。</p>
-<pre><code class="language-demo">UiGuideProgress
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>value</code></td>
-<td><code>number</code></td>
-<td>—</td>
-<td><strong>必填</strong>。已完成量。显示时限制在 0 和有效上限之间</td>
-</tr>
-<tr>
-<td><code>max</code></td>
-<td><code>number</code></td>
-<td><code>100</code></td>
-<td>总量。小于或等于 0 时按 100 处理</td>
-</tr>
-<tr>
-<td><code>label</code></td>
-<td><code>string</code></td>
-<td><code>'进度'</code></td>
-<td>标题右侧显示四舍五入后的百分比</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　无自定义事件。改变 <code>value</code> 或 <code>max</code> 就会刷新进度。</p>
-<p><strong>插槽</strong>　无。需要补充「已完成 2 项」等文字时，可以放在进度条下方。</p>
-<h3>提示框 BlogAlert</h3>
-<p>选一个保存状态，比较普通提醒、成功、警告和错误的图标与颜色。错误信息里最好带上下一步可以怎么做。</p>
-<pre><code class="language-demo">UiGuideAlert
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>属性</th>
-<th>类型</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>type</code></td>
-<td><code>Tone</code></td>
-<td><code>'info'</code></td>
-<td><code>info</code> 提醒、<code>success</code> 成功、<code>warning</code> 警告、<code>danger</code> 错误</td>
-</tr>
-<tr>
-<td><code>title</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>可选的加粗标题</td>
-</tr>
-</tbody>
-</table>
-<p><strong>事件</strong>　无自定义事件。需要让读者关闭提示时，可以在父组件用 <code>v-if</code> 控制显示。</p>
-<p><strong>插槽</strong>　默认插槽放提示正文。<code>danger</code> 的角色为 <code>alert</code>，其他类型为 <code>status</code>，普通状态变化优先用后者。</p>
-<h2>写文章时常见的问题</h2>
-<p><strong>复制后只看到一段代码？</strong> 检查你把内容放在了哪里。完整的 <code>&lt;script setup&gt;</code> 和 <code>&lt;template&gt;</code> 要存入 <code>.vue</code> 文件，Markdown 正文只写组件标签。把标签包在 <code>markdown</code> 或 <code>vue</code> 代码围栏里时，文章会把它当作代码展示。</p>
-<p><strong>控件出现了，数值却不对？</strong> 先检查数字属性前有没有 <code>:</code>，再核对模型的初始值。单个复选框从 <code>false</code> 开始，多选组从 <code>[]</code> 开始，允许留空的数字输入框可从 <code>null</code> 开始。选择器显示的文字和实际存入的值也可能不同。</p>
-<p><strong>多个控件怎样联动？</strong> 先找出真正要存的数据，再让展示组件读取它。比如上面的写作进度只保存已完成项数组，复选框组修改数组，进度条读取数组长度。需要更完整的例子，可以看 <a href="/posts/c079e252/#3-%E6%9C%AC%E7%AB%99%E5%B8%B8%E7%94%A8%E7%9A%84%E6%96%87%E7%AB%A0%E6%8E%A7%E4%BB%B6">Markdown 教程中的清单生成器</a>。</p>
-<p><strong>为什么换主题后颜色不协调？</strong> 先用 <code>BlogDemo</code> 包住工具，把自定义布局放在 Vue 文件的 <code>&lt;style scoped&gt;</code> 里。文字、强调色、背景和边框可以分别引用 <code>var(--text-body)</code>、<code>var(--primary-color)</code>、<code>var(--lg-fill-soft)</code>、<code>var(--lg-edge)</code>。某个原生按钮或输入框需要保留自己的样式时，给它加 <code>data-blog-plain</code>。</p>
-<p><strong>为什么出现 <code>demo-missing</code>？</strong> 核对围栏中的 PascalCase 名称和文件名，运行 <code>pnpm exec valaxy inspect --component ReadingMark --examples --json</code>。如果注册路径已正确，检查预览地址是否连到了旧进程，再在当前 Valaxy 终端按 <code>r</code> 重新扫描。</p>
-<p><strong>发布前怎样检查？</strong> 把命令中的文件名换成自己的文章。检查通过后，在窄屏和深色主题下试一下键盘操作、重置和查看源码。初始值尽量固定，避免静态页面和浏览器首次显示不同的内容。</p>
-<pre><code class="language-bash">pnpm exec valaxy check --file pages/posts/博客UI组件使用教程.md --vue --json
-</code></pre>
-<p>本文的示例与 API 排列参考了 Naive UI 的<a href="https://www.naiveui.com/zh-CN/os-theme/components/select">选择器</a>和<a href="https://www.naiveui.com/zh-CN/os-theme/components/upload">上传</a>文档。文中的属性和事件以本站 <code>Blog*</code> 组件为准，使用时无需安装 Naive UI。</p>
-<br/><p>访问 <a href="https://www.iyutong.cn/posts/096532c4/" target="_blank">https://www.iyutong.cn/posts/096532c4/</a> 查看原文。</p>]]></content>
-        <author>
-            <name>梔锿-iyutong-雨桐</name>
-            <email>2422730738@qq.com</email>
-            <uri>https://www.iyutong.cn/</uri>
-        </author>
-        <published>2026-12-24T15:02:00.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[思绪思维导图VIP破解]]></title>
+        <title type="html"><![CDATA[思绪思维导图使用教程与 VIP 破解实验记录]]></title>
         <id>https://www.iyutong.cn/posts/b8f5a6aa</id>
         <link href="https://www.iyutong.cn/posts/b8f5a6aa/"/>
         <updated>2025-05-25T12:23:04.000Z</updated>
-        <summary type="html"><![CDATA[回看 2025 年思绪思维导图桌面版的 VIP 状态实验，从网络响应到 Electron 文件结构，区分界面变化、设备标识与实际授权。]]></summary>
-        <content type="html"><![CDATA[<p>用思绪思维导图画第一张图时，主界面能正常打开，点进会员页却能看到一部分功能需要 VIP。既然编辑器能在本地运行，它又是怎么知道这台电脑有没有会员资格的？这是我在 2025 年 5 月做那次实验的起点。</p>
+        <summary type="html"><![CDATA[用思绪桌面版做一张周末拍摄清单，给主题添加分支，保存可编辑的 .smm 文件，导出分享给同伴。换电脑后找不到文件或 VIP 权益时也能逐步排查。]]></summary>
+        <content type="html"><![CDATA[<p>周末一起出去拍照，怎么把要带的器材、打算拍的镜头和出发前要做的事放到一张图上？打开思绪，新建一张空白导图。照着下面的例子填完，出门前就能按分支逐项检查，回来后还能接着改。</p>
+<p>如果你已经有导图，只是换了电脑找不到它，可以直接看<a href="#%E4%B8%89%E3%80%81%E4%BF%9D%E5%AD%98%E5%B9%B6%E9%87%8D%E6%96%B0%E6%89%93%E5%BC%80%E6%9C%AC%E5%9C%B0%E6%96%87%E4%BB%B6">打开本地文件</a>。已经购买 VIP 却仍提示开通，可以跳到<a href="#%E4%BA%94%E3%80%81%E5%B7%B2%E8%B4%AD%E4%B9%B0-VIP%EF%BC%8C%E6%80%8E%E6%A0%B7%E5%88%B7%E6%96%B0%E4%BC%9A%E5%91%98%E7%8A%B6%E6%80%81">刷新会员状态</a>。</p>
 <!-- more -->
-<h2>一、先看实验前的两个页面</h2>
-<p>思维导图把一个主题放在中心，再用分支整理想法。比如写教程时，可以先列出「准备」「操作」「检查」三个分支，后面再给每个分支补细节。下图是当时桌面版的入口。</p>
+<p>需要对照旧客户端的会员界面、文件变动或运行结果，可以直接展开文末的<a href="#%E5%85%AD%E3%80%81%E6%97%A7%E7%89%88%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%9A%84%E5%AE%9E%E9%AA%8C%E5%92%8C%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95">旧版实验记录</a>。</p>
+<h2>一、新建一张「周末拍摄」导图</h2>
+<p>还没安装思绪的话，从<a href="https://wanglin2.github.io/mind-map-docs/help/help2.html">客户端说明</a>进入下载页。Windows 用户选对应的 <code>.exe</code> 文件。下面用 Windows 桌面版演示。</p>
+<ol>
+<li>打开「思绪」，在左侧选「开始新建」。</li>
+<li>点中间的「立即创建」。如果出现模板选择，先用空白思维导图。按提示选择保存位置时，可以在「文档」里新建一个「拍摄计划」文件夹。</li>
+<li>进入画布后，双击中心的文字，把它改成 <strong>周末拍摄</strong>，再点一下画布空白处结束编辑。</li>
+</ol>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt00.webp" alt="思绪思维导图桌面版的工作区和新建入口"></p>
-<p>再看会员页。当时，这个版本把部分功能放在了 VIP 权限下。软件有公开的源代码，和某项服务是否需要付费，是两个独立的问题。使用功能前要看对应版本的说明和许可。</p>
+<h2>二、给中心主题加三个分支</h2>
+<h3>先做一条「器材」分支</h3>
+<p>单击「周末拍摄」，让它处于选中状态。复制下面的「器材」两个字，回画布按 <code>Ctrl + V</code>。中心主题旁边应该会长出一条新分支。</p>
+<pre><code class="language-text">器材
+</code></pre>
+<p>接着单击「器材」，复制「相机」两个字，回到画布再粘贴。现在从中间向外读，应当是 <strong>周末拍摄 → 器材 → 相机</strong>。</p>
+<p>如果「器材」两个字被改成了「相机」，说明刚才光标还在文字里。按 <code>Ctrl + Z</code> 撤销，点一下空白处，重新<strong>单击</strong>「器材」，确认没有闪烁的文字光标后再粘贴。更多操作见<a href="https://wanglin2.github.io/mind-map-docs/help/help4.html">思绪的复制粘贴说明</a>。</p>
+<h3>让同一层的项目排在一起</h3>
+<p>再单击一次「器材」，粘贴「备用电池」。这次「备用电池」应该和「相机」并排。照下面的表补齐，右边每一项都单独复制一次，<strong>每次粘贴前都先选回左边的节点</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>先单击这个节点</th>
+<th>依次添加这些内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周末拍摄</td>
+<td>镜头清单、出发前</td>
+</tr>
+<tr>
+<td>镜头清单</td>
+<td>日出、湖面倒影、合照</td>
+</tr>
+<tr>
+<td>出发前</td>
+<td>查天气、给电池充电、确认集合地点</td>
+</tr>
+</tbody>
+</table>
+<p>检查一下中心旁边是否只有「器材」「镜头清单」「出发前」三个分支。如果「查天气」跑到了「合照」下面，撤销刚才的粘贴，选中「出发前」再贴一次。</p>
+<h2>三、保存并重新打开本地文件</h2>
+<ol>
+<li>按 <code>Ctrl + S</code> 保存。如果出现文件选择框，选「文档 → 拍摄计划」，文件名填「周末拍摄」，保留思绪的 <code>.smm</code> 格式。</li>
+<li>在资源管理器打开「拍摄计划」，确认能找到 <code>周末拍摄.smm</code>。关闭导图，回到思绪首页。</li>
+<li>点「打开本地文件」，选择刚才的文件。也可以把<strong>这一个文件</strong>直接拖到最近文件列表里打开。</li>
+<li>双击「确认集合地点」，把它改成「早上六点在东门集合」，保存一次。再打开时能看到集合时间，说明以后可以接着编辑这份文件。</li>
+</ol>
+<p><strong>换电脑时要带走什么？</strong> 复制 <code>周末拍摄.smm</code>，在另一台电脑上用思绪打开。最近文件列表只方便你回到文件所在位置。安装目录里的 <code>resources/app.asar</code> 是 <a href="https://www.electronjs.org/zh/docs/latest/tutorial/asar-archives">Electron 的应用归档</a>，备份导图时用不到它。</p>
+<h2>四、把清单发给同行的人</h2>
+<ul>
+<li><strong>对方只要看清单</strong>，打开导图，展开想让对方看到的分支，从「导出」里选当前版本可用的图片格式，例如 PNG。打开导出的图，放大看最外层的文字，确认「早上六点在东门集合」完整显示后再发送。</li>
+<li><strong>对方也用思绪，想一起改</strong>，把刚保存的 <code>.smm</code> 复制一份发给对方。保留自己的原件，收到修改版后另存一个名字，避免覆盖。</li>
+<li><strong>对方用 XMind</strong>，可以在导出菜单里找 XMind 格式。先和对方核对版本，思绪的<a href="https://wanglin2.github.io/mind-map-docs/help/help5.html">导出说明</a>提醒，XMind 8 及更早的版本无法打开这类导出文件。</li>
+</ul>
+<h2>五、已购买 VIP，怎样刷新会员状态</h2>
+<p>先把导图保存好。回到工作区，找右上角的「开通会员」或「会员」入口。下面这张图用来找按钮，实际能用的功能请在自己的会员页核对。</p>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt17.webp" alt="在思绪工作区右上角找到会员入口"></p>
+<ol>
+<li>打开会员窗口，核对当前客户端和购买时使用的设备。如果窗口里有「机器码」，只在自己电脑上对照购买时的绑定信息。</li>
+<li>确认网络正常，点「刷新会员状态」。等窗口更新后返回刚才的导图，重新打开之前提示需要 VIP 的功能。</li>
+<li>刚换过电脑，或机器码已经不同，先查看购买渠道的换机说明。先确认能否迁移原来的权益，再决定是否需要重新购买。</li>
+</ol>
+<p>刷新后仍打不开时，可以把下面几行填好，<strong>私下</strong>发给购买渠道的客服。附图前遮住机器码、联系方式和订单号。</p>
+<pre><code class="language-text">系统和思绪版本：
+想使用的功能：
+点了哪个按钮：
+窗口里的完整提示：
+是否更换过电脑或重装过系统：
+点「刷新会员状态」后有什么变化：
+</code></pre>
+<h2>六、旧版客户端的实验和运行记录</h2>
+<p>以下是 2025 年 5 月的截图。文件修改可能导致更新失败、配置损坏或个人文档丢失。对照界面前先保存好自己的导图，会员权益请以购买渠道和实际功能为准。</p>
+<p>::: details 会员页、网络响应和刷新结果，含未重新脱敏的设备标识<br>
+图中可见成串标识符，无法确认它们是否仍然有效或能否关联到其他用户。请勿复制、查询或转发这些值。自己写分析记录时，建议用「设备 A」「设备 B」替代真实标识，并同时遮住地址、凭据和会话信息。</p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt01.webp" alt="当时的赞助与会员功能说明页"></p>
-<p>::: warning 这次实验能说明什么<br>
-下面保留的是旧版客户端的实验记录。原文没有记下完整版本号，也没有验证后续版本。界面中的 VIP 提示只能说明这台电脑当时显示了什么，不能证明服务端给账号或设备授予了会员权益。修改安装文件还可能导致更新失败、配置损坏或个人文档泄露。<br>
-:::</p>
-<h2>二、回看当时的网络分析</h2>
-<h3>1. 读图前先认识三个词</h3>
 <ul>
 <li><strong>客户端</strong>是运行在电脑上的思绪思维导图，负责画出窗口、按钮和会员状态。</li>
 <li><strong>请求和响应</strong>是一问一答。客户端向远端服务询问信息，服务返回一段数据，客户端再决定如何显示。</li>
 <li><strong>机器码</strong>是软件用来区分设备的标识。原文用这个名字描述当时看到的一串字符。仅凭截图无法确认它如何生成、是否会变化，也无法确认每个值对应哪一台设备。</li>
 </ul>
 <p>当时我观察到，刷新会员状态会触发一次网络请求，返回内容里有一组标识符。原文把这组值称为「所有 VIP 用户的机器码」。现在回头看，截图能证明当时收到了这组数据，但看不出它是否完整、是否实时，也无法确认记录与用户是一一对应的。</p>
-<p>::: warning 以下两张是未经重新脱敏的原图<br>
-图中可见成串标识符，无法确认它们是否仍然有效或能否关联到其他用户。请勿复制、查询或转发这些值。自己写分析记录时，建议用「设备 A」「设备 B」替代真实标识，并同时遮住地址、凭据和会话信息。<br>
-:::</p>
-<p>::: details 查看旧版网络观察原图，含设备标识符<br>
-<img src="https://www.iyutong.cn/images/sxswdtvippj/yt02.webp" alt="旧客户端收到的响应摘要，可能包含设备标识"></p>
-<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt03.webp" alt="当年对照实验中的响应内容，可能包含设备标识"><br>
-:::</p>
-<h3>2. 为什么刷新后界面会变化</h3>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt02.webp" alt="旧客户端收到的响应摘要，可能包含设备标识"></p>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt03.webp" alt="当年对照实验中的响应内容，可能包含设备标识"></p>
 <p>原来的对照实验改变了客户端收到的内容。刷新之后，会员页的提示跟着变化。这个现象说明旧客户端显示的状态受响应数据影响。它没能回答另一个问题，即服务端是否还会在使用具体功能时单独校验权限。</p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt04.webp" alt="旧版客户端刷新后出现的状态提示"></p>
-<p>把当时的观察写成一份不含真实数据的笔记，会更容易分清现象和猜测。</p>
 <pre><code class="language-text">观察对象    同一台电脑上的旧版客户端
 变化条件    客户端读到的测试数据发生变化
 可见结果    会员页面的状态提示随之变化
 尚未验证    账号权益、远端功能、其他设备和后续版本
 </code></pre>
-<h2>三、为什么桌面软件里会有网页代码</h2>
-<h3>1. 认识 Electron 和 ASAR</h3>
-<p>Electron 让开发者用 HTML、CSS 和 JavaScript 编写桌面应用。HTML 负责页面里的内容，CSS 控制排版和颜色，JavaScript 响应点击、读取数据、更新界面。于是，一个看起来和其他 Windows 程序一样的软件，内部也可能有不少网页代码。</p>
+<p>:::</p>
+<p>::: details Electron 安装目录、应用归档和环境截图<br>
+Electron 让开发者用 HTML、CSS 和 JavaScript 编写桌面应用。HTML 负责页面里的内容，CSS 控制排版和颜色，JavaScript 响应点击、读取数据、更新界面。于是，一个看起来和其他 Windows 程序一样的软件，内部也可能有不少网页代码。</p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt05.webp" alt="当时 Windows 安装目录中的程序和资源文件"></p>
 <p>在这份旧安装目录中，<code>resources</code> 是资源文件夹，<code>app.asar</code> 是应用归档。可以把归档理解为装着许多文件的一个包。Electron 能按路径读取其中的资源，详见 <a href="https://www.electronjs.org/zh/docs/latest/tutorial/asar-archives">Electron 的 ASAR 归档说明</a>。</p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt06.webp" alt="resources 文件夹中的 app.asar 归档"></p>
 <p>原文把查看归档统称为「反编译」。这里更准确的说法是<strong>解包</strong>，也就是把收在一起的文件取出来查看。解包能看到的是随客户端一起发布的内容，有些文件已经合并或压缩，变量名和目录结构可能与作者开发时不同。</p>
-<p>::: details 当年的归档工具和项目目录截图<br>
-<img src="https://www.iyutong.cn/images/sxswdtvippj/yt07.webp" alt="原文记录的 ASAR 工具环境"></p>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt07.webp" alt="原文记录的 ASAR 工具环境"></p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt08.webp" alt="当时查看到的应用资源目录"><br>
 :::</p>
-<h3>2. 怎样读懂原文的代码分析</h3>
-<p>回看当时的代码，我想弄清楚两件事。一是程序从哪里读到状态，二是窗口根据什么显示不同的内容。读代码时先区分输入、判断和显示三个环节，比从第一行开始逐字读更容易。</p>
+<p>::: details 客户端判断逻辑、编辑器和本地修改记录<br>
+回看当时的代码，我想弄清楚两件事。一是程序从哪里读到状态，二是窗口根据什么显示不同的内容。读代码时先区分输入、判断和显示三个环节，比从第一行开始逐字读更容易。</p>
 <table>
 <thead>
 <tr>
@@ -1293,30 +212,21 @@ type Tab = { label: string, value: string }
 </tbody>
 </table>
 <p>原实验中，本地判断影响了会员页的呈现。就像把「未保存」三个字从窗口上拿掉，并不会让文件自动写入磁盘，改变会员提示也不能证明服务端的授权记录已经更新。</p>
-<p>::: details 旧版代码阅读与本地修改的历史截图<br>
-<img src="https://www.iyutong.cn/images/sxswdtvippj/yt09.webp" alt="当时的编辑器搜索结果"></p>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt09.webp" alt="当时的编辑器搜索结果"></p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt10.webp" alt="客户端数据处理相关的代码片段"></p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt11.webp" alt="原文对照的另一段客户端逻辑"></p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt12.webp" alt="旧版实验中的本地编辑记录之一"></p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt13.webp" alt="旧版实验中的本地编辑记录之二"></p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt14.webp" alt="当时留存的编辑器画面"><br>
 :::</p>
-<h2>四、打包后看到了什么</h2>
-<p>当时我重新打包了本地文件，替换后再次启动应用，看到的会员页面和实验前不同。下面是那次实验的记录。它只覆盖当时的启动和显示结果，原文没有测试换设备、更新软件或恢复官方文件后的状态。</p>
-<p>::: details 原文的归档和文件替换记录<br>
-<img src="https://www.iyutong.cn/images/sxswdtvippj/yt15.webp" alt="当时生成归档的终端记录"></p>
-<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt16.webp" alt="Windows 的同名文件替换提示"><br>
-:::</p>
-<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt17.webp" alt="旧版客户端重新启动后的工作区"></p>
+<p>::: details 重新打包、文件替换和启动结果，含设备标识<br>
+当时我重新打包了本地文件，替换后再次启动应用，看到的会员页面和实验前不同。下面是那次实验的记录。它只覆盖当时的启动和显示结果，原文没有测试换设备、更新软件或恢复官方文件后的状态。</p>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt15.webp" alt="当时生成归档的终端记录"></p>
+<p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt16.webp" alt="Windows 的同名文件替换提示"></p>
+<p>重新启动后的工作区见上一节的右上角入口。下图保留会员页当时显示的结果。</p>
 <p><img src="https://www.iyutong.cn/images/sxswdtvippj/yt18.webp" alt="实验结束时本机会员页显示的状态"></p>
-<h2>五、会员状态异常时怎么检查</h2>
-<p>如果你已经购买会员，换电脑或更新应用后却发现权益不见了，可以先做这几件事。</p>
-<ol>
-<li>记录客户端版本、系统和问题出现的时间。区分是整个程序打不开、会员页加载失败，还是某一项功能无法使用。</li>
-<li>核对购买时使用的账号或设备，查看当前版本的绑定说明。不要把机器码、订单号或整份日志发在公开评论里。</li>
-<li>如果用过改动版程序，先备份个人导图并检查备份能否打开，再从项目正式渠道恢复客户端。仍然异常时，通过作者的私下支持渠道提供必要且已脱敏的信息。</li>
-</ol>
-<p>从开发者角度看，这次实验也留下两个值得检查的问题。客户端是否收到超出当前设备所需的数据？需要授权的远端操作是否由服务端独立核验？如果你也在做桌面应用，可以从 <a href="https://www.electronjs.org/zh/docs/latest/tutorial/security">Electron 安全建议</a>开始检查依赖和权限。</p>
+<p>从开发者角度看，这次实验也留下两个值得检查的问题。客户端是否收到超出当前设备所需的数据？需要授权的远端操作是否由服务端独立核验？如果你也在做桌面应用，可以从 <a href="https://www.electronjs.org/zh/docs/latest/tutorial/security">Electron 安全建议</a>开始检查依赖和权限。<br>
+:::</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/b8f5a6aa/" target="_blank">https://www.iyutong.cn/posts/b8f5a6aa/</a> 查看原文。</p>]]></content>
         <author>
             <name>梔锿-iyutong-雨桐</name>
@@ -1330,26 +240,41 @@ type Tab = { label: string, value: string }
         <id>https://www.iyutong.cn/posts/4b11e0b6</id>
         <link href="https://www.iyutong.cn/posts/4b11e0b6/"/>
         <updated>2025-04-13T03:02:28.000Z</updated>
-        <summary type="html"><![CDATA[从一个能打印文字的 Java 项目开始，用 Gradle 和 JDK 自带的 jpackage 生成 Windows 免安装目录，验证 EXE、依赖和运行环境是否齐全。]]></summary>
-        <content type="html"><![CDATA[<p>把 Java 程序发给朋友，对方电脑上没有安装 Java，怎样才能直接打开？我用 Gradle 整理项目，再用 JDK 自带的 <code>jpackage</code> 生成一个文件夹。里面有 <code>myapp.exe</code>、程序本身和它需要的运行环境。<strong>交付时要把整个文件夹一起压缩</strong>，单独发那个 EXE 会缺文件。</p>
+        <summary type="html"><![CDATA[在 Windows 上把 Java 程序打成双击可运行的 EXE。跟着示例生成 myapp.exe，换成自己的入口类，再把运行环境一起发给别人。]]></summary>
+        <content type="html"><![CDATA[<p>先在桌面建一个空文件夹 <code>myapp</code>。跟着做完，你能在里面找到 <code>build\jpackage\myapp\myapp.exe</code>。打开它会打印 <code>Hello from myapp!</code>。把最后这一层 <strong>myapp 文件夹整个压缩</strong> 发给朋友，对方解压后就能运行。</p>
 <!-- more -->
-<h2>一、先看懂要做出什么</h2>
-<p>Windows 下，<code>jpackage</code> 有两种容易混淆的输出。本文用 <code>app-image</code>，解压文件夹就能运行。另一个选项 <code>exe</code> 生成的是安装程序。它们都可能有 <code>.exe</code> 后缀，用途不同。</p>
+<h2>一、你手上已经有 Java 项目了吗？</h2>
 <ul>
-<li><strong>JDK</strong> 是开发工具包，提供编译器和打包工具。<strong>JVM</strong> 是运行 Java 程序的虚拟机。这次会把运行所需的 Java 环境一起带上，对方可以省去单独安装 Java 的步骤。</li>
-<li><strong>Gradle</strong> 按项目配置编译代码，把编译结果和依赖放在一起。<strong>JAR</strong> 是用来装这些类和资源的归档文件。</li>
-<li><strong>入口类</strong>决定程序从哪里开始执行。本例的入口类是 <code>cn.iyutong.myapp.Main</code>，Java 从它的 <code>main</code> 方法开始运行。</li>
+<li><strong>还没有项目。</strong> 用上面新建的空文件夹，从第二步开始。四个小文件就够了，先试通一次。</li>
+<li><strong>已经用 Gradle 跑通了程序。</strong> 打开有 <code>gradlew.bat</code> 的目录，确认工具版本后，直接看<a href="#%E6%A3%80%E6%9F%A5%E7%A8%8B%E5%BA%8F%E5%92%8C%E4%BE%9D%E8%B5%96">怎样生成程序和依赖</a>。别把下面的示例文件盖到自己的项目上。</li>
+<li><strong>已经有打好的 JAR。</strong> 如果它不含 <code>module-info.java</code>，可以直接用<a href="#%E7%9B%B4%E6%8E%A5%E6%89%93%E5%8C%85%E6%99%AE%E9%80%9A-JAR">普通 JAR 的打包命令</a>。先把主 JAR 和它用到的依赖放进同一个干净的文件夹。</li>
 </ul>
-<p>我用 Windows、JDK 25 和 Gradle 9.9.2 演示。Windows 应用要在 Windows 上打包，分发前还要在目标系统和处理器架构上试运行。其他版本组合可查 <a href="https://docs.gradle.org/current/userguide/compatibility.html">Gradle 的 Java 兼容表</a>。</p>
-<h2>二、检查命令和项目目录</h2>
-<p>在资源管理器打开项目最外层的文件夹，单击地址栏，输入 <code>powershell</code>，按回车。下面的命令一次执行一行，先检查开发工具能否找到。</p>
+<p>这里要做的是解压即用的 Windows 程序，选 <code>--type app-image</code>。如果你想让用户双击后看到安装向导，那是 <code>--type exe</code> 的用途，交付方式也不同。</p>
+<h2>二、在 Windows 上检查打包工具</h2>
+<p>示例使用 JDK 25 和 Gradle 9.9.2。其他版本先查 <a href="https://docs.gradle.org/current/userguide/compatibility.html">Gradle 的 Java 兼容表</a>。要做 Windows 版，就在 Windows 上打包。</p>
+<p>打开 <code>myapp</code> 文件夹，点资源管理器地址栏，输入 <code>powershell</code> 后回车。把下面三行逐行粘进去，每行按一次回车。</p>
 <pre><code class="language-powershell">java --version
 javac --version
 jpackage --version
 </code></pre>
-<p>三条命令都应显示版本号。如果只有第一条能运行，检查安装的是不是完整 JDK，以及系统的 <code>Path</code> 是否包含 JDK 的 <code>bin</code> 目录。修改环境变量后重新打开终端。</p>
-<p>已有 Gradle 项目的读者，先找 <code>gradlew.bat</code>。它是项目自带的 Gradle 启动脚本，称为 <a href="https://docs.gradle.org/current/userguide/gradle_wrapper.html">Wrapper</a>。有它就运行 <code>.\gradlew.bat --version</code>，确认 Gradle 能启动，核对它使用的 Java 版本。首次运行可能需要联网下载项目指定的 Gradle。</p>
-<p>如果<strong>还没有项目</strong>，先按 <a href="https://docs.gradle.org/current/userguide/installation.html">Gradle 安装说明</a> 准备好 Gradle，确认 <code>gradle --version</code> 能运行。再按下面的目录结构新建一个空的 <code>myapp</code> 文件夹和四个纯文本文件。注意文件名末尾别多出 <code>.txt</code>。</p>
+<p>看三行输出。<code>java</code> 负责运行，<code>javac</code> 负责编译，<code>jpackage</code> 负责打包。三条命令都要显示版本号。只有第一条成功时，先核实安装的是完整的 JDK，再检查 <code>Path</code> 里的 JDK <code>bin</code> 目录。改完环境变量要重新打开 PowerShell。</p>
+<p>::: details 输入 java --version 后没有输出，或者版本不对？<br>
+先在 PowerShell 里运行 <code>where.exe java</code>，看看电脑上有哪些 <code>java.exe</code>。如果你已经把 <code>JAVA_HOME</code> 设为 JDK 安装目录，可以在当前窗口直接试一下那一份。</p>
+<pre><code class="language-powershell">&amp; &quot;$env:JAVA_HOME\bin\java.exe&quot; --version
+</code></pre>
+<p>直接指定路径后能显示正确版本，就在<strong>这个窗口</strong>把 JDK 的 <code>bin</code> 临时放到搜索路径最前面，再试一次。</p>
+<pre><code class="language-powershell">$env:Path = &quot;$env:JAVA_HOME\bin;$env:Path&quot;
+java --version
+</code></pre>
+<p>关掉这个窗口后临时设置就会失效。如果 <code>JAVA_HOME</code> 是空的，先核对自己安装 JDK 的位置。目录里面应该能找到 <code>bin\java.exe</code>、<code>bin\javac.exe</code> 和 <code>bin\jpackage.exe</code>。<br>
+:::</p>
+<p>接着看项目里有没有 <code>gradlew.bat</code>。</p>
+<ul>
+<li><strong>有。</strong> 运行 <code>.\gradlew.bat --version</code>。这个文件是项目自带的 <a href="https://docs.gradle.org/current/userguide/gradle_wrapper.html">Gradle Wrapper</a>，首次运行时可能要下载指定版本的 Gradle。</li>
+<li><strong>没有。</strong> 按 <a href="https://docs.gradle.org/current/userguide/installation.html">Gradle 安装说明</a> 装好 Gradle，重新打开终端，执行 <code>gradle --version</code>。能看到版本号再继续。</li>
+</ul>
+<h2>三、新建四个文件，跑出第一行文字</h2>
+<p>在 <code>myapp</code> 里照下面的结构建文件夹和文件。路径中的每个 <code>/</code> 都表示再进一层文件夹。建议先在资源管理器中开启「文件扩展名」，避免把 <code>Main.java</code> 存成 <code>Main.java.txt</code>。</p>
 <pre><code class="language-text">myapp
 ├─ settings.gradle
 ├─ build.gradle
@@ -1357,16 +282,18 @@ jpackage --version
    ├─ module-info.java
    └─ cn/iyutong/myapp/Main.java
 </code></pre>
-<p>这里的 <code>/</code> 表示下一层文件夹。本文使用 Groovy 写法，对应 <code>build.gradle</code>。如果原项目用的是 <code>build.gradle.kts</code>，请在独立练习目录试跑，不要直接覆盖已有配置。</p>
-<h2>三、先把示例跑起来</h2>
-<p>在 <code>settings.gradle</code> 里给项目取名。后面的 <code>install</code> 目录会用到这个名字。</p>
+<p>下面每段代码上方都有文件名。把代码分别放进对应文件，不要把四段连在一起。这里使用 Groovy 版 <code>build.gradle</code>，已有 <code>build.gradle.kts</code> 的项目请在单独的练习目录尝试。</p>
+<h3>给项目取名</h3>
+<p>打开最外层的 <code>settings.gradle</code>，粘贴这一行并保存。这个名字决定了稍后要找的 <code>build\install\myapp</code> 目录。</p>
 <pre><code class="language-groovy">rootProject.name = 'myapp'
 </code></pre>
-<p>在 <code>module-info.java</code> 里声明模块。模块用一个名字表示一组相关的包，本例只用 Java 基础功能，先留空大括号。</p>
+<h3>声明模块</h3>
+<p>打开 <code>src/main/java/module-info.java</code>。把模块名写成 <code>cn.iyutong.myapp</code>，这个例子不需要在大括号里填其他内容。</p>
 <pre><code class="language-java">module cn.iyutong.myapp {
 }
 </code></pre>
-<p>在 <code>Main.java</code> 第一行声明包名。包名对应刚才建的文件夹层级，后面的 <code>Main</code> 是类名。这个程序只打印一句话，方便判断 EXE 能否真正运行。</p>
+<h3>写一段能看出运行结果的代码</h3>
+<p>打开 <code>src/main/java/cn/iyutong/myapp/Main.java</code>。第一行的包名对应 <code>java</code> 下面三层文件夹，类名 <code>Main</code> 对应文件名。把下面整段复制进去。</p>
 <pre><code class="language-java">package cn.iyutong.myapp;
 
 public class Main {
@@ -1375,7 +302,8 @@ public class Main {
     }
 }
 </code></pre>
-<p>在 <code>build.gradle</code> 中启用 Gradle 的 <a href="https://docs.gradle.org/current/userguide/application_plugin.html">Application 插件</a>。<code>mainModule</code> 对应模块声明，<code>mainClass</code> 等于包名加类名。它们在这个例子中有相同的前缀，实际项目里要分别核对。</p>
+<h3>告诉 Gradle 从哪里启动</h3>
+<p>回到最外层，打开 <code>build.gradle</code>，启用 <a href="https://docs.gradle.org/current/userguide/application_plugin.html">Application 插件</a>。把 <code>module-info.java</code> 里声明的名字填进 <code>mainModule</code>，把 <code>Main.java</code> 里的包名和类名拼起来填进 <code>mainClass</code>。</p>
 <pre><code class="language-groovy">plugins {
     id 'application'
 }
@@ -1385,14 +313,37 @@ application {
     mainClass = 'cn.iyutong.myapp.Main'
 }
 </code></pre>
-<p>如果是刚建好的空项目，在 <code>myapp</code> 里运行一次 <code>gradle wrapper</code>，看到 <code>gradlew.bat</code> 后再继续。已有 Wrapper 的项目跳过这一步。</p>
+<h3>检查程序和依赖</h3>
+<p>回到 PowerShell。新建的项目先运行一次 <code>gradle wrapper</code>，等当前文件夹里出现 <code>gradlew.bat</code>。已有这个文件就直接运行下面三行。</p>
 <pre><code class="language-powershell">.\gradlew.bat run
 .\gradlew.bat installDist
 Get-ChildItem .\build\install\myapp\lib
 </code></pre>
-<p>第一条应打印 <code>Hello from myapp!</code>。第二条把程序和运行依赖集中到 <code>build\install\myapp</code>。第三条应列出 <code>myapp.jar</code>。如果这一步失败，先修复编译、入口类或依赖问题，打包工具需要用到这里的文件。</p>
-<h2>四、生成 Windows 免安装目录</h2>
-<p>在同一个 PowerShell 窗口中执行下面一整行。<code>--module</code> 里斜杠左边是模块名，右边是入口类全名。别把两者写反。</p>
+<table>
+<thead>
+<tr>
+<th>运行到哪一步</th>
+<th>你应该看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td>终端出现 <code>Hello from myapp!</code>，自己的项目应能正常启动。图形程序要先关掉窗口，命令才会结束</td>
+</tr>
+<tr>
+<td><code>installDist</code></td>
+<td><code>build\install</code> 下面出现以应用命名的文件夹</td>
+</tr>
+<tr>
+<td><code>Get-ChildItem</code></td>
+<td><code>lib</code> 里有 <code>myapp.jar</code>。自己的项目要把命令里的 <code>myapp</code> 换成实际目录名，记下主 JAR 的完整文件名</td>
+</tr>
+</tbody>
+</table>
+<p>到这里如果 <code>run</code> 报错，先把报错里的类名和包名改对。直接打包只会把同一个启动问题带到 EXE 里。</p>
+<h2>四、生成 EXE，再换个文件夹运行</h2>
+<p>本例有 <code>module-info.java</code>。把下面整行粘到刚才的窗口，确认当前位置仍在 <code>myapp</code> 根目录，再按回车。换成自己的项目时，<code>--module</code> 里的斜杠左边填模块名，右边填入口类全名。</p>
 <pre><code class="language-powershell">jpackage --type app-image --name myapp --dest build/jpackage --module-path build/install/myapp/lib --module cn.iyutong.myapp/cn.iyutong.myapp.Main --win-console
 </code></pre>
 <table>
@@ -1428,9 +379,14 @@ Get-ChildItem .\build\install\myapp\lib
 <p>完成后，打开 <code>build\jpackage\myapp</code>。应该能找到启动器 <code>myapp.exe</code>、应用文件夹 <code>app</code> 和运行环境文件夹 <code>runtime</code>。在终端中启动它，双击运行时窗口可能一闪而过。</p>
 <pre><code class="language-powershell">.\build\jpackage\myapp\myapp.exe
 </code></pre>
-<p>如果再次看到 <code>Hello from myapp!</code>，说明打包后的启动器也能运行。把整个 <code>myapp</code> 目录压缩，再解压到另一个位置，从新目录运行一次，检查是否依赖原来的项目路径。</p>
-<h2>五、交给 Gradle 重复打包</h2>
-<p>手动流程跑通后，想把准备依赖和打包合成一步，可以把下面这段追加到 <code>build.gradle</code> 末尾。它注册一个名叫 <code>packageWindows</code> 的任务。<code>dependsOn</code> 让 Gradle 先完成 <code>installDist</code>，再运行同一条打包命令。</p>
+<p>再次看到 <code>Hello from myapp!</code>，就可以做一次交付测试了。</p>
+<ol>
+<li>在资源管理器打开 <code>build\jpackage</code>。右键里面的 <code>myapp</code> 文件夹，把它压缩成 ZIP。别只选 <code>myapp.exe</code>。</li>
+<li>把 ZIP 复制到另一个目录并全部解压。打开解压出来的 <code>myapp</code>，确认 <code>app</code>、<code>runtime</code> 和 <code>myapp.exe</code> 还在一起。</li>
+<li>在这个文件夹的地址栏输入 <code>powershell</code>，运行 <code>.\myapp.exe</code>。文字和刚才一致后，再到目标电脑上复测。这样能发现代码里写死了本机路径、少带了资源文件等问题。</li>
+</ol>
+<h2>五、下次改完代码，只用一条命令打包</h2>
+<p>只打包一次的话，到这里就可以了。以后经常改代码，可以把下面这段<strong>追加</strong>到 <code>build.gradle</code> 末尾，保留前面的 <code>plugins</code> 和 <code>application</code>。<code>packageWindows</code> 会先执行 <code>installDist</code> 收集程序和依赖，再调用 <code>jpackage</code>。</p>
 <pre><code class="language-groovy">tasks.register('packageWindows', Exec) {
     dependsOn 'installDist'
     commandLine 'jpackage',
@@ -1446,15 +402,22 @@ Get-ChildItem .\build\install\myapp\lib
 <pre><code class="language-powershell">.\gradlew.bat packageWindows
 .\build\jpackage\myapp\myapp.exe
 </code></pre>
-<p>::: details 旧项目用了 jpackage 插件怎么办<br>
-原文用的是 <a href="https://plugins.gradle.org/plugin/org.panteleyev.jpackageplugin/1.6.1">org.panteleyev.jpackageplugin 1.6.1</a>，对应的 Gradle 任务叫 <code>jpackage</code>。已配置该插件的项目可以继续沿用 <code>.\gradlew.bat jpackage</code>。上面用 Gradle 自带的 <code>Exec</code> 任务直接调用 JDK，两个任务选一个即可。</p>
-<p>核对旧配置时，<code>ImageType.APP_IMAGE</code> 对应 <code>--type app-image</code>，<code>appName</code> 对应 <code>--name</code>，<code>destination</code> 对应 <code>--dest</code>，<code>module</code> 对应 <code>--module</code>。可选的 <code>icon</code> 指向自己的 Windows 图标文件。旧示例中模块名和入口类混用了两个项目的名字，请按自己的声明统一。</p>
-<p>第一次打包时，<code>installDist</code> 的输出目录可能还没生成。若在 Gradle 读取配置时就遍历该目录，得到的依赖列表可能为空。上面的任务把目录直接交给运行阶段的 <code>jpackage</code>，也避免了每次加载配置都删除输出目录。<br>
+<p>::: details 项目里已经有 jpackage 任务<br>
+如果项目用的是 <a href="https://plugins.gradle.org/plugin/org.panteleyev.jpackageplugin/1.6.1">org.panteleyev.jpackageplugin 1.6.1</a>，直接运行 <code>.\gradlew.bat jpackage</code>。这个任务和上面新增的 <code>packageWindows</code> 选一个即可。</p>
+<p>比较插件配置时，用 <code>ImageType.APP_IMAGE</code> 生成应用目录，<code>appName</code> 填应用名，<code>destination</code> 填目标目录，<code>module</code> 填模块和入口类。第一次打包提示缺依赖时，先运行 <code>.\gradlew.bat installDist</code>，确认 <code>lib</code> 目录已经生成。<br>
 :::</p>
-<h2>六、换成自己的项目时常见的问题</h2>
-<p><strong>没有 <code>module-info.java</code> 怎么办？</strong> 普通非模块化项目只配置 <code>mainClass</code>，不需要照搬示例的 <code>mainModule</code>。用 <code>installDist</code> 整理依赖后，改用下面这组参数打包。<code>--main-jar</code> 填 <code>--input</code> 目录里主程序 JAR 的实际文件名，注意版本号。示例假定它叫 <code>myapp.jar</code>。</p>
+<h2>六、把示例换成自己的项目</h2>
+<h3>直接打包普通 JAR</h3>
+<p>如果没有 <code>module-info.java</code>，在 Gradle 的 <code>application</code> 里只填 <code>mainClass</code>。如果你已经有能运行的 JAR，可以跳过 Gradle，按以下三处替换命令里的示例值。</p>
+<ul>
+<li><code>--input</code> 填放有主 JAR 和全部依赖的文件夹。示例使用 <code>installDist</code> 生成的 <code>lib</code>。</li>
+<li><code>--main-jar</code> 只填该目录里的主文件名。比如实际文件叫 <code>myapp-1.0.jar</code>，版本号也要写上。</li>
+<li><code>--main-class</code> 填包含 <code>main</code> 方法的类全名。比如第一行是 <code>package demo;</code>、类叫 <code>Start</code>，这里就写 <code>demo.Start</code>。</li>
+</ul>
 <pre><code class="language-powershell">jpackage --type app-image --name myapp --dest build/jpackage --input build/install/myapp/lib --main-jar myapp.jar --main-class cn.iyutong.myapp.Main --win-console
 </code></pre>
+<h3>打包失败或双击没反应</h3>
+<p><strong>双击后窗口一闪就没了。</strong> 在 EXE 所在文件夹打开 PowerShell，运行 <code>.\myapp.exe</code>，把文件名换成自己的。如果能看到程序输出，说明这个控制台程序执行完就退出了。若看到报错，留着窗口继续排查。</p>
 <p><strong>提示找不到模块或主类</strong>。先看 <code>run</code> 能否成功，再对照 <code>module-info.java</code>、<code>package</code> 和类名，检查 <code>lib</code> 里的文件是否来自同一个项目。多模块项目要进入真正生成应用的子项目查看输出。</p>
 <p><strong>提示目标目录已存在</strong>。先确认旧版输出有没有需要保留的文件。把旧目录移走，或把 <code>--dest</code> 改成另一个空目录，再重新打包。</p>
 <p><strong>自己的程序用了 JavaFX 或本地库</strong>。先检查运行依赖是否齐全。示例只验证了一个控制台程序，带外部模块、资源或本地库的项目还要逐项测试对应功能。更多参数见 Oracle 的 <a href="https://docs.oracle.com/en/java/javase/25/docs/specs/man/jpackage.html">jpackage 命令说明</a>和<a href="https://docs.oracle.com/en/java/javase/25/jpackage/packaging-overview.html">应用目录示例</a>。</p>
@@ -1471,12 +434,12 @@ Get-ChildItem .\build\install\myapp\lib
         <id>https://www.iyutong.cn/posts/fca88aae</id>
         <link href="https://www.iyutong.cn/posts/fca88aae/"/>
         <updated>2025-01-22T13:58:18.000Z</updated>
-        <summary type="html"><![CDATA[用 PowerShell 递归查找 .c 和 .h 文件，先预览要改的路径，再批量替换头文件引用。示例保留 UTF-8 文件原有的换行和 BOM。]]></summary>
-        <content type="html"><![CDATA[<p>我做嵌入式项目时，界面由可视化工具生成。每次重新导出，工具都会把已经改好的头文件路径写回去。比如项目需要 <code>#include &quot;../custom/custom.h&quot;</code>，生成的代码却是 <code>#include &quot;custom.h&quot;</code>。手动改一个文件很快，漏掉一个就得再编译、再找。</p>
-<p>这篇用 PowerShell 把四条规则写进一个脚本。<strong>第一次运行只列出会改动的文件</strong>，确认目录和规则正确后，再加一个开关写回磁盘。</p>
+        <summary type="html"><![CDATA[用两个练习文件试跑 PowerShell 批量替换。先看命中清单，确认无误再写入，最后换成自己项目里的头文件和目录。]]></summary>
+        <content type="html"><![CDATA[<p>每次重新生成界面代码，都要把几十个文件里的 <code>#include &quot;custom.h&quot;</code> 改成 <code>#include &quot;../custom/custom.h&quot;</code>？先拿两个练习文件跑一次。你会看到每个文件里要改的两行，再把脚本用到自己的项目里。</p>
+<p><strong>先记住一个开关。</strong> 命令里不写 <code>-Apply</code> 时，脚本只列出文件名。加上 <code>-Apply</code> 才会覆盖文件。已经有脚本的话，可以直接跳到<a href="#%E4%B8%89%E3%80%81%E5%85%88%E9%A2%84%E8%A7%88%EF%BC%8C%E5%86%8D%E5%86%99%E5%85%A5">预览和写入</a>。</p>
 <!-- more -->
-<h2>一、用两个文件做一次练习</h2>
-<p>PowerShell 是一个能执行命令的终端环境。把几条命令按顺序存成扩展名为 <code>.ps1</code> 的纯文本文件，就是可以反复运行的脚本。下面用 Windows 演示，脚本可在 Windows PowerShell 5.1 或 PowerShell 7 中运行。</p>
+<h2>一、准备两个内容相同、位置不同的文件</h2>
+<p>我们要试两件事。脚本能不能找到子文件夹里的文件？连续跑两次，会不会把 <code>../custom/</code> 加两遍？在 Windows 上用 PowerShell 5.1 或 PowerShell 7 就能试。</p>
 <ol>
 <li>在桌面新建文件夹 <code>替换练习</code>，在里面建一个 <code>ui</code> 文件夹，再在 <code>ui</code> 里建一个 <code>screens</code> 子文件夹。</li>
 <li>在资源管理器的「查看」菜单里打开「文件扩展名」。扩展名是文件名最后一个点后面的部分。确保下面的文件叫 <code>main.c</code>，而非 <code>main.c.txt</code>。</li>
@@ -1496,8 +459,8 @@ Get-ChildItem .\build\install\myapp\lib
 <p>::: warning 不要直接对整个项目试跑<br>
 先在这个练习目录验证。处理真实项目时，请把原文件夹备份到扫描范围之外，或用 Git 保存一份能恢复的版本。写入按文件逐个进行，中途遇到错误时，前面已经写入的文件不会自动回滚。<br>
 :::</p>
-<h2>二、保存完整脚本</h2>
-<p>在「替换练习」文件夹里右键新建文本文档，改名为 <code>Replace-Includes.ps1</code>。Windows 提醒更改扩展名时，核对文件名后确认。右键选择用记事本打开。</p>
+<h2>二、把脚本放在 ui 文件夹旁边</h2>
+<p>打开「替换练习」，在空白处右键选「新建 → 文本文档」，把完整文件名改为 <code>Replace-Includes.ps1</code>。确认更改扩展名，再右键用记事本打开。现在窗口里应该是空白的。</p>
 <p>::: details 对照截图查看新建、改名和编辑的位置<br>
 <img src="https://www.iyutong.cn/images/wjnrplhcl/0.webp" alt="在文件夹空白处新建文本文档"></p>
 <p><img src="https://www.iyutong.cn/images/wjnrplhcl/1.webp" alt="把文件扩展名改为 ps1"></p>
@@ -1558,44 +521,61 @@ foreach ($file in $files) {
 Write-Output &quot;有改动的文件数：$matched&quot;
 </code></pre>
 <h2>三、先预览，再写入</h2>
-<p>打开「替换练习」文件夹，单击资源管理器地址栏，输入 <code>powershell</code>，按回车。在弹出的窗口输入下面的命令。<code>.\</code> 表示当前目录，<code>-Folder</code> 后面跟着要处理的文件夹。有空格的路径也可以用引号包起来。</p>
+<p>回到「替换练习」文件夹，点资源管理器地址栏，输入 <code>powershell</code> 并回车。先在窗口里运行 <code>Get-ChildItem</code>。看到 <code>ui</code> 和 <code>Replace-Includes.ps1</code> 就说明位置对了。</p>
+<h3>第一次只看清单</h3>
+<p>先原样运行这一行，暂时不要加 <code>-Apply</code>。<code>.\</code> 指的是当前目录，<code>-Folder</code> 后面指定要扫描的文件夹。</p>
 <pre><code class="language-powershell">.\Replace-Includes.ps1 -Folder &quot;.\ui&quot;
 </code></pre>
-<p>应该看到两行「待修改」，分别指向 <code>main.c</code> 和 <code>screens\panel.h</code>，最后显示「有改动的文件数：2」。这时打开文件，内容应该还和最初一样。若看到其他目录，先停下来核对路径。</p>
-<p>核对清单后，在上一条命令的末尾加上 <code>-Apply</code>。这个开关表示允许脚本覆盖匹配到的文件。</p>
+<p>看输出末尾。文件出现的先后顺序可以不同，路径的前半段也会随电脑变化。</p>
+<pre><code class="language-text">待修改 …\ui\main.c
+待修改 …\ui\screens\panel.h
+有改动的文件数：2
+</code></pre>
+<p>用记事本重新打开 <code>main.c</code>，第一行应该还是 <code>#include &quot;custom.h&quot;</code>。如果清单里出现了其他目录，回去检查 <code>-Folder</code>，先别写入。</p>
+<h3>第二次才写入</h3>
+<p>关掉编辑器里可能还没保存的副本。确认只会改这两个练习文件，再运行带 <code>-Apply</code> 的命令。</p>
 <pre><code class="language-powershell">.\Replace-Includes.ps1 -Folder &quot;.\ui&quot; -Apply
 </code></pre>
 <p>看到两行「已修改」后，重新打开这两个文件，确认内容都变成了下面这样。</p>
 <pre><code class="language-c">#include &quot;../custom/custom.h&quot;
 #include &quot;lvgl.h&quot;
 </code></pre>
-<p>再运行一次不带 <code>-Apply</code> 的命令。这次应该显示 <strong>0</strong>。换成真实项目后，还要用编辑器比较修改前后的差异，重新编译，确认新路径确实能找到对应的头文件。</p>
-<p>::: details 为什么旧截图里可以右键直接运行<br>
-旧脚本把目录写在了代码里，右键就能执行。现在从终端传入目录，便于复核路径，也能在窗口中保留报错信息。下面是旧版的运行入口和输出。</p>
-<p><img src="https://www.iyutong.cn/images/wjnrplhcl/4.webp" alt="旧版右键菜单中的使用 PowerShell 运行"></p>
-<p><img src="https://www.iyutong.cn/images/wjnrplhcl/5.webp" alt="旧版脚本的完成提示"><br>
-:::</p>
-<h2>四、看懂脚本，换成自己的规则</h2>
-<h3>先选文件，再找内容</h3>
+<h3>第三次检查有没有重复替换</h3>
+<p>再执行一次 <code>.\Replace-Includes.ps1 -Folder &quot;.\ui&quot;</code>。这次应该显示 <strong>有改动的文件数：0</strong>。如果还是 2，先检查新文本里是否还含有完整的旧文本。</p>
+<h2>四、换成自己项目里的目录和规则</h2>
+<p>例如你把 <code>config.h</code> 移进了 <code>include</code> 文件夹，只想处理 <code>src</code> 下面的 C 源文件。先另存一份脚本叫 <code>Replace-Config.ps1</code>，放在项目根目录，和 <code>src</code> 平级。把新脚本中从 <code>$rules =</code> 开始、到 <code>$extensions =</code> 那一行结束的整段替换成下面四行。</p>
+<pre><code class="language-powershell">$rules = [ordered]@{
+    '#include &quot;config.h&quot;' = '#include &quot;../include/config.h&quot;'
+}
+$extensions = @('.c')
+</code></pre>
+<p>在项目根目录执行 <code>.\Replace-Config.ps1 -Folder &quot;.\src&quot;</code>。挑清单里一个文件，先确认从它所在的目录出发，<code>../include/config.h</code> 确实能找到头文件。子目录深浅不同，所需的相对路径可能也不同。遇到这种情况，分目录预览并分别设置规则。</p>
+<p>确认清单正确、项目有备份后再加 <code>-Apply</code>。写完在编辑器里比较差异，最后重新编译项目，看看有没有「找不到头文件」的错误。</p>
+<h3>想把 .h 文件也算进去</h3>
 <p><code>Get-ChildItem</code> 列出文件夹里的内容。<code>-LiteralPath</code> 把目录名当作原文，路径中的方括号也能正确处理。<code>-Recurse</code> 会继续进入子目录，<code>-File</code> 只取文件。竖线 <code>|</code> 把结果交给 <code>Where-Object</code>，后者只保留扩展名在 <code>$extensions</code> 里的文件。</p>
-<p>例如只处理头文件，把那一行改成 <code>$extensions = @('.h')</code>。想多处理一种文件，就在列表里追加一项。不要在扩展名前加星号，这里比较的是文件名中实际的 <code>.h</code> 和 <code>.c</code>。</p>
+<p>要同时处理两种文件，把它改成 <code>$extensions = @('.c', '.h')</code>。只处理头文件就留下 <code>'.h'</code>。扩展名前要有点，不用加星号。</p>
 <h3>把每条规则写完整</h3>
 <p><code>$rules</code> 里每行等号左边是原文，右边是替换结果。<code>[ordered]</code> 让规则按书写顺序执行，后面的规则会接着处理前面的结果。先把 A 换成 B，再把 B 换成 C，原来的 A 最终也会变成 C。</p>
 <p><code>.Replace()</code> 按字面查找并区分大小写。文件名里的点只代表点，和 PowerShell 默认把查找式当作正则表达式的 <code>-replace</code> 不同。把 <code>#include</code> 和引号也写进规则，可以避免第二次运行时给 <code>custom.h</code> 再加一层路径。</p>
 <p>它仍然会替换注释里完全相同的文字。多一个空格、换成尖括号或改了大小写也可能匹配不到。预览只列文件名，改规则前要先看样本里的实际写法。</p>
 <h3>为什么用字节读写</h3>
 <p>脚本一次读入一个完整文件，按 UTF-8 解码，替换后再编码写回。原来的换行符、文件末尾是否换行、开头是否有 UTF-8 BOM 都会随原文保留。没有变化的文件直接跳过。它适合普通源码，不适合二进制文件、混合编码目录或特别大的日志。</p>
-<h2>五、遇到问题时看这里</h2>
+<h2>五、运行结果和预期不一样</h2>
+<p>::: details 右键运行后一闪就关，怎么查看结果？<br>
+先关掉右键启动的窗口。回到脚本所在文件夹，在地址栏输入 <code>powershell</code>，按第三步输入完整命令。这样能填写目录，也能在运行完以后保留提示。</p>
+<p><img src="https://www.iyutong.cn/images/wjnrplhcl/4.webp" alt="旧版右键菜单中的使用 PowerShell 运行"></p>
+<p><img src="https://www.iyutong.cn/images/wjnrplhcl/5.webp" alt="旧版脚本的完成提示"><br>
+:::</p>
 <ul>
 <li><strong>文件数为 0</strong>。确认目录里有 <code>.c</code> 或 <code>.h</code> 文件，再从文件中复制一条完整的旧文本，对比大小写、空格和引号。</li>
 <li><strong>提示脚本无法运行</strong>。检查文件扩展名和当前目录。如果系统策略禁止运行脚本，先核实来源并遵守设备的管理要求。</li>
 <li><strong>源文件编码报错</strong>。停止写入，确认出错文件的原始编码。保留备份，再用编辑器按正确编码打开副本，确认中文正常后转存为 UTF-8。</li>
 <li><strong>只有终端提示乱码</strong>。检查脚本本身的保存编码。Windows PowerShell 5.1 和 PowerShell 7 的默认处理不同，详见微软的 <a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/about_character_encoding">PowerShell 字符编码说明</a>。</li>
 </ul>
-<p>::: details 旧版记事本的编码选项<br>
+<p>::: details 记事本里在哪里选保存编码？<br>
 <img src="https://www.iyutong.cn/images/wjnrplhcl/6.webp" alt="脚本提示文字乱码的旧截图"></p>
 <p><img src="https://www.iyutong.cn/images/wjnrplhcl/7.webp" alt="在另存为窗口底部找到编码选项"></p>
-<p>旧截图只用来定位下拉框。随意另存为 ANSI 可能丢失字符，请按上面的脚本和源文件两种情况分别处理。<br>
+<p>打开「文件 → 另存为」，在窗口底部找「编码」。给 Windows PowerShell 5.1 使用的含中文脚本选「UTF-8 带 BOM」。另存为一个新文件，确认显示正常后再使用。<br>
 :::</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/fca88aae/" target="_blank">https://www.iyutong.cn/posts/fca88aae/</a> 查看原文。</p>]]></content>
         <author>
@@ -1610,13 +590,13 @@ Write-Output &quot;有改动的文件数：$matched&quot;
         <id>https://www.iyutong.cn/posts/4fc161a6</id>
         <link href="https://www.iyutong.cn/posts/4fc161a6/"/>
         <updated>2024-10-24T13:37:25.000Z</updated>
-        <summary type="html"><![CDATA[对照 Edge 旧版截图，分清脚本管理器和学习通小助手，查看安装状态、权限与日志，了解旧版倍速、自动答题和题库 Token 的风险。]]></summary>
-        <content type="html"><![CDATA[<p>浏览器里已经装了油猴，打开学习通却还是原来的页面，少了哪一步？当时我用的是两样东西，一样管理脚本，一样在课程页面上运行。装好第一样，扩展列表里就能看到图标。要判断第二样有没有生效，得去另外两个地方看。</p>
+        <summary type="html"><![CDATA[在 Edge 里安装油猴或脚本猫，找到学习通小助手的开关，到具体课时检查面板。遇到面板重复、页面卡住或进度不对时，按步骤恢复。]]></summary>
+        <content type="html"><![CDATA[<p>装好了油猴，学习通里还是看不到小助手？先点 Edge 右上角的「扩展」，打开油猴的「管理面板」，搜索「超星学习通小助手」。<strong>搜不到就去<a href="#%E4%B8%89%E3%80%81%E5%AE%89%E8%A3%85%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%B0%8F%E5%8A%A9%E6%89%8B">安装脚本</a>，搜得到就去<a href="#%E5%9B%9B%E3%80%81%E6%89%93%E5%BC%80%E4%B8%80%E4%B8%AA%E8%AF%BE%E6%97%B6%EF%BC%8C%E6%A3%80%E6%9F%A5%E9%9D%A2%E6%9D%BF">打开一个课时</a></strong>。</p>
 <!-- more -->
-<p>::: warning 旧版使用记录<br>
-截图来自 2024 年至 2025 年间的 Windows 版 Edge。扩展、脚本、学习通网页和题库服务都可能发生变化。自动播放、代答和挂机可能违反课程规定，影响成绩或账号。先确认学校和老师允许使用哪些辅助工具，课程学习和测验请自己完成。<br>
+<p>::: warning 先确认课程允许使用<br>
+以下用 Windows 版 Edge 演示。第三方脚本可能读取登录后的页面、向外部服务发送数据或替你点击按钮。只在学校和老师允许的范围内使用。涉及考试、测验或禁止使用脚本的课程，请在进入前停用脚本并刷新页面。<br>
 :::</p>
-<h2>一、先认识三个地方</h2>
+<h2>一、你现在安装到哪一步了</h2>
 <table>
 <thead>
 <tr>
@@ -1641,7 +621,7 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 </table>
 <p>同一脚本交给一个管理器即可。装两份或同时启用功能相近的脚本，遇到重复面板时很难判断是哪一份在运行。</p>
 <h2>二、在 Edge 里安装脚本管理器</h2>
-<p>下面是旧文中的两个 Edge 扩展商店入口。截图演示第一个，已有管理器的读者可以跳到下一节。</p>
+<p>下面两个扩展选<strong>一个</strong>。用油猴就点第一个链接，已经在用脚本猫的读者可以直接安装脚本。</p>
 <p><a href="https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd">Tampermonkey（油猴）</a></p>
 <p><a href="https://microsoftedge.microsoft.com/addons/detail/liilgpjgabokdklappibcjfablkpcekh">ScriptCat（脚本猫）</a></p>
 <p>打开商店后核对扩展名称、发布者和请求的权限。脚本管理器可能被允许读取或更改网页内容，这些权限也会影响你登录后看到的数据。看不懂授权用途时，先取消，查阅 <a href="https://www.tampermonkey.net/faq.php?locale=zh">Tampermonkey 常见问题</a>。</p>
@@ -1651,48 +631,75 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 <li>如果浏览器打开欢迎页，先切回 Edge 的「扩展 → 管理扩展」，确认列表中能找到管理器且开关已打开。工具栏上暂时没有图标时，也可以从「扩展」菜单找它。</li>
 </ol>
 <p><img src="https://www.iyutong.cn/images/xxt/yt7.webp" alt="浏览器请求确认添加 Tampermonkey 扩展"></p>
-<p><img src="https://www.iyutong.cn/images/xxt/yt3.webp" alt="旧版管理器安装完成后显示的欢迎页面"></p>
-<p>到这里完成的是<strong>管理器安装</strong>。这一步不会自动给课程页添加任何功能。</p>
-<h2>三、检查超星学习通小助手的安装页</h2>
-<p>原文用过以下两个脚本页面。它们属于第三方发布平台，打开链接时请先核对当前内容。</p>
-<p><a href="https://greasyfork.org/zh-CN/scripts/462748-%E5%87%8F%E8%B4%9F%E7%A4%BE%E5%8C%BA-%E8%B6%85%E6%98%9F%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%B0%8F%E5%8A%A9%E6%89%8B-%E5%AE%8C%E5%85%A8%E5%85%8D%E8%B4%B9-%E8%A7%86%E9%A2%91-%E7%AB%A0%E8%8A%82%E6%B5%8B%E8%AF%95-%E8%87%AA%E5%8A%A8%E6%8C%82%E6%9C%BA-%E9%98%B2%E6%B8%85%E8%BF%9B%E5%BA%A6-%E4%B8%8D%E5%8D%A0%E8%B5%84%E6%BA%90">Greasy Fork 上的旧版小助手页面</a></p>
-<p><a href="https://scriptcat.org/zh-CN/script-show-page/878">ScriptCat 上的原脚本页面</a></p>
-<p>::: warning 安装之前看清权限<br>
-这两个历史链接中的脚本内容、更新来源及第三方服务均未重新验证。检查作者、更新时间、匹配的网站和说明中涉及的外部服务。脚本可能读取课程内容、访问外部网站或代替你提交操作。来源不明、需要不相关权限或不符合课程规则时，请停止安装。<br>
-:::</p>
-<p><img src="https://www.iyutong.cn/images/xxt/yt9.webp" alt="早期 Greasy Fork 脚本介绍页"></p>
-<p>旧版页面点「安装此脚本」后，会转到脚本管理器的确认页。先检查脚本名称、版本、访问范围和代码来源。只有确认可信且使用方式符合课程要求时，才在管理器中确认安装。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt3.webp" alt="添加成功后打开的欢迎页"></p>
+<p>现在点 Edge 右上角「扩展」，找到刚安装的管理器，打开「管理面板」。第一次使用时，脚本列表通常是空的。接下来把小助手加进这张列表。</p>
+<h2>三、安装学习通小助手</h2>
+<p>下面两个页面是同一款小助手的不同发布入口。只选一个。页面已下架、作者或脚本名对不上时先停下，不要从陌生弹窗里下载安装包。</p>
+<p><a href="https://greasyfork.org/zh-CN/scripts/462748-%E5%87%8F%E8%B4%9F%E7%A4%BE%E5%8C%BA-%E8%B6%85%E6%98%9F%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%B0%8F%E5%8A%A9%E6%89%8B-%E5%AE%8C%E5%85%A8%E5%85%8D%E8%B4%B9-%E8%A7%86%E9%A2%91-%E7%AB%A0%E8%8A%82%E6%B5%8B%E8%AF%95-%E8%87%AA%E5%8A%A8%E6%8C%82%E6%9C%BA-%E9%98%B2%E6%B8%85%E8%BF%9B%E5%BA%A6-%E4%B8%8D%E5%8D%A0%E8%B5%84%E6%BA%90">在 Greasy Fork 查看小助手</a></p>
+<p><a href="https://scriptcat.org/zh-CN/script-show-page/878">在 ScriptCat 查看小助手</a></p>
+<p>打开介绍页，先看作者、更新时间、作用的网站和外部服务。确认来源可信且功能符合课程要求，再点「安装此脚本」。平台上的脚本和权限可能随更新而变化。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt9.webp" alt="脚本介绍页上的名称和安装入口"></p>
+<p>浏览器会切换到<strong>脚本管理器的确认页</strong>。在这里再检查一次名称、版本和访问范围。出现无关的网站权限或不明的自动提交功能时，请取消。确认没有问题后，在这个窗口里点「安装」。</p>
 <p><img src="https://www.iyutong.cn/images/xxt/yt8.webp" alt="脚本管理器列出的脚本信息和安装确认入口"></p>
-<p>当时安装成功后，按钮会变为「重新安装」。更直接的检查方法是打开管理面板，搜索脚本名，确认列表里只有一份。反复点击「重新安装」可能覆盖已有设置。</p>
-<p><img src="https://www.iyutong.cn/images/xxt/yt4.webp" alt="早期版本在安装后显示重新安装按钮"></p>
-<h2>四、对照旧版课程页和刷课设置</h2>
-<h3>1. 找到课程与章节</h3>
-<p>从学校提供的入口登录，打开自己的课程，进入「章节」或课程目录。课程列表和具体课时是两个页面，旧脚本面板只在匹配的页面上出现。</p>
+<p>切回管理面板，搜索「超星学习通小助手」。应当只找到一条记录，左侧开关处于开启状态。发布页已经显示「重新安装」时，先查这里，重复安装可能会覆盖设置。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt4.webp" alt="按钮变成「重新安装」后，回管理面板检查开关"></p>
+<h2>四、打开一个课时，检查面板</h2>
+<h3>1. 从课程目录进入视频页</h3>
+<p>通过学校提供的入口登录学习通，进入一门允许使用辅助工具的课程。点「章节」，选一个普通的视频课时。如果安装脚本前就打开了这个课时，先保存手头的内容，再按 <code>Ctrl + R</code> 刷新。</p>
 <p><img src="https://www.iyutong.cn/images/xxt/yt10.webp" alt="学习通课程目录中的章节列表"></p>
-<p>打开课时后，下面这张图里多出来的控制区来自脚本。原来的浏览器扩展图标和这里的脚本面板，分别代表管理器与脚本两个层次。</p>
-<p><img src="https://www.iyutong.cn/images/xxt/yt5.webp" alt="当时课程页上的脚本设置面板"></p>
-<h3>2. 怎样理解倍速和运行日志</h3>
-<p>旧面板中的「视频倍速」控制播放速度。「保存」只表示保存了面板配置。原文曾给过一个倍速上限，但没有足够依据保证某个倍数能保留进度。学习时按课程要求使用播放器提供的选项。</p>
-<p>「运行日志」是脚本自己记录的消息。即使它显示某个任务已经结束，也要回到学习通原页面刷新，核对章节标识和学习记录。不要根据日志反复提交同一份测验。</p>
+<p>在视频旁边找下图这样的设置面板。只在课程列表里看不到它时，先点进具体课时再判断。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt5.webp" alt="课时页面里的小助手设置面板"></p>
+<h3>2. 试一次关闭和开启</h3>
+<ol>
+<li>保持课时页面打开，回管理面板，<strong>只关闭小助手这一项</strong>。</li>
+<li>刷新课时页面。刚才多出来的面板应该消失，学习通自己的播放器还在。</li>
+<li>再开启同一项，回课时页刷新。如果面板跟着开关出现，就找对了脚本。保留你需要的辅助选项，关闭自动跳转和自动提交。</li>
+</ol>
+<h3>3. 去哪里看学习进度</h3>
+<p>按课程要求播放视频，需要调整速度时使用课程播放器允许的选项。学完这一节，回到「章节」，刷新后看这一节旁边的平台标记。点脚本面板里的「保存」只会保存设置。</p>
+<p>下图是小助手自己的运行日志。看到「完成」后，如果章节标记没有更新，先用关闭脚本后的页面再核对一次，避免重复提交。</p>
 <p><img src="https://www.iyutong.cn/images/xxt/yt6.webp" alt="旧版小助手的运行日志和状态消息"></p>
-<h3>3. 题库 Token 是什么</h3>
-<p>Token 是外部服务用来识别访问者的凭据。旧版自动答题功能依赖第三方题库，当时的截图记录了通过「一之哥哥」公众号获取 Token、再把它填进面板的过程。这里的凭据和学校登录密码用途不同。</p>
-<p>::: details 旧版题库服务和输入框截图<br>
-<img src="https://www.iyutong.cn/images/xxt/yt1.webp" alt="当年在微信中搜索服务账号的页面"></p>
+<p>::: details 弹出题库 Token 输入框，该填什么？<br>
+检查脚本面板用不到 Token。它是外部题库的访问凭据。把输入框留空，关掉相关功能即可。不要在这里填写学校账号、密码或浏览器 Cookie，也不要把题目或凭据发给第三方。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt11.webp" alt="题库 Token 输入位置，查看课时无需填写"><br>
+:::</p>
+<h2>五、看不到面板，或者想恢复原来的课程页</h2>
+<table>
+<thead>
+<tr>
+<th>遇到什么</th>
+<th>怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点击安装后没有确认页</td>
+<td>回 Edge 的「管理扩展」，检查管理器已启用，并确认当前使用的是刚才安装扩展的浏览器个人资料。</td>
+</tr>
+<tr>
+<td>列表里有脚本，课时里没有面板</td>
+<td>在具体课时页点管理器图标，看是否列出这份脚本。检查课程网址是否在脚本声明的范围内。网站改版时先停用，等作者适配。</td>
+</tr>
+<tr>
+<td>出现两套面板</td>
+<td>检查是否同时装了油猴和脚本猫，或者有两份相似脚本。关闭重复的一份再刷新。</td>
+</tr>
+<tr>
+<td>页面卡住、自己跳转</td>
+<td>先关闭小助手并刷新。恢复正常后，用学习通原页面继续学习。</td>
+</tr>
+</tbody>
+</table>
+<p>要彻底移除，进入「管理面板」，找到小助手，点这一行的删除按钮并确认。刷新课时页，确认面板消失。其他脚本还要用的话，保留管理器即可。</p>
+<p>如果关掉脚本后学习记录仍然不对，记下课程名、章节、发生时间和平台提示，把隐私信息遮挡好，再联系任课老师或平台支持。</p>
+<p>::: details 旧版小助手的题库服务和编辑器截图<br>
+这些截图用于核对旧版面板。图中的题库服务通过公众号提供 Token，历史服务的可用性未重新核实。普通课时无需提供这类凭据。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt1.webp" alt="当年在微信中搜索服务账号的页面"></p>
 <p><img src="https://www.iyutong.cn/images/xxt/yt13.webp" alt="旧文中的公众号资料页"></p>
 <p><img src="https://www.iyutong.cn/images/xxt/yt12.webp" alt="第三方返回的 Token，具体内容已遮挡"></p>
-<p><img src="https://www.iyutong.cn/images/xxt/yt11.webp" alt="旧版题库 Token 所在的设置区域"><br>
+<p>旧版管理器里可以从「编辑」看到脚本的参数说明。不同版本行号会变，只想核对设置时看完关闭即可。</p>
+<p><img src="https://www.iyutong.cn/images/xxt/yt14.webp" alt="旧版脚本编辑器中的参数说明区域"><br>
 :::</p>
-<p>题目、课程信息或凭据可能被发送到校外服务。不要把课程账号、密码、浏览器 Cookie 或 Token 发给他人。旧文中关于自动答题正确率、不会清进度等承诺无法验证，不能用来判断账户安全。</p>
-<h2>五、页面异常时怎样恢复</h2>
-<ol>
-<li><strong>管理器里找不到脚本</strong>。先确认使用的是安装时的 Edge 个人资料，再检查扩展是否启用，打开对应管理器的面板。</li>
-<li><strong>装过脚本却看不到控制区</strong>。检查当前是否为课时页面、网站是否在许可范围内。网站改版或脚本停止维护也会让旧界面消失，不要为了显示面板扩大无关网站的权限。</li>
-<li><strong>页面重复、卡住或出现意外操作</strong>。先关闭该脚本并刷新。恢复正常后，保留平台原页面继续学习。要彻底移除，在管理面板中删除这份脚本。只移除脚本不影响其他用途的扩展。</li>
-<li><strong>想看旧版自定义设置</strong>。当年从扩展图标选择脚本后，点「编辑」可以看到代码和参数说明。原文提到的行号只对应旧版。仅查看时关闭编辑器即可，避免保存来历不明的改动。</li>
-</ol>
-<p><img src="https://www.iyutong.cn/images/xxt/yt14.webp" alt="旧版脚本编辑器中的参数说明区域"></p>
-<p>如果关掉脚本后学习记录仍然不对，记下课程名、章节、发生时间和平台提示，把隐私信息遮挡好，再联系任课老师或平台支持。</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/4fc161a6/" target="_blank">https://www.iyutong.cn/posts/4fc161a6/</a> 查看原文。</p>]]></content>
         <author>
             <name>梔锿-iyutong-雨桐</name>
@@ -1706,35 +713,27 @@ Write-Output &quot;有改动的文件数：$matched&quot;
         <id>https://www.iyutong.cn/posts/7b9ea450</id>
         <link href="https://www.iyutong.cn/posts/7b9ea450/"/>
         <updated>2024-10-22T14:49:59.000Z</updated>
-        <summary type="html"><![CDATA[对照 Windows 版 DaVinci Resolve Studio 19.0.2 的截图，逐步完成组件安装、授权确认和首次设置，了解旧补丁的版本限制与风险。]]></summary>
-        <content type="html"><![CDATA[<p>第一次安装达芬奇，进度条跑完又弹出一个安装窗口，是不是装了两遍？看一下窗口标题就知道了。外层程序负责准备运行组件，随后出现的 Setup 向导才会让你选达芬奇的安装目录。下面按出现顺序对照每一个窗口。</p>
+        <summary type="html"><![CDATA[在 Windows 上安装并激活 DaVinci Resolve Studio，选好项目分辨率、素材位置和快捷键，再用一段自己的视频练习剪辑、保存和重新打开项目。]]></summary>
+        <content type="html"><![CDATA[<p>准备一段自己拍的短视频，先复制到电脑上的「视频」文件夹里。装好达芬奇后，我们会把它拖到时间线上，剪掉开头几秒，再保存项目。下次打开电脑，就能接着剪。</p>
 <!-- more -->
-<h2>一、先选对版本</h2>
-<p>DaVinci Resolve（达芬奇）可以剪辑视频、调色和处理声音。下载时会看到两个相似的名字。</p>
+<p>手里有旧工具，窗口提示 <code>Can not find the file</code>，或者不确定 <code>Backup</code> 有没有备份项目？可以直接看<a href="#%E4%B8%83%E3%80%81%E6%97%A7%E7%89%88%E4%B8%8B%E8%BD%BD%E5%92%8C%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95">旧版界面和处理步骤</a>。</p>
+<h2>一、下载时选哪个版本</h2>
+<p>打开 <a href="https://www.blackmagicdesign.com/cn/support">Blackmagic Design 支持中心</a>，在下载列表里找 DaVinci Resolve。先看产品名末尾有没有 <code>Studio</code>。</p>
 <ul>
 <li><strong>DaVinci Resolve</strong> 是免费版。想先练习导入素材、剪片和调色，可以从它开始。</li>
 <li><strong>DaVinci Resolve Studio</strong> 是专业版，包含更多特效和降噪等功能。准备安装前确认自己拥有适用的 Studio 许可。两版差异可查<a href="https://www.blackmagicdesign.com/cn/products/davinciresolve">产品对照</a>。</li>
 </ul>
-<p>原文官网入口为 <a href="http://www.blackmagicdesign.com/cn/products/davinciresolve/studio">DaVinci Resolve Studio</a>。下载前请在 <a href="https://www.blackmagicdesign.com/cn/support">Blackmagic Design 支持中心</a> 核对版本、系统要求和授权方式。</p>
-<p>::: info 截图对应哪个版本<br>
-这是 2024 年 Windows 上的安装记录。原文曾把版本写成 19.2，安装文件和组件清单实际显示 <strong>19.0.2</strong>。下面以截图为准。新版本的选项可能不同，已有项目的读者请先备份项目库和素材，再考虑升级。<br>
-:::</p>
-<h2>二、文件准备与下载</h2>
+<p>如果这台电脑已经有在剪的项目，升级前先备份项目库和原始素材。下面用 <strong>Windows 版 Studio 19.0.2</strong> 演示。装其他版本时，按窗口名称找对应步骤即可。</p>
+<h2>二、下载 Windows 安装包</h2>
 <h3>1. DaVinci Resolve Studio</h3>
-<p>从支持中心选择所需版本，确认产品名带有 <code>Studio</code>，系统选择 Windows。记下浏览器把压缩包保存到了哪个文件夹。</p>
-<p>原安装包的 <a href="https://www.123865.com/s/M6izVv-J5Hfh">123 网盘入口</a>，提取码 <code>1314</code>。</p>
-<p>这是旧版网盘备份，文件未重新校验。优先使用厂商提供的安装包。提取码只用于打开网盘分享，不能激活 Studio。</p>
-<h3>2. 达芬奇激活工具</h3>
-<p>原文中的「达芬奇激活工具」是配合当时版本使用的第三方补丁。持有 Studio 许可时，直接按照启动时的授权提示操作即可。</p>
-<p><a href="https://iyutong1314.lanzoub.com/ieV0S2olzd7i">本地下载</a>{.download}<br>
-<a href="https://www.123865.com/s/M6izVv-I5Hfh">123网盘下载</a>{.download}</p>
-<p>123 网盘提取码为 <code>1314</code>。</p>
-<p>::: warning 旧补丁的适用范围<br>
-两个链接均为原文留存，未复核当前文件。补丁会改写程序文件，版本不匹配可能导致启动失败、更新异常或安全风险。不要为运行未知程序关闭安全防护，也不要向第三方工具提供授权码。<br>
-:::</p>
-<h2>三、达芬奇本体安装</h2>
+<ol>
+<li>在<a href="https://www.blackmagicdesign.com/cn/support">支持中心</a>找到要装的版本。持有专业版许可的读者选 <a href="https://www.blackmagicdesign.com/cn/products/davinciresolve/studio">DaVinci Resolve Studio</a>，练习剪辑用免费版也能跟着做。</li>
+<li>选与电脑匹配的 Windows 下载项，按页面提示完成下载。</li>
+<li>按 <code>Ctrl + J</code> 查看浏览器下载列表，点「在文件夹中显示」。先确认文件名里的版本和你刚才选的一致。</li>
+</ol>
+<h2>三、解压并完成安装</h2>
 <h3>1. 解压到文件夹</h3>
-<p>在资源管理器找到<a href="#1-DaVinci-Resolve-Studio">安装包</a>，右键选择「全部解压」。打开解压后的目录，核对版本和文件来源。旧图中可执行文件名是 <code>Install Resolve 19.0.2.exe</code>。</p>
+<p>右键点<a href="#1-DaVinci-Resolve-Studio">下载好的安装包</a>，选「全部解压」。打开解压后的文件夹，找到安装程序。图中是 <code>Install Resolve 19.0.2.exe</code>。</p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt26.webp" alt="解压后的安装文件和随附说明"></p>
 <p>双击安装程序。<code>Extracting</code> 表示正在展开安装所需的文件。等到下面的组件清单出现，不用再双击一次。</p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt27.webp" alt="Extracting 窗口显示解压进度"></p>
@@ -1760,22 +759,35 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 <p><img src="https://www.iyutong.cn/images/dfq/yt16.webp" alt="出现 Finish 表示主程序安装完成"></p>
 <p>如果弹出下面的重启提示，先保存其他软件里未完成的工作，再按提示重新启动电脑。</p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt14.webp" alt="组件安装结束后的系统重启提示"></p>
-<h2>四、Studio 授权与旧版破解记录</h2>
-<p>从开始菜单打开 DaVinci Resolve。出现授权页时，先核对自己安装的是哪个版本。有 Studio 激活码的用户按窗口提示填写，使用许可加密狗的用户按厂商要求连接对应的 USB 设备。组织提供的许可请按管理员的方式登录。授权选项以<a href="https://www.blackmagicdesign.com/cn/support">支持中心对应版本的说明</a>为准。</p>
-<p>如果你只想使用免费功能，却一直被要求输入 Studio 激活码，先回到下载页核对产品名。选错版本时请改用免费版安装包。</p>
-<p>::: details 当年第三方补丁的界面和路径报错<br>
-原文用第三方工具处理了安装目录中的文件。旧截图里出现的 <code>Patch</code> 按钮属于补丁工具。它显示处理完成，无法说明账号或设备拥有有效许可。</p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt13.webp" alt="旧文中的第三方工具文件夹"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt12.webp" alt="旧版补丁工具界面和版本说明"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt11.webp" alt="补丁工具当时显示的处理日志"></p>
-<p>原图中的 <code>Can not find the file</code> 表示工具没有在预期位置找到文件。自定义目录和版本差异都可能造成这种现象。遇到这类提示，请停止修改，先核对安装来源和版本。</p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt33.webp" alt="旧工具查找文件失败时的提示"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt32.webp" alt="旧图中的文件选择窗口"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt31.webp" alt="旧版程序目录中的监视工具"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt29.webp" alt="旧版目录中显示的程序组件"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt28.webp" alt="旧版主程序所在的目录"></p>
-<p><img src="https://www.iyutong.cn/images/dfq/yt30.webp" alt="旧工具显示的完成消息"><br>
-:::</p>
+<h2>四、首次启动时激活 Studio</h2>
+<p>从 Windows 开始菜单打开 DaVinci Resolve。看到授权窗口后，根据自己拿到的许可选择操作。如果先出现欢迎页，可以先按下一节走完快速设置。</p>
+<table>
+<thead>
+<tr>
+<th>你手里有</th>
+<th>怎么操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Studio 激活码</td>
+<td>在授权窗口输入购买时收到的完整激活码，检查分组和字符，按提示确认。</td>
+</tr>
+<tr>
+<td>USB 许可加密狗</td>
+<td>把对应的加密狗插到电脑上，再启动程序。</td>
+</tr>
+<tr>
+<td>学校或公司提供的许可</td>
+<td>按管理员提供的方式连接和登录。</td>
+</tr>
+<tr>
+<td>只想使用免费版</td>
+<td>返回下载页，确认选了不带 <code>Studio</code> 的 DaVinci Resolve。免费版不需要 Studio 激活码。</td>
+</tr>
+</tbody>
+</table>
+<p>如果激活失败，先核对安装版本、许可类型和提示原文，再到<a href="https://www.blackmagicdesign.com/cn/support">支持中心</a>查对应版本的说明。联系支持时请遮住激活码。</p>
 <h2>五、第一次启动怎样设置</h2>
 <h3>1. 语言和系统检查</h3>
 <p>欢迎页右上角可以选择语言。读完版本介绍后继续，选「快速设置」。向导会检查系统和图形硬件。如果某项报告不兼容，先记下具体提示，按对应版本的系统要求核对设备和驱动。</p>
@@ -1790,13 +802,66 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 <p><strong>键盘布局</strong>决定常用操作对应哪些快捷键。第一次学可以保留 DaVinci Resolve 默认布局，方便跟着教程操作。从其他软件转过来的读者也可以选熟悉的预设。</p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt5.webp" alt="选择剪辑软件的快捷键预设"></p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt4.webp" alt="设置完成后点击开始"></p>
-<h3>3. 确认可以正常工作</h3>
-<p>进入软件后，新建一个练习项目，导入一段自己的短视频，拖到时间线上，播放几秒再保存。关闭项目后重新打开，检查素材能否找到、画面能否播放。</p>
+<h2>六、剪掉视频开头，再重新打开项目</h2>
 <p><img src="https://www.iyutong.cn/images/dfq/yt3.webp" alt="DaVinci Resolve Studio 19 启动画面"></p>
-<p>::: details 出现「优化达芬奇神经引擎」怎么办<br>
-旧截图中，程序进入编辑界面后提示针对 NVIDIA 显卡做优化。如果你也看到这个窗口，可以按需要选择优化或跳过。选择优化后，等进度结束再操作。没有出现此提示也可以正常检查项目。</p>
+<ol>
+<li>在项目管理器点「新建项目」（New Project），输入「第一段短片」，点「创建」。</li>
+<li>点底部的「剪辑」（Edit）页面。用默认快捷键 <code>Ctrl + I</code> 导入开头准备的短视频。看到左上方媒体池里的缩略图后，把它拖到下方空白时间线上。</li>
+<li>如果弹窗询问是否匹配素材帧率，这次只用一段素材，可以选「更改」。按空格播放，听到声音、看到画面后，再按一次空格暂停。</li>
+<li>把鼠标移到时间线上<strong>片段最左边的边缘</strong>。等指针变成修剪图标，按住左键向右拖一小段再松手。把播放头放到片段现在的起点，按空格看一遍。开头多余的画面应该已经剪掉了。</li>
+<li>如果片段前面留了一段空白，把片段拖回时间线开头。剪多了可以按 <code>Ctrl + Z</code> 撤销，再少拖一点。</li>
+<li>按 <code>Ctrl + S</code> 保存，退出达芬奇。重新打开「第一段短片」，从头播放，确认刚才的剪辑还在。</li>
+</ol>
+<p><strong>保留原视频的位置。</strong> 项目保存了剪辑操作，播放时还要读取原素材。如果下次打开看见红色的「媒体离线」，先把原文件放回导入时的目录，检查文件名有没有改过。</p>
+<p>::: details 启动时出现「优化达芬奇神经引擎」怎么办<br>
+如果看到下面的窗口，可以按需要选择优化或跳过。选择优化后等进度结束再继续。没有这个提示就直接新建项目。</p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt2.webp" alt="神经引擎优化提示及可选操作"></p>
 <p><img src="https://www.iyutong.cn/images/dfq/yt1.webp" alt="优化过程中显示的任务进度"><br>
+:::</p>
+<h2>七、旧版下载和运行记录</h2>
+<h3>达芬奇激活工具窗口对照 {#2-达芬奇激活工具}</h3>
+<p>旧文有一处把主程序写成了 <code>19.2</code>。安装程序文件名和组件列表都显示 <code>19.0.2</code>，工具界面另有一行 <code>19.0.2.7</code>。先展开「核对旧工具」看这几个数字分别指什么。已经弹出英文报错的读者可以直接展开「处理报错」。</p>
+<p>::: details 下载入口 · Windows 版 Studio 19.0.2 与第三方激活工具<br>
+<strong>达芬奇安装包</strong></p>
+<p>原安装包的 <a href="https://www.123865.com/s/M6izVv-J5Hfh">123 网盘入口</a>，提取码 <code>1314</code>。</p>
+<p><strong>第三方激活工具</strong></p>
+<p><a href="https://iyutong1314.lanzoub.com/ieV0S2olzd7i">激活工具本地备份</a>{.download}<br>
+<a href="https://www.123865.com/s/M6izVv-I5Hfh">激活工具 123 网盘备份</a>{.download}</p>
+<p>123 网盘提取码为 <code>1314</code>，只用于打开网盘分享。Studio 授权窗口需要的是购买时收到的激活码。</p>
+<p>两个链接均为原文留存，未复核当前文件。补丁会改写程序文件，版本不匹配可能导致启动失败、更新异常或安全风险。不要为运行未知程序关闭安全防护，也不要向第三方工具提供授权码。<br>
+:::</p>
+<p>::: details 核对旧工具 · 版本号、Backup 选项和完成提示分别怎么看<br>
+<strong>1. 先认窗口。</strong> 下图是旧工具所在的文件夹。窗口上方有 <code>Patch Info</code>、下方有 <code>Release Info</code> 的是第三方工具。要核对达芬奇本身装了哪个版本，请打开达芬奇，在「DaVinci Resolve」菜单里找「关于 DaVinci Resolve」。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt13.webp" alt="旧文中的第三方工具文件夹"></p>
+<p><strong>2. 记下产品名和工具版本。</strong> 上方的 <code>Application</code> 一行写着 DaVinci Resolve Studio 19，表示产品系列。下方的 <code>Patch Version</code> 写着 <code>19.0.2.7</code>，这是工具自己的版本。遇到启动问题，请把这两个值和上一步在「关于」中查到的主程序版本分开记录。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt12.webp" alt="旧版补丁工具界面和版本说明"></p>
+<p><strong>3. 确认你要找的是哪种备份。</strong> 左下角 <code>Backup</code> 上有勾，只能说明当时选中了这个选项。要备份刚才剪的「第一段短片」，先到达芬奇里导出 <code>.drp</code>，操作见下方「备份项目」。不要因为这里打了勾就删掉素材或项目库。</p>
+<p><strong>4. 保存屏幕上的结果。</strong> 如果中间区域显示的是运行日志，滚动到末尾，截下最后几行。下面这张图里的 <code>File Export : OK</code> 和 <code>PATCHING DONE</code> 都是工具的提示。图中没有项目名，也没有导出的 <code>.drp</code> 路径。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt11.webp" alt="补丁工具当时显示的处理日志"></p>
+<p>窗口仍打开且任务已经结束时，点右下角 <code>Exit</code> 退出。重新从开始菜单打开 DaVinci Resolve。如果出现 Studio 授权窗口，按<a href="#%E5%9B%9B%E3%80%81%E9%A6%96%E6%AC%A1%E5%90%AF%E5%8A%A8%E6%97%B6%E6%BF%80%E6%B4%BB-Studio">第四节</a>核对你持有的许可。<br>
+:::</p>
+<p>::: details 处理报错 · Can not find the file 时怎样分清程序和素材<br>
+<strong>1. 先看报错窗口的标题。</strong> 图里问的是 <code>Can not find the file. Search the file?</code>，标题栏末尾是 <code>.exe</code>。这里找不到的是程序文件。如果你在剪辑时间线上看到红色「媒体离线」，要检查的是原视频，直接看<a href="#%E5%85%AD%E3%80%81%E5%89%AA%E6%8E%89%E8%A7%86%E9%A2%91%E5%BC%80%E5%A4%B4%EF%BC%8C%E5%86%8D%E9%87%8D%E6%96%B0%E6%89%93%E5%BC%80%E9%A1%B9%E7%9B%AE">剪辑练习最后一步</a>。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt33.webp" alt="旧工具查找文件失败时的提示"></p>
+<p><strong>2. 退出文件选择。</strong> 在上面的提示框点「否」。如果已经进入下图的「打开」窗口，点右下角的「取消」。这两张截图分别出现了 <code>.exe</code> 和 <code>.dll</code>，对应不同的文件。不要把名称相似的文件互相替换。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt32.webp" alt="旧图中的文件选择窗口"></p>
+<p><strong>3. 先验证达芬奇能否独立启动。</strong> 关闭旧工具，按 <code>Win</code> 搜索 <code>DaVinci Resolve</code>，直接从开始菜单打开。能进入项目管理器，就先备份项目。若 Windows 也提示找不到程序，进入「设置 → 应用 → 已安装的应用」，核对是否装有 DaVinci Resolve，记下版本和系统报错。</p>
+<p>下面三张旧图用来区分同一文件夹里的不同程序。文件夹里能看到多个应用和组件，核对时可以在资源管理器里右键点文件，选择「属性 → 详细信息」，查看产品名称与文件版本。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt31.webp" alt="旧版程序目录中的监视工具"></p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt29.webp" alt="旧版目录中显示的程序组件"></p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt28.webp" alt="旧版主程序所在的目录"></p>
+<p><strong>4. 核对最后一条提示来自哪里。</strong> 下图的 <code>PATCHING DONE</code> 只出现在旧工具里。达芬奇仍打不开时，先保留项目库和素材，带上系统提示和版本信息向 <a href="https://www.blackmagicdesign.com/cn/support">Blackmagic Design 支持中心</a>查询恢复方法。</p>
+<p><img src="https://www.iyutong.cn/images/dfq/yt30.webp" alt="旧工具显示的完成消息"><br>
+:::</p>
+<p>::: details 备份项目 · 导出一份能重新打开的 .drp<br>
+如果达芬奇能打开项目，先实际导出一份，再处理安装问题。</p>
+<ol>
+<li>打开「第一段短片」，按 <code>Ctrl + S</code>。点「文件 → 导出项目」（Export Project）。</li>
+<li>选一个独立的备份文件夹，文件名填「第一段短片-备份」，点「保存」。打开这个文件夹，确认出现了 <code>第一段短片-备份.drp</code>。</li>
+<li>回到项目管理器，把这个 <code>.drp</code> 文件拖进项目管理器窗口。如果提示重名，给导入的项目取名「第一段短片-恢复测试」，保留原项目。</li>
+<li>双击导入的项目，打开时间线，检查开头的剪切点，按空格播放几秒。若提示媒体离线，先检查原素材是否仍在原来的路径。</li>
+</ol>
+<p><code>.drp</code> 保存项目数据，原始视频和音频要另外备份。需要一起搬走素材时，参考 <a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf#page=77">DaVinci Resolve 19 手册中的项目导出与归档</a>。<br>
 :::</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/7b9ea450/" target="_blank">https://www.iyutong.cn/posts/7b9ea450/</a> 查看原文。</p>]]></content>
         <author>
@@ -1811,12 +876,19 @@ Write-Output &quot;有改动的文件数：$matched&quot;
         <id>https://www.iyutong.cn/posts/d4a94f0f</id>
         <link href="https://www.iyutong.cn/posts/d4a94f0f/"/>
         <updated>2024-09-29T13:01:36.000Z</updated>
-        <summary type="html"><![CDATA[在 Windows 上用 Office Tool Plus 选择产品、位数、应用和语言包，在 Word 中核对授权状态。附旧版 HEU KMS Activator 记录与风险说明。]]></summary>
-        <content type="html"><![CDATA[<p>只想装 Word、Excel 和 PowerPoint，打开安装工具却先看到「部署」「体系结构」「产品」几个选项，该怎么填？下面按我当时的 Windows 界面走一遍。先看自己有哪个版本的使用权，再选要装的应用，最后到 Word 里检查结果。</p>
+        <summary type="html"><![CDATA[在 Windows 上安装 Word、Excel 和 PowerPoint。可以直接从微软账号安装，也可以用 Office Tool Plus 选应用、位数和语言，再到 Word 检查激活状态。]]></summary>
+        <content type="html"><![CDATA[<p>想在电脑上写文档、做表格、放幻灯片？先看一下开始菜单里有没有 Word。<strong>已经能打开 Word</strong>，就直接去<a href="#%E5%9B%9B%E3%80%81%E5%9C%A8-Word-%E9%87%8C%E6%A3%80%E6%9F%A5%E6%BF%80%E6%B4%BB%E7%8A%B6%E6%80%81">检查激活状态</a>。还没安装的话，先看看自己能用哪种安装方式。</p>
 <!-- more -->
-<h2>一、弄清楚手里的 Office 版本</h2>
-<p><strong>部署</strong>就是把选好的 Office 下载并安装到电脑上。<strong>激活</strong>是 Office 核对你能否使用这个版本。下载进度到 100% 只能说明文件下好了，后面还要等安装结束并检查授权。</p>
-<p>先从 <a href="https://www.microsoftstore.com.cn/software/office">Office 官方网站</a> 或购买记录确认产品名称。学校、单位统一提供的软件，请查看管理员给的安装说明。</p>
+<p>HEU 的结果窗口写着「已永久激活」，Word 却说「未经许可」？直接看文末的<a href="#%E4%B8%83%E3%80%81%E6%97%A7%E7%89%88%E4%B8%8B%E8%BD%BD%E5%92%8C%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95">旧版窗口对照和处理步骤</a>。</p>
+<h2>一、用微软账号直接安装</h2>
+<p>准备好购买 Office 时使用的邮箱，或者学校、公司分配的账号。先保存手头的文档，关闭已打开的 Office 程序。</p>
+<ol>
+<li>打开 <a href="https://m365.cloud.microsoft/apps">Microsoft 365 应用页</a>，用上面的账号登录。</li>
+<li>点「安装应用」，选择 Microsoft 365 应用。不同账号看到的选项可能不同，具体可以对照<a href="https://support.microsoft.com/zh-cn/office/4414eaaf-0478-48be-9c42-23adc4716658">微软的安装说明</a>。</li>
+<li>在浏览器下载列表里打开安装程序。确认来源后允许安装，等到「一切已就绪」再关闭窗口。</li>
+<li>打开开始菜单，搜索 <code>Word</code>。找到了就<a href="#%E5%9B%9B%E3%80%81%E5%9C%A8-Word-%E9%87%8C%E6%A3%80%E6%9F%A5%E6%BF%80%E6%B4%BB%E7%8A%B6%E6%80%81">去登录激活</a>，不用再装一次。</li>
+</ol>
+<p><strong>页面上没有安装按钮？</strong> 先对照<a href="https://www.microsoftstore.com.cn/software/office">微软商店里的版本名称</a>、购买记录或组织提供的说明，查清账号能用哪个版本。</p>
 <table>
 <thead>
 <tr>
@@ -1839,33 +911,28 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 </tr>
 </tbody>
 </table>
-<p>如果账号页面已经提供适用的「安装」按钮，也可以直接使用。下面的 Office Tool Plus 适合需要单独选择应用和语言的情况。</p>
-<h2>二、文件准备与下载</h2>
+<h2>二、只想装指定应用时，准备 Office Tool Plus</h2>
+<p>如果你需要自己选应用和语言，可以走下面这条路。例子里我们要装简体中文版的 Word、Excel 和 PowerPoint。先确认你的产品包含这三个应用，并允许单独选择。</p>
 <h3>1. Office Tool Plus</h3>
-<p>Office Tool Plus 把 Office 部署工具（ODT）的配置做成了图形界面。你选产品、语言和应用，它负责按这些选项部署。准备时先保存正在编辑的文档，关掉 Word、Excel 和 PowerPoint。</p>
+<p><a href="https://otp.landian.vip/zh-cn/download.html">从 Office Tool Plus 官网下载</a>{.download}<br>
+<a href="https://github.com/YerongAI/Office-Tool/releases">从 GitHub 下载</a>{.download}</p>
 <p><img src="https://www.iyutong.cn/images/office/yt25.webp" alt="Office Tool Plus 的项目页面"></p>
-<p><a href="https://iyutong1314.lanzoub.com/iFSGM2olzftc">本地下载</a>{.download}<br>
-<a href="https://otp.landian.vip/zh-cn/download.html">官网下载</a>{.download}<br>
-<a href="https://github.com/YerongAI/Office-Tool/releases">GitHub 下载</a>{.download}</p>
-<p>这里的官网和 GitHub 指 Office Tool Plus 项目。「本地下载」为旧文的网盘备份，文件没有重新校验。请核对下载来源与发布者，遇到安全软件拦截时保留防护，不要强行放行。</p>
-<h3>2. HEU KMS Activator</h3>
-<p>原文还记录了这款第三方激活工具。KMS 是密钥管理服务的缩写，微软把它用于组织的批量授权。个人订阅或零售版 Office 通常由对应账号激活，安装 Office Tool Plus 也不需要预先运行激活工具。</p>
-<p><img src="https://www.iyutong.cn/images/office/yt26.webp" alt="旧文引用的 HEU KMS Activator 项目页面"></p>
-<p><a href="https://iyutong1314.lanzoub.com/ilD2J2olzdkb">本地下载</a>{.download}<br>
-<a href="https://github.com/zbezj/HEU_KMS_Activator/releases">官方下载</a>{.download}</p>
-<p>::: warning 旧版工具的风险<br>
-此处「官方下载」指第三方工具的发布页，和微软官方授权渠道无关。两个历史入口均未复核。原截图涉及更改许可、自动续期和其他系统设置，可能影响现有 Office 或 Windows 激活。遇到授权错误，请先核对产品版本和账号。<br>
-:::</p>
-<h2>三、Office 安装</h2>
-<h3>1. 打开部署页</h3>
+<p>打开其中一个下载页，选择适合自己电脑的安装包。如果页面提供自带运行库的版本，而你不确定电脑有没有装好所需的运行库，可以选自带运行库的包。</p>
+<h2>三、在部署页选好应用和语言</h2>
+<h3>1. 解压并打开部署页</h3>
 <p>找到<a href="#1-Office-Tool-Plus">Office Tool Plus 下载包</a>，右键选择「全部解压」。打开解压后的文件夹，保留其中的配套文件，双击 <code>Office Tool Plus.exe</code>。</p>
 <p><img src="https://www.iyutong.cn/images/office/yt27.webp" alt="解压后的 Office Tool Plus 程序和配套文件"></p>
 <p>阅读许可条款，接受后继续。在主页点「安装 Office」，进入「部署」页面。窗口布局有变化时，可直接找左侧的「部署」。</p>
 <p><img src="https://www.iyutong.cn/images/office/yt28.webp" alt="Office Tool Plus 首次启动时的许可条款"></p>
 <p><img src="https://www.iyutong.cn/images/office/yt32.webp" alt="从首页进入 Office 安装配置"></p>
 <h3>2. 选择安装模式与位数</h3>
-<p>在「部署模式」里选「安装」。<strong>体系结构</strong>指 Office 是 32 位还是 64 位。原图用了 64 位，照填前先检查现有环境。如果电脑已经装有 Office，可在 Word 的「文件 → 帐户 → 关于 Word」查看原来的位数。依赖旧插件时也要核对插件支持的位数。</p>
-<p>「下载后再部署」会先备齐安装文件，再启动安装。有这个选项时，可以用它把网络下载和本机安装两个阶段分开，方便定位出错的位置。</p>
+<p>把「部署模式」设为「安装」。如果能勾选「下载后再部署」，勾上它，程序会先下载文件，再启动安装。</p>
+<p>在「体系结构」处按电脑情况选位数。</p>
+<ul>
+<li><strong>新装的 64 位 Windows，且没有旧插件要求</strong>，可以像图中一样选 64 位。</li>
+<li><strong>已经装有 Office、Visio 或 Project</strong>，先核对已有程序的位数，保持一致。在 Word 中可以打开「文件 → 帐户 → 关于 Word」查看。</li>
+<li><strong>依赖单位提供的插件</strong>，先问清插件支持的 Office 位数。</li>
+</ul>
 <p><img src="https://www.iyutong.cn/images/office/yt33.webp" alt="部署页面中的安装模式、体系结构和下载选项"></p>
 <h3>3. 添加产品，留下要用的应用</h3>
 <p>向下找到「添加产品」，在弹窗中选择与许可一致的产品，点「确定」。先看清产品全名，尤其是年份和版本。列表里能选到某个版本，不代表账号已经拥有它。</p>
@@ -1876,34 +943,57 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 <p>点「添加语言」，选择自己的界面语言，例如「简体中文」，点「确定」。回到部署页确认语言已经出现在列表中。语言影响菜单和界面文字，和键盘输入法是两项设置。</p>
 <p><img src="https://www.iyutong.cn/images/office/yt35.webp" alt="在语言列表中选择需要的语言包"></p>
 <p><img src="https://www.iyutong.cn/images/office/yt36.webp" alt="返回部署页检查已添加的语言和应用"></p>
-<p>滚回顶部点「开始部署」。确认窗口相当于最后一张清单，逐项查看产品、位数、应用和语言。如果出现计划外的卸载或替换操作，先取消，核实已有 Office 和插件是否还要保留。</p>
+<p>现在把你的配置和下面这张表对一遍。确认后滚到顶部，点「开始部署」。</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>这次练习怎么填</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品</td>
+<td>选购买或单位分配的完整名称，年份也要一致</td>
+</tr>
+<tr>
+<td>应用程序</td>
+<td>开启 Word、Excel、PowerPoint，按需保留其他应用</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>简体中文</td>
+</tr>
+<tr>
+<td>模式</td>
+<td>安装</td>
+</tr>
+</tbody>
+</table>
+<p>弹出「准备好部署 Office 了吗？」时，从上往下看产品、应用程序和语言。图里选的是「Office 家庭和学生版 2021」，产品 ID 是 <code>HomeStudent2021Retail</code>。先把自己窗口里的产品名称记下来，稍后用它核对 Word 显示的版本。如果要卸载你还在用的 Office、Visio 或 Project，先点「否」，回去检查产品和位数。</p>
 <p><img src="https://www.iyutong.cn/images/office/yt37.webp" alt="开始部署前的配置确认窗口"></p>
 <h3>5. 观察下载与安装进度</h3>
-<p>确认配置后开始下载。若询问是否校验安装文件，选择校验可以提前发现部分文件错误。校验失败时先检查网络和剩余空间，再重新下载有问题的文件。</p>
+<p>确认配置无误，点「是」开始下载。如果又弹出「是否需要校验 Office 安装文件以检查潜在的错误？」，点「是」。校验失败时先检查网络和剩余空间，再重新下载有问题的文件。</p>
 <p><img src="https://www.iyutong.cn/images/office/yt38.webp" alt="Office Tool Plus 显示安装资源下载进度"></p>
 <p>下载结束会出现微软安装窗口。等到「一切已就绪」再点「关闭」。如果只看到下载完成，先检查部署模式是否选成了仅下载。</p>
 <p><img src="https://www.iyutong.cn/images/office/yt39.webp" alt="微软安装程序正在安装 Office 应用"></p>
 <p><img src="https://www.iyutong.cn/images/office/yt40.webp" alt="一切已就绪，安装阶段完成"></p>
-<h2>四、Office 激活与结果检查</h2>
-<h3>1. 从 Word 确认授权</h3>
+<h2>四、在 Word 里检查激活状态</h2>
 <ol>
 <li>在开始菜单搜索 Word 并打开。按提示登录与 Office 关联的 Microsoft 账号。新购密钥需要兑换时，请从<a href="https://support.microsoft.com/zh-CN/Microsoft-365-Activation-Licensing/office-install/activate-office-for-windows">微软的 Windows 版 Office 激活说明</a>进入对应流程。</li>
 <li>打开「文件 → 帐户」，在「产品信息」下核对名称和状态。界面可能写作「账户」。确认显示的版本与购买记录或组织分配的一致。</li>
-<li>新建一个空白文档，输入一行字，保存后关闭再打开。若还装了 Excel 和 PowerPoint，也各启动一次，确认没有遗漏。</li>
+<li>找到「产品已激活」或对应的订阅信息，再对照下面的截图看位置。你电脑上的产品名称要与自己的订单相符。</li>
 </ol>
-<p><img src="https://www.iyutong.cn/images/office/yt1.webp" alt="Word 帐户页中的产品名称和激活状态，图中是当年的环境"></p>
-<h3>2. 旧文中的 Office 破解激活记录</h3>
-<p>旧文使用的 HEU KMS Activator 截图标有 <code>42.2.0</code>。当时工具先显示声明和操作选项，运行后又给出一份激活信息。<strong>请分开读 Windows 和 Office 两行结果</strong>。图里 Windows 一行写着已激活，Office 一行仍提示打开应用查看状态。</p>
-<p>::: details 查看原文中的第三方工具截图<br>
-<img src="https://www.iyutong.cn/images/office/yt44.webp" alt="旧版工具解压目录"></p>
-<p><img src="https://www.iyutong.cn/images/office/yt45.webp" alt="HEU KMS Activator 42.2.0 的免责声明"></p>
-<p><img src="https://www.iyutong.cn/images/office/yt46.webp" alt="旧版工具的功能页"></p>
-<p><img src="https://www.iyutong.cn/images/office/yt47.webp" alt="原图中的旧选项，可能影响现有许可配置"></p>
-<p><img src="https://www.iyutong.cn/images/office/yt31.webp" alt="当时工具显示的运行进度"></p>
-<p><img src="https://www.iyutong.cn/images/office/yt24.webp" alt="原工具将 Windows 与 Office 的结果分开列出"><br>
-:::</p>
-<p>旧图中还出现了从零售版转为批量许可版的提示。产品类型变化后，当前账号可能无法匹配。组织许可的适用范围见微软的 <a href="https://learn.microsoft.com/zh-cn/deployoffice/vlactivation/plan-volume-activation-of-office">Office 批量激活概述</a>。</p>
-<h2>五、装完后还有问题</h2>
+<p><img src="https://www.iyutong.cn/images/office/yt1.webp" alt="在 Word 的帐户页查看 Office 产品名称和授权状态"></p>
+<p>如果电脑提示「Windows 已激活」，请回到 Word 的「文件 → 帐户」。这里才能看到 Office 的许可状态。单位使用 KMS 等批量授权时，按管理员指引连接组织网络，详见<a href="https://learn.microsoft.com/zh-cn/deployoffice/vlactivation/plan-volume-activation-of-office">微软的 Office 批量激活说明</a>。</p>
+<h2>五、试着做一份简单的出游预算</h2>
+<ol>
+<li>在 <strong>Word</strong> 里新建空白文档，输入「周末出游预算」。按 <code>Ctrl + S</code>，选一个容易找到的文件夹，存成 <code>出游计划.docx</code>。</li>
+<li>在 <strong>Excel</strong> 里新建空白工作簿，在 A1 填 <code>80</code>，A2 填 <code>20</code>。点 A3，输入 <code>=SUM(A1:A2)</code>，按回车。A3 应该显示 <code>100</code>。把 A2 改成 <code>35</code>，合计会变成 <code>115</code>。</li>
+<li>在 <strong>PowerPoint</strong> 里新建空白演示文稿，在标题框输入「人均预算 115 元」。按 <code>F5</code> 全屏放映，按 <code>Esc</code> 退出。</li>
+<li>保存文件，关掉这三个应用，双击刚才的 <code>出游计划.docx</code>。能在标题下另起一行编辑并保存，就可以接着写自己的内容了。</li>
+</ol>
+<h2>六、装完后还有问题</h2>
 <table>
 <thead>
 <tr>
@@ -1930,6 +1020,64 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 </tr>
 </tbody>
 </table>
+<h2>七、旧版下载和运行记录</h2>
+<h3>HEU KMS Activator 状态检查 {#2-HEU-KMS-Activator}</h3>
+<p>工具的结果跟 Word 对不上？有结果截图就展开「查看状态」，从第 3 步开始。Word 已经打不开时，直接展开「排查 Office」。</p>
+<p>::: details 下载入口 · Office Tool Plus 备份与 HEU KMS Activator<br>
+<strong>Office Tool Plus</strong></p>
+<p><a href="https://iyutong1314.lanzoub.com/iFSGM2olzftc">Office Tool Plus 网盘备份</a>{.download}</p>
+<p><strong>HEU KMS Activator</strong></p>
+<p><img src="https://www.iyutong.cn/images/office/yt26.webp" alt="旧文引用的 HEU KMS Activator 项目页面"></p>
+<p><a href="https://iyutong1314.lanzoub.com/ilD2J2olzdkb">HEU KMS Activator 网盘备份</a>{.download}<br>
+<a href="https://github.com/zbezj/HEU_KMS_Activator/releases">HEU KMS Activator 项目发布页</a>{.download}</p>
+<p>这些网盘备份和第三方工具未重新校验。图中的许可更改和自动续期选项可能影响已有的 Windows 或 Office 授权。使用个人订阅或零售版时，只需在 Office 里登录相应的微软账号。<br>
+:::</p>
+<p>::: details 查看状态 · HEU KMS Activator 42.2.0 窗口里的哪一行才是 Office<br>
+<strong>1. 找版本号。</strong> 在解压目录里看文件名末尾的数字，或者看已打开的窗口左下角。图里显示 <code>42.2.0</code>。旁边的「更新日志」是软件版本说明。要找自己这次的结果，请看操作结束时的弹窗。</p>
+<p><img src="https://www.iyutong.cn/images/office/yt44.webp" alt="旧版工具解压目录"></p>
+<p><img src="https://www.iyutong.cn/images/office/yt45.webp" alt="HEU KMS Activator 42.2.0 的免责声明"></p>
+<p><strong>2. 先看右下角的查询框。</strong> 旧版窗口右下角写着「查看 Windows 激活状态」。如果你正停在这个页面，点文字右侧的小箭头，先读清楚列出的产品名。只查看状态时用不到右上方的「开始」按钮，也不用改左边的开关。</p>
+<p><img src="https://www.iyutong.cn/images/office/yt46.webp" alt="旧版工具的功能页"></p>
+<p>要查 Office，请在列表中找明确写着 Office 的状态查询项。找不到就直接打开 Word，按第 4 步查。蓝色开关只说明当时选了哪些选项，底部的 <code>50%</code> 只说明任务进度。</p>
+<p><img src="https://www.iyutong.cn/images/office/yt47.webp" alt="原图中的旧选项，可能影响现有许可配置"></p>
+<p><img src="https://www.iyutong.cn/images/office/yt31.webp" alt="当时工具显示的运行进度"></p>
+<p><strong>3. 在结果窗口里分开读两段。</strong> 如果窗口还在，先按 <code>Win + Shift + S</code> 框选提示区域，保存在自己电脑上。对照下图，先找第一行的产品名，再看空行下面的内容。</p>
+<p><img src="https://www.iyutong.cn/images/office/yt24.webp" alt="原工具将 Windows 与 Office 的结果分开列出"></p>
+<table>
+<thead>
+<tr>
+<th>从上往下找</th>
+<th>这张图里能读出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Windows 11</code> 和「已永久激活，自动跳过」</td>
+<td>这两行说的是 Windows。</td>
+</tr>
+<tr>
+<td><code>Office R2V</code></td>
+<td>图中列出了 <code>HomeStudent2021 Retail</code> 和 <code>Standard2021 Volume</code> 两个不同版本。先把它们记下来，下一步拿去对照。</td>
+</tr>
+<tr>
+<td>最后一行的「文件/账户」</td>
+<td>工具提示你打开 Office 核对结果。看到这行后，可以关闭提示窗口。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. 用自己的 Word 核对。</strong> 按 <code>Win</code> 搜索并打开 Word，点「文件 → 帐户」。从「产品信息」抄下完整的产品名和下面的状态。位置见<a href="#%E5%9B%9B%E3%80%81%E5%9C%A8-Word-%E9%87%8C%E6%A3%80%E6%9F%A5%E6%BF%80%E6%B4%BB%E7%8A%B6%E6%80%81">第四节的 Word 截图</a>。</p>
+<p>把这两处放在一起看。前面「准备好部署 Office 了吗？」的截图里写着 <code>HomeStudent2021Retail</code>，对应家庭和学生版。结果弹窗又出现了 <code>Standard2021 Volume</code>，对应批量许可的标准版。两处都写着 2021，产品却不同。请用 Word 里查到的全名和自己的订单核对。</p>
+<p>如果电脑由单位管理，请把产品全名和错误提示交给管理员，按单位提供的方式连接组织网络。有关许可类型可以查阅微软的 <a href="https://learn.microsoft.com/zh-cn/deployoffice/vlactivation/plan-volume-activation-of-office">Office 批量激活概述</a>。<br>
+:::</p>
+<p>::: details 排查 Office · 版本对不上、要求重新登录或 Word 打不开<br>
+按你在上一步看到的情况选一条处理，做完先复查一次。</p>
+<ul>
+<li><strong>产品名对不上。</strong> 打开购买记录，确认绑定的微软账号和版本。个人电脑可以按<a href="#%E4%B8%80%E3%80%81%E7%94%A8%E5%BE%AE%E8%BD%AF%E8%B4%A6%E5%8F%B7%E7%9B%B4%E6%8E%A5%E5%AE%89%E8%A3%85">第一节</a>从对应账号查找安装入口。若已有多份 Office，先按<a href="https://support.microsoft.com/zh-cn/microsoft-365-activation-licensing/office-install/unlicensed-product-and-activation-errors-in-office">微软的激活排查步骤</a>确定保留哪一份，别继续叠加安装。</li>
+<li><strong>产品名一致，仍提示「未经许可」。</strong> 在 Word 的「文件 → 帐户」查看当前邮箱。如果登录的是其他账号，先保存工作，退出该账号，再用持有许可的账号登录。订阅用户还要检查是否已到期。</li>
+<li><strong>Word 无法打开或一启动就退出。</strong> 保存其他文件并关闭 Office。Windows 11 下右键点「开始 → 已安装的应用」，找到 Office 或 Microsoft 365，点旁边的「… → 修改」。如果有「快速修复」，先选它并点「修复」。仍打不开时按<a href="https://support.microsoft.com/zh-cn/office/lifecycle/repair-an-office-application">微软修复说明</a>尝试联机修复。修复会影响整个套件。</li>
+</ul>
+<p><strong>最后再试一次。</strong> 重新打开 Word，检查产品名、账号和许可状态，再新建文档，输入一行字，保存并重新打开。能编辑文档可以确认功能已恢复，许可状态仍以「产品信息」为准。<br>
+:::</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/d4a94f0f/" target="_blank">https://www.iyutong.cn/posts/d4a94f0f/</a> 查看原文。</p>]]></content>
         <author>
             <name>梔锿-iyutong-雨桐</name>
@@ -1943,86 +1091,153 @@ Write-Output &quot;有改动的文件数：$matched&quot;
         <id>https://www.iyutong.cn/posts/36c5e170</id>
         <link href="https://www.iyutong.cn/posts/36c5e170/"/>
         <updated>2024-09-28T14:30:42.000Z</updated>
-        <summary type="html"><![CDATA[在 Windows 上安装 Creative Cloud 和所需的 Adobe 应用，设置安装位置、检查账号授权。保留旧版 GenP 截图，说明版本差异和补丁风险。]]></summary>
-        <content type="html"><![CDATA[<p>下载了「Adobe 全家桶」，桌面上却只有一个 Creative Cloud 图标，Photoshop 在哪儿？我第一次整理这篇教程时，把安装管理器、下载应用和激活写在了一起。实际操作时，先分清这三件事，就知道下一步该打开哪个窗口了。</p>
+        <summary type="html"><![CDATA[在 Windows 上用 Creative Cloud 安装 Photoshop、Premiere Pro 或 After Effects，先选好安装盘，再登录激活，用一张能继续编辑的 PSD 检查安装结果。]]></summary>
+        <content type="html"><![CDATA[<p>想装 Photoshop，桌面上却只有一个 Creative Cloud 图标？双击它，打开「应用程序」，找到 Photoshop，点「安装」。等按钮变成「打开」，就可以开始修图了。</p>
+<p>还没下载，或者想把软件装在 D 盘？从下面第一步开始。如果已经装好了 Photoshop，可以直接<a href="#%E5%9B%9B%E3%80%81%E7%94%A8-Photoshop-%E5%81%9A%E4%B8%80%E5%BC%A0%E8%83%BD%E6%94%B9%E5%AD%97%E7%9A%84%E5%9B%BE%E7%89%87">做一张能改字的图片</a>。</p>
 <!-- more -->
-<h2>一、介绍</h2>
-<p>Creative Cloud 桌面应用由Adobe 提供，用来安装、更新和打开各个创意工具。「全家桶」是大家对这批软件的俗称。修照片可以先装 Photoshop（PS），剪视频选 Premiere Pro（PR），做动效再装 After Effects（AE）。先挑一款需要的应用试通流程，省下下载时间和磁盘空间。</p>
-<p><strong>安装</strong>把程序放进电脑，<strong>激活</strong>让应用确认当前账号是否有使用权限。可以先在 <a href="https://www.adobe.com/cn/">Adobe 官方网站</a> 核对自己的订阅、试用或组织分配的应用，再按下文安装。</p>
-<p>::: warning 先看版本<br>
-这是 Windows 旧版界面的记录。原文后来把补丁版本标成了 3.7.1，部分操作截图和文件名仍是 3.4.14.1。两者属于不同时间的记录，不能据此判断与当前软件兼容。通过 Adobe 账号安装的读者可以直接跳过两段「破解」记录。<br>
-:::</p>
-<h2>二、文件准备与下载</h2>
+<p>已经用过 GenP，想查它改过哪些文件，或是 Creative Cloud 突然关了？文末有<a href="#%E5%85%AD%E3%80%81%E6%97%A7%E7%89%88%E4%B8%8B%E8%BD%BD%E5%92%8C%E8%BF%90%E8%A1%8C%E8%AE%B0%E5%BD%95">看图查日志和修复应用的步骤</a>。</p>
+<h2>一、下载并登录 Creative Cloud</h2>
 <h3>1. Adobe Creative Cloud</h3>
-<p>浏览器打开下载页，选择 Windows 版本。下载结束后，在浏览器的下载列表里点「在文件夹中显示」，找到安装文件。图中是当时的页面。</p>
+<p>Creative Cloud 桌面应用由Adobe 提供，用它可以分别安装每一款软件。修照片先选 Photoshop，剪视频先选 Premiere Pro，做合成动画再装 After Effects。只装这次要用的就行。</p>
+<p><a href="https://creativecloud.adobe.com/apps/download/creative-cloud">下载 Creative Cloud 桌面应用</a>{.download}</p>
+<p>打开上面的下载页，按提示下载 Windows 安装程序。下载结束后按 <code>Ctrl + J</code> 打开浏览器下载列表，点文件旁边的文件夹图标。</p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt11.webp" alt="Adobe 网站上的 Creative Cloud 桌面应用下载页"></p>
-<p><a href="https://iyutong1314.lanzoub.com/ip5xF2olzd6h">本地下载</a>{.download}<br>
-<a href="https://creativecloud.adobe.com/apps/download/creative-cloud">官网下载</a>{.download}</p>
-<p>「本地下载」是原文的第三方网盘备份，文件版本和完整性未复核。优先使用右边的 Adobe 官网入口，运行前核对文件来源与发布者。</p>
-<h3>2. GenP Universal Patch</h3>
-<p>GenP 是原文记录的第三方补丁，会修改已安装的程序文件。安装 Creative Cloud 本身无需这个工具。</p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt12.webp" alt="旧文引用的 GenP 项目页面"></p>
-<p><a href="https://iyutong1314.lanzoub.com/imGaK3h83oab">本地下载（中文版）</a>{.download}<br>
-<a href="https://gen.paramore.su">官网下载</a>{.download}</p>
-<p>::: warning 这两个入口都来自旧文<br>
-这里的「官网下载」指原文所列的补丁站点，与 Adobe 官方下载页无关。链接和文件未重新验证。补丁可能请求高权限、改变程序行为或导致更新失败。遇到安全拦截时请停止运行，保持系统防护开启。<br>
-:::</p>
-<h2>三、Adobe Creative Cloud 安装与破解</h2>
-<h3>1. 安装</h3>
-<p>打开<a href="#1-Adobe-Creative-Cloud">前面下载的 Creative Cloud 安装程序</a>。旧版文件名为 <code>Creative_Cloud_Set-Up.exe</code>。在安装窗口点「继续」，浏览器会打开 Adobe 登录页。</p>
+<h3>2. 用有使用权的账号登录</h3>
+<p>打开<a href="#1-Adobe-Creative-Cloud">前面下载的 Creative Cloud 安装程序</a>。图中的文件叫 <code>Creative_Cloud_Set-Up.exe</code>。点「继续」，等浏览器打开 Adobe 登录页。</p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt14.webp" alt="Creative Cloud 安装程序中的继续按钮"></p>
 <p>输入订阅所用的邮箱。如果学校或公司分配了使用权，请用对应的工作或学校账号。没有账号时可选「创建账户」，按提示完成验证。只注册账号不会自动获得全部应用的使用权。</p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt15.webp" alt="浏览器里的 Adobe 账号登录页"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt19.webp" alt="使用邮箱创建 Adobe 账号"></p>
+<p>::: details 第一次用 Adobe，还没有账号<br>
+选择「创建账户」，填写邮箱，按页面提示完成验证。回到 <a href="https://www.adobe.com/cn/">Adobe 官网</a> 确认要用的应用是否有可用试用或已包含在套餐中。学校或公司分配了账号时，直接用分配的邮箱登录。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt19.webp" alt="使用邮箱创建 Adobe 账号"><br>
+:::</p>
 <p>网页显示登录完成后，切回安装窗口。若网页一直空白，先确认浏览器能打开 Adobe 官网，检查网络连接，再重新发起登录。不要在来历不明的弹窗中输入账号和密码。</p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt20.webp" alt="浏览器提示已经登录，可以返回安装程序"></p>
 <p>阅读安装选项，确认后点「开始安装」。安装期间可能会出现使用偏好问题，等进度走完，再看是否出现应用列表。</p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt16.webp" alt="安装开始前的选项和确认按钮"></p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt21.webp" alt="安装期间出现的使用偏好问题"></p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt22.webp" alt="Creative Cloud 桌面应用已经打开"></p>
-<p>看到这个窗口，说明管理器已经装好。想把大体积的应用装到其他盘，先看文末的<a href="#1-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%89%E8%A3%85%E8%B7%AF%E5%BE%84">自定义安装路径</a>，再继续下载。</p>
-<h3>2. 破解</h3>
-<p>原文曾在这一步用 GenP 修改管理器。旧截图里的 <code>Patch CC</code> 操作会关闭 Creative Cloud，和正常安装结束后自动打开应用是两种不同的现象。补丁窗口的完成提示只能说明那次操作结束。</p>
-<p>::: details 旧版管理器补丁截图与版本差异<br>
-<img src="https://www.iyutong.cn/images/adobe/yt23.webp" alt="旧压缩包中使用的 GenP 版本"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt24.webp" alt="第三方工具请求 TrustedInstaller 权限时的提示"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt1.webp" alt="旧版 GenP 管理器界面"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt2.webp" alt="原文记录的管理器补丁结果"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt17.webp" alt="当时重新打开的 Creative Cloud 应用列表"></p>
-<p>截图里的权限提示来自第三方工具。遇到意外的提权请求应先取消，核对正在运行的程序和来源。<br>
-:::</p>
-<h2>四、Adobe 全家桶安装与破解</h2>
-<h3>1. 安装</h3>
+<h2>二、决定 Photoshop 装在哪个盘</h2>
+<p><strong>沿用默认位置</strong>可以直接进入下一步。想装在 D 盘，请在点「安装」之前改好位置。比如在 D 盘新建一个 <code>AdobeApps</code> 文件夹，接下来就选它。</p>
+<h3>1. 自定义安装路径</h3>
+<p>从左上角打开「文件 → 首选项」。找不到「文件」时，点右上角的账号图标，找「首选项」。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt26.webp" alt="旧版文件菜单中的首选项入口"></p>
+<p>选「应用程序」，往下滚到「安装位置」。点「更改位置…」或旁边的编辑图标，在弹出的窗口选中刚建的 <code>AdobeApps</code>，点右下角「选择文件夹」。不同界面的入口可对照 <a href="https://helpx.adobe.com/cn/download-install/using/change-install-location.html">Adobe 安装位置说明</a>。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt27.webp" alt="首选项中的应用程序和安装位置"></p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt29.webp" alt="在文件夹选择窗口中确认目标位置"></p>
+<p>回到首选项，确认这里显示的是刚选的文件夹，例如 <code>D:\AdobeApps</code>，再关闭窗口。新位置对以后安装的应用生效。已经安装的程序请通过 Creative Cloud 管理，直接剪切文件夹可能导致程序无法启动。</p>
+<h2>三、安装、打开并确认授权</h2>
 <ol>
 <li>在 Creative Cloud 中打开「应用程序」，找到「所有应用程序」或你的应用列表。以 Photoshop 为例，确认卡片上的名称和图标，再点「安装」。</li>
 <li>等下载和安装完成。如果只看到「试用」或「购买」，先核对账号和套餐是否包含这款软件。按钮会随订阅、系统和账号类型变化，参见 <a href="https://helpx.adobe.com/cn/download-install/apps/download-install-apps/creative-cloud-apps/download-creative-cloud-apps.html">Adobe 安装说明</a>。</li>
 </ol>
 <p><img src="https://www.iyutong.cn/images/adobe/yt3.webp" alt="所有应用程序列表里的安装入口"></p>
 <p><img src="https://www.iyutong.cn/images/adobe/yt5.webp" alt="已安装的应用和打开按钮"></p>
-<ol start="3">
-<li>点「打开」。出现登录提示时，使用有相应授权的账号。需要手动登录时，可按 <a href="https://helpx.adobe.com/cn/download-install/apps/licensing-activation/activate-deactivate-apps/activate-adobe-app.html">Adobe 激活说明</a> 在应用的「帮助」菜单中查找登录入口。</li>
-<li>新建一个空白文件，保存到自己能找到的目录，关闭再打开。这样能确认应用可以正常启动和保存。订阅或试用的有效期仍要看账号信息。</li>
+<p>点卡片上的「打开」。如果应用要求登录，使用上面选好的账号。已经打开 Photoshop 的话，也可以从「帮助」菜单查看登录选项，具体入口见 <a href="https://helpx.adobe.com/cn/download-install/apps/licensing-activation/activate-deactivate-apps/activate-adobe-app.html">Adobe 激活说明</a>。</p>
+<p>以后可以直接在 Windows 开始菜单搜索 <code>Photoshop</code> 启动。需要 Premiere Pro 或 After Effects 时，回到「所有应用程序」，只重复这一步。</p>
+<h2>四、用 Photoshop 做一张能改字的图片</h2>
+<ol>
+<li>按 <code>Ctrl + N</code>，把宽和高的单位选成「像素」，输入宽 <code>1200</code>、高 <code>800</code>，背景选白色，点「创建」。</li>
+<li>按 <code>T</code> 选文字工具，在画布中间单击，输入「周末出游」。如果看不清，选中文字，把颜色设为黑色、字号调大。点上方的勾确认。</li>
+<li>按 <code>Ctrl + S</code>。如果弹出保存位置选项，选「在计算机上保存」，在桌面存成 <code>周末出游.psd</code>。</li>
+<li>按 <code>Ctrl + W</code> 关闭文档，再按 <code>Ctrl + O</code> 打开刚才的 PSD。双击图层面板中文字图层的 <strong>T 图标</strong>，把「周末」改成「周日」，确认后再保存。</li>
 </ol>
-<h3>2. 破解</h3>
-<p>原文第二次使用 GenP 处理的是已安装的应用，截图中记录了搜索结果、补丁日志和当时的启动画面。更新后程序文件可能变化，历史日志不能证明现在的版本适用，也无法用来判断订阅状态。</p>
-<p>::: details 查看当年的应用补丁记录<br>
-<img src="https://www.iyutong.cn/images/adobe/yt1.webp" alt="原文使用的 GenP 工具主窗口"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt9.webp" alt="旧版程序文件扫描结果"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt10.webp" alt="当年补丁界面显示的文件列表"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt13.webp" alt="旧版补丁工具的处理日志"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt25.webp" alt="当时启动后的 Adobe 应用界面"><br>
-:::</p>
-<h2>五、补充</h2>
-<h3>1. 自定义安装路径</h3>
-<p><strong>想换盘，最好在下载应用前改。</strong> 这项设置影响之后安装的应用。手动把已经安装好的程序文件夹剪切到别的盘，可能导致启动和更新时找不到文件。</p>
-<p>旧版从左上角菜单进入「文件 → 首选项」。如果界面不同，可以在账号图标的菜单中找「首选项」。</p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt26.webp" alt="旧版文件菜单中的首选项入口"></p>
-<p>选择「应用程序」，找到「安装位置」旁的「更改位置」或编辑图标。选一个有足够空间的文件夹，确认返回后检查显示的路径。不同界面的入口可对照 <a href="https://helpx.adobe.com/cn/download-install/using/change-install-location.html">Adobe 安装位置说明</a>。</p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt27.webp" alt="首选项中的应用程序和安装位置"></p>
-<p><img src="https://www.iyutong.cn/images/adobe/yt29.webp" alt="在文件夹选择窗口中确认目标位置"></p>
-<h3>2. Adobe Genuine Service (AGs)</h3>
+<p>能再次改字，就可以用这份文件继续做图。要发给朋友看，另用「文件 → 导出」导出一份 PNG，留下 PSD 方便以后修改。试用剩余时间或订阅到期日要到账号中查看。</p>
+<h2>五、遇到这些提示怎么办</h2>
+<table>
+<thead>
+<tr>
+<th>你看到的情况</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>登完网页，安装程序还停在登录页</td>
+<td>切回安装窗口，等浏览器请求打开 Creative Cloud 时允许它返回应用。仍没反应就从安装窗口重新登录。</td>
+</tr>
+<tr>
+<td>有 Photoshop，却找不到另一个软件</td>
+<td>在「所有应用程序」里按英文名搜索，再到账号里核对套餐包含的应用。</td>
+</tr>
+<tr>
+<td>已付款却只有「购买」或「试用」</td>
+<td>对照订单邮箱和右上角的账号。如果同一邮箱能选个人或组织，切到得到授权的那一边，再打开应用。</td>
+</tr>
+<tr>
+<td>装好的软件还在 C 盘</td>
+<td>核对修改位置的时间。先备份自己的预设和插件，再通过 Creative Cloud 重新安装需要迁移的应用。</td>
+</tr>
+</tbody>
+</table>
+<h3>看到 Adobe Genuine Service 提示</h3>
 <p><img src="https://www.iyutong.cn/images/adobe/yt28.webp" alt="旧版 Creative Cloud 中的 Adobe Genuine Service 提示"></p>
 <p>Adobe Genuine Service（AGS）负责检查已安装应用的真实性。看到提示先读清是安装选项还是软件验证通知。若已经订阅却收到异常提示，先核对登录账号、安装来源和订阅状态，再按 <a href="https://helpx.adobe.com/cn/genuine/adobe-genuine-service.html">Adobe 正版服务说明</a> 处理。关闭提示本身不会改变账号授权。</p>
+<h2>六、旧版下载和运行记录</h2>
+<h3>GenP Universal Patch 版本对照 {#2-GenP-Universal-Patch}</h3>
+<ul>
+<li>Creative Cloud 突然关了，展开「找回管理器」。</li>
+<li>窗口只显示 <code>All files patched.</code>，先展开「复制日志」，保存明细后再关闭窗口。</li>
+<li>已经有日志或截图，直接用手里的材料就能核对，无需重新运行补丁。</li>
+</ul>
+<p>旧版下载说明写着 <code>3.7.1</code>，解压后的文件名和窗口标题显示 <code>3.4.14.1</code>。下面按截图里的 <code>3.4.14.1</code> 讲解。历史链接和文件未经重新校验，第三方补丁会修改程序文件，可能影响启动和更新。</p>
+<p>::: details 下载入口 · Creative Cloud 旧版备份与 GenP<br>
+<strong>Creative Cloud 桌面应用</strong></p>
+<p><a href="https://iyutong1314.lanzoub.com/ip5xF2olzd6h">Creative Cloud 本地备份</a>{.download}</p>
+<p><strong>GenP Universal Patch</strong></p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt12.webp" alt="旧文引用的 GenP 项目页面"></p>
+<p><a href="https://iyutong1314.lanzoub.com/imGaK3h83oab">GenP 中文版网盘备份</a>{.download}<br>
+<a href="https://gen.paramore.su">GenP 第三方站点</a>{.download}</p>
+<p>图中的站点和补丁来自第三方。遇到安全拦截时请停止运行，保留系统防护。<br>
+:::</p>
+<h3>找回管理器与复制日志 {#2-破解}</h3>
+<p>::: details 找回管理器 · GenP 弹出权限提示或 Creative Cloud 关闭了怎么办<br>
+<strong>1. 核对版本和弹窗。</strong> 在解压后的文件夹里查看文件名末尾的数字。下图中的应用程序名带有 <code>3.4.14.1</code>。若屏幕上弹出 <code>TrustedInstaller</code> 权限请求，点右侧的「否(N)」。查看已保存的运行记录用不到这项权限。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt23.webp" alt="旧压缩包中使用的 GenP 版本"></p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt24.webp" alt="第三方工具请求 TrustedInstaller 权限时的提示"></p>
+<p><strong>2. 看标题栏，区分两个程序。</strong> 图中左上角写着 <code>GenP v3.4.14.1</code>，下面是 <code>Main</code> 和 <code>Log</code> 两个标签页。要找的应用列表在 Creative Cloud 里。旧版 GenP 的 <code>Patch CC</code> 操作会关闭管理器，所以桌面上可能只剩下这个窗口。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt1.webp" alt="旧版 GenP 管理器界面"></p>
+<p>如果窗口中间只剩 <code>All files patched.</code>，先截下这行字和窗口标题。想保留完整日志，先按下一个折叠区里的步骤复制，再关闭这个窗口。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt2.webp" alt="原文记录的管理器补丁结果"></p>
+<p><strong>3. 从开始菜单重新打开 Creative Cloud。</strong> 按 <code>Win</code>，输入 <code>Creative Cloud</code>，打开桌面应用，进入「应用程序」。能看到下图这样的应用列表，再检查 Photoshop 卡片上有没有「打开」。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt17.webp" alt="当时重新打开的 Creative Cloud 应用列表"></p>
+<p><strong>4. 点了图标仍打不开时，先修复管理器。</strong> 保存工作并退出 Adobe 应用。打开 <a href="https://helpx.adobe.com/cn/creative-cloud/apps/manage-apps/creative-cloud-desktop-app/uninstall-creative-cloud-desktop-app.html">Adobe 的桌面应用修复说明</a>，按 Windows 系统类型下载对应的官方卸载程序，解压后打开。看到「修复」与「卸载」两个选项时点「修复」。完成后重新打开 Creative Cloud，能进入应用列表就可以停在这里。<br>
+:::</p>
+<p>::: details 复制日志 · 在 GenP 3.4.14.1 里查明哪款应用受过影响<br>
+<strong>1. 从主窗口认出应用名称。</strong> 如果窗口还开着，先看左上角 <code>Main</code> 页。下图的分组名是 Photoshop，路径中能看到 Adobe Photoshop 2024。电脑上同时装了几个版本时，把年份也记下来。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt1.webp" alt="原文使用的 GenP 工具主窗口"></p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt9.webp" alt="旧版程序文件扫描结果"></p>
+<p>蓝色勾选框表示列表中的选择，底部绿色条表示进度。仅凭勾选和进度条，还不能确定哪些文件已经改过。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt10.webp" alt="当年补丁界面显示的文件列表"></p>
+<p><strong>2. 把日志存到记事本。</strong> 点左上角 <code>Main</code> 旁边的 <code>Log</code>。看见 <code>Activity Log</code> 和一串时间后，点窗口下方的 <code>Copy</code>。打开记事本，按 <code>Ctrl + V</code> 粘贴，再按 <code>Ctrl + S</code> 保存为 <code>Adobe-检查记录.txt</code>。如果贴出来只有一句完成提示，回到 <code>Log</code> 页检查里面有没有明细。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt13.webp" alt="旧版补丁工具的处理日志"></p>
+<p><strong>3. 在日志里定位一次操作。</strong> 在记事本按 <code>Ctrl + F</code>，查找 <code>Checking File</code>。先找和故障发生时间相近的一段，读到下一条 <code>Checking File</code> 之前为止。拿上图练习，先找到 <code>07:39:44</code>，再往下看 <code>07:40:08</code>。</p>
+<table>
+<thead>
+<tr>
+<th>你看到的文字</th>
+<th>能从这一行判断什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>6 File(s) were found</code></td>
+<td>工具找到了 6 个文件。这个数字只表示找到的数量。</td>
+</tr>
+<tr>
+<td><code>Checking File</code></td>
+<td>这一段正在检查哪个文件。记下文件名和前面的时间。</td>
+</tr>
+<tr>
+<td><code>File patched.</code></td>
+<td>工具报告修改了这一段对应的文件。再回看上方路径，确认属于哪个版本。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. 用副本试开。</strong> 如果受影响的是 Photoshop 2024，先在资源管理器复制一份自己的 PSD，再从 Creative Cloud 打开对应版本，试着打开、另存、重新打开这个副本。需要重新安装旧版时，先备份预设，点应用卡片的「更多操作 → 其他版本」，从 <a href="https://helpx.adobe.com/cn/download-install/apps/download-install-apps/creative-cloud-apps/install-previous-versions-creative-cloud-apps.html">Adobe 仍提供的版本</a>中选择。</p>
+<p>下面是当时的启动画面。想确认账号能使用哪些应用，请回到<a href="#%E4%B8%89%E3%80%81%E5%AE%89%E8%A3%85%E3%80%81%E6%89%93%E5%BC%80%E5%B9%B6%E7%A1%AE%E8%AE%A4%E6%8E%88%E6%9D%83">安装和授权检查</a>。分享日志前请遮住用户名和个人文件夹路径。</p>
+<p><img src="https://www.iyutong.cn/images/adobe/yt25.webp" alt="当时启动后的 Adobe 应用界面"><br>
+:::</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/36c5e170/" target="_blank">https://www.iyutong.cn/posts/36c5e170/</a> 查看原文。</p>]]></content>
         <author>
             <name>梔锿-iyutong-雨桐</name>
@@ -2036,37 +1251,71 @@ Write-Output &quot;有改动的文件数：$matched&quot;
         <id>https://www.iyutong.cn/posts/7c7ddbb7</id>
         <link href="https://www.iyutong.cn/posts/7c7ddbb7/"/>
         <updated>2024-09-22T06:45:24.000Z</updated>
-        <summary type="html"><![CDATA[聊城大学东昌学院旧版校园网认证工具的图文说明。区分两种认证密码，先手动确认联网，再设置开机自启与自动认证。]]></summary>
-        <content type="html"><![CDATA[<p>我当时给自己的电脑写了一个小程序，解决插着网线、重启后却要重新登录校园网的问题。这篇讲怎样读懂窗口、分清两种密码，以及怎样判断程序有没有帮你连上网。想知道程序背后的原理，可以看<a href="/posts/bb01f2a2/">自动登录校园网</a>。</p>
+        <summary type="html"><![CDATA[在 Windows 上配置校园网自动认证工具，分清设备认证密码和 IP 认证密码。先点一次「认证」验证联网，再分别设置开机启动和自动登录。]]></summary>
+        <content type="html"><![CDATA[<p>电脑重启后总要重新登录校园网？先把程序里的 <strong>「开机自启」和「自动认证」都留空</strong>。等你亲手点一次「认证」就能上网，再让它替你做这一步。这样如果下次开机还没网，你就知道该查启动项还是查登录。</p>
 <!-- more -->
-<p>::: warning 先核对学校和页面<br>
-这个 Windows 程序只针对 <strong>2024 年聊城大学东昌学院</strong> 当时的认证页面。其他学校、改版后的系统都可能不适用。如果现在的登录方式和下图不同，或学校不允许自动认证，请使用学校提供的入口。<br>
+<p>::: warning 先看你的登录页<br>
+这个工具适配的是聊城大学东昌学院 2024 年的校园网。先用自己的账号在学校入口登录一次。学校已换认证页面、增加验证码或不允许自动认证时，请继续用学校提供的方式登录。<br>
 :::</p>
-<h2>一、认清窗口里的三个区域</h2>
-<p>先接好校园网，最好用有线网络测试。打开浏览器，确认你用自己的账号能在学校页面上正常登录。手动登录也失败时，先处理账号或网络问题，程序没法替你重置密码。</p>
+<h2>一、解压后从固定位置打开</h2>
+<p><a href="https://www.123pan.com/s/M6izVv-kWHfh">下载校园网自动认证工具（123 云盘）</a></p>
+<p>这个网盘备份和客户端保存密码的方式都未重新核验。只在自己管理的电脑上使用可信副本。文件来源不明、系统提示风险，或你不愿把密码存到本机时，停在网页登录这一步。</p>
+<ol>
+<li>找到下载的 ZIP，右键点「全部解压」。选一个以后不会挪动的文件夹，把里面的文件放在一起。</li>
+<li>打开解压后的文件夹，双击 <code>梔锿-校园网自动认证系统.exe</code>。保留原文件名，自启项会用到它。</li>
+<li>接好校园网，先看窗口左上角「用户信息」。能看到当前连接的 IP 和网卡信息，再填右边的表单。一直显示「未知」时，先检查网线和学校登录页能否打开。</li>
+</ol>
 <p><img src="https://www.iyutong.cn/images/xyw/img_5.webp" alt="校园网自动认证系统的用户信息、运行日志和登录表单"></p>
-<ul>
-<li>**左上角「用户信息」**显示程序读到的网络信息。IP 是设备在网络里使用的地址，MAC 是网卡的标识。如果这里一直是「未知」，先看左下角的日志。</li>
-<li>**左下角「运行日志」**记录程序刚做了什么。图中有「没有保存账号密码哦」和网络异常，展示的是排查问题时的界面。</li>
-<li><strong>右侧表单</strong>用来填学号、保存设置和发起认证。「开机自启」控制程序何时打开，「自动认证」控制打开后是否尝试登录，两项各管一件事。</li>
-</ul>
-<h2>二、分清设备认证和 IP 认证</h2>
-<p>旧系统把「这台设备能不能接入」和「这次连接能不能上网」分开处理。两个输入框很像，先认页面，再填对应的密码。</p>
+<p>第一次打开看到「没有保存账号密码哦」，直接往下填表。左下角还出现网络错误时，先看<a href="#%E4%BA%94%E3%80%81%E5%BC%80%E6%9C%BA%E5%90%8E%E8%BF%98%E6%98%AF%E6%B2%A1%E7%BD%91">最后的排查表</a>。</p>
+<h2>二、对照网页填两个密码框</h2>
+<p><strong>学号</strong>填你本人在学校登录页使用的账号。下面两个密码框按登录页的用途来分，即使学号一样，也别默认两处密码相同。</p>
 <h3>设备认证密码</h3>
-<p>旧版设备登记页面右边有一幅蓝色插图。平时在这个页面用来登记自己电脑的密码，对应程序里的「设备认证密码」。</p>
+<p>看下面这张图。你第一次登记这台电脑时，如果用的是左侧登录框、右侧蓝色插图的设备登记页，就把在这里验证通过的密码填到「设备认证密码」。</p>
 <p><img src="https://www.iyutong.cn/images/xyw/img_6.webp" alt="设备认证页面，左侧登录框，右侧蓝色插图"></p>
 <h3>IP 认证密码</h3>
-<p>插好网线后，浏览器出现下图这种带校园网说明和登录框的页面。在这个页面上网时用的密码，对应「IP 认证密码」。不要因为学号相同就猜两处密码也相同。</p>
+<p>再看插网线后弹出的上网登录页。右边的登录框用哪个密码能上网，就把它填到「IP 认证密码」。记不清时，先通过学校提供的账号服务确认，别让程序反复试密码。</p>
 <p><img src="https://www.iyutong.cn/images/xyw/img_7.webp" alt="IP 认证页面，右侧是校园网登录框"></p>
-<h2>三、先手动认证一次，再开自启</h2>
+<h2>三、点一次「认证」，检查能不能打开新网页</h2>
+<p>等下次确实需要登录时再试。电脑已经在线的话，网页能打开也看不出程序有没有起作用。</p>
 <ol>
-<li><strong>完整解压</strong>。ZIP 是装着多个文件的压缩包。在文末下载后，右键选择「全部解压」，把里面的文件一起放到以后不会移动的文件夹。直接在压缩包里双击，程序可能找不到旁边的文件。</li>
-<li><strong>保留文件名</strong>。双击 <code>梔锿-校园网自动认证系统.exe</code>。旧版依赖这个名字创建启动项，改名后可能还能手动打开，却无法随系统启动。</li>
-<li><strong>确认是否适合保存凭据</strong>。旧程序的密码存储方式未经核实。只在本人管理的电脑上使用，无法确认来源或接受存储风险时，继续用学校网页登录。不要在机房、公用电脑上保存密码。</li>
-<li><strong>先试一次</strong>。在网络需要认证时填好学号和对应密码，点「保存」，再点「认证」。看日志里有没有报错，然后在浏览器中新开一个校外网页。已经在线时能打开网页，不能单独证明本次认证成功。</li>
-<li><strong>最后勾选两项</strong>。确认手动认证有效后，勾选「开机自启」和「自动认证」。下次登录 Windows 时，先看程序是否启动，再看日志和网页能否正常打开。</li>
+<li>确认右边三项都填好了。接受本机保存凭据后，点 <strong>保存</strong>。</li>
+<li>点一次 <strong>认证</strong>，看左下角「运行日志」最新的一条。出现密码错误时先停下来，按上面的两张图检查对应输入框。</li>
+<li>打开浏览器的新标签页，访问一个平时能打开的校外网站。页面正常加载、没有又跳回学校登录页，就可以设置自启了。</li>
 </ol>
-<h2>四、按现象排查</h2>
+<h2>四、按你的习惯选择两个开关</h2>
+<table>
+<thead>
+<tr>
+<th>你希望电脑做什么</th>
+<th>开机自启</th>
+<th>自动认证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需要时自己打开程序、点「认证」</td>
+<td>关</td>
+<td>关</td>
+</tr>
+<tr>
+<td>登录 Windows 就打开窗口，自己决定何时认证</td>
+<td>开</td>
+<td>关</td>
+</tr>
+<tr>
+<td>手动打开程序时就尝试联网</td>
+<td>关</td>
+<td>开</td>
+</tr>
+<tr>
+<td>登录 Windows 后自动尝试联网</td>
+<td>开</td>
+<td>开</td>
+</tr>
+</tbody>
+</table>
+<p>选好以后退出程序，重新登录 Windows 试一次。先看程序有没有打开，再看最新日志，最后用新网页验证。</p>
+<h2>五、开机后还是没网</h2>
 <table>
 <thead>
 <tr>
@@ -2093,12 +1342,8 @@ Write-Output &quot;有改动的文件数：$matched&quot;
 </tr>
 </tbody>
 </table>
-<p>想停用时，取消两个勾选，退出程序，下次登录 Windows 时检查它是否还会启动。「下线设备」可能中断当前连接，停用自启时无需点它。</p>
-<h2>五、软件下载</h2>
-<p>原版程序保存在 <a href="https://www.123pan.com/s/M6izVv-kWHfh">123 云盘</a>。</p>
-<p>::: warning 旧版下载说明<br>
-这是原文的网盘地址，当前文件内容和来源未重新验证。程序会接触学号和认证密码。遇到文件名不符、来源不明或系统安全警告时，请停止运行。反馈问题时只贴错误提示，遮住账号、IP、MAC 和密码。<br>
-:::</p>
+<p>想停止自动登录，取消两个勾选后再退出。下次登录 Windows 时确认程序没有自动打开。<strong>不用点「下线设备」</strong>，它可能断开你正在用的连接。</p>
+<p>如果需要反馈问题，告诉对方是哪一步失败以及日志中的错误名称，遮住学号、密码、IP 和 MAC。想弄清程序为什么有时会误报成功，可以接着做<a href="/posts/bb01f2a2/">用 Java 判断认证结果的练习</a>。</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/7c7ddbb7/" target="_blank">https://www.iyutong.cn/posts/7c7ddbb7/</a> 查看原文。</p>]]></content>
         <author>
             <name>梔锿-iyutong-雨桐</name>
@@ -2112,101 +1357,56 @@ Write-Output &quot;有改动的文件数：$matched&quot;
         <id>https://www.iyutong.cn/posts/bb01f2a2</id>
         <link href="https://www.iyutong.cn/posts/bb01f2a2/"/>
         <updated>2024-09-22T05:56:22.000Z</updated>
-        <summary type="html"><![CDATA[从聊城大学东昌学院旧版认证页面看懂设备认证、IP 认证和会话。用 Java 离线练习读取返回提示，再对照早期代码排查开机后无法联网的问题。]]></summary>
-        <content type="html"><![CDATA[<p>网线明明插着，开机后却打不开网页。我在聊城大学东昌学院遇到的情况是，电脑很久没上线，校园网要求重新认证。当时我想让电脑在开机后自己处理这一步。写第一版程序时，最容易误判的地方是，<strong>服务器回了一个网页，不一定代表已经登录成功</strong>。</p>
-<p>只想了解成品软件的用法，可以直接看<a href="/posts/7c7ddbb7/">校园网自动认证程序图解</a>。这篇从浏览器里发生的一次登录讲起，最后用一个不联网的 Java 小例子判断服务器到底说了什么。</p>
+        <summary type="html"><![CDATA[先用浏览器确认校园网能手动登录，再分开测试开机自启和自动认证。想自己写判断逻辑，可以用 Java 在本地模拟成功、密码错误和页面变化。]]></summary>
+        <content type="html"><![CDATA[<p>开机后校园网总要重新登录，先试一个动作。等电脑连上校园网，打开学校的认证页，手动登录一次，再打开一个平时能访问的校外网站。能正常打开，就可以继续设置自动登录。还在跳回登录页，先按第一步找原因。</p>
+<ul>
+<li><strong>想直接用 Windows 工具</strong>，看<a href="/posts/7c7ddbb7/">成品软件的下载和填表步骤</a>，然后按下面第二步检查两个开关。</li>
+<li><strong>想自己写程序</strong>，先跑<a href="#%E4%B8%89%E3%80%81%E7%94%A8-Java-%E5%88%A4%E6%96%AD%E7%99%BB%E5%BD%95%E7%BB%93%E6%9E%9C">不用联网的 Java 示例</a>，试一次页面改版以后程序会怎么处理。</li>
+</ul>
 <!-- more -->
-<p>::: warning 先看适用范围<br>
-这是 2024 年本校旧系统的开发记录，接口、字段和认证规则可能已经变更。仅在学校允许的范围内处理自己的账号和设备。旧代码使用明文 HTTP，请勿向旧地址提交真实密码。下面的离线练习不需要连接校园网。<br>
+<p>::: warning 先核对适用范围<br>
+下面的页面和工具对应聊城大学东昌学院 2024 年的校园网。仅在学校允许的情况下使用自己的设备和账号。如果现在的认证页面已经变了、有验证码或要求人工确认，请按学校当前流程操作。文末旧接口使用明文 HTTP，请勿用它提交真实账号和密码。<br>
 :::</p>
-<h2>一、插好网线后，为什么还要登录</h2>
-<p>插好网线只表示电脑有机会接入网络。以前学校的系统还会检查设备和这次连接是否获准上网。可以把它们分成三步看。</p>
+<h2>一、先查网络、设备和上网状态</h2>
+<p>把电脑连到平时使用的校园网。按表格从上往下检查，哪一步没通过就先解决哪一步。</p>
 <table>
 <thead>
 <tr>
-<th>检查什么</th>
-<th>当时的含义</th>
-<th>怎么分辨</th>
+<th>看哪里</th>
+<th>怎样算正常</th>
+<th>有问题先做什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>网络连接</td>
-<td>电脑能否接触到校园网</td>
-<td>先看系统网络图标，再看学校提供的认证页能否打开。</td>
+<td>Windows 任务栏的网络图标</td>
+<td>显示已接入校园网，能打开学校的认证页面</td>
+<td>确认网线或 Wi-Fi 已连接，检查是否选错网络。</td>
 </tr>
 <tr>
-<td>设备认证</td>
-<td>这台设备是否完成登记</td>
-<td>在学校的设备管理页面查看自己的设备。程序里对应「设备认证密码」。</td>
+<td>学校的设备管理页</td>
+<td>能找到现在使用的设备</td>
+<td>如果刚换电脑或改用另一张网卡，按学校要求登记设备。</td>
 </tr>
 <tr>
-<td>IP 认证</td>
-<td>当前网络地址能否访问外网</td>
-<td>用学校提供的上网认证页确认状态。程序里对应「IP 认证密码」。</td>
+<td>学校的上网认证页</td>
+<td>登录后能打开校外网站</td>
+<td>检查页面给出的提示，分清密码错误、设备未登记和已在线。</td>
 </tr>
 </tbody>
 </table>
-<p>IP 是当前连接使用的网络地址，换网络后可能变化。MAC 是网卡的标识，电脑的有线网卡和无线网卡通常各有一个。换了一种联网方式后，原来登记的设备状态未必适用。</p>
-<h2>二、读懂浏览器里的一次登录</h2>
-<h3>1. 请求从哪里看</h3>
-<p>网页向服务器发出的消息叫<strong>请求</strong>，服务器送回来的内容叫<strong>响应</strong>。当时我在自己的认证页按 <code>F12</code> 打开开发者工具，切到「网络」选项卡。这里每一行都是一次请求，图片和样式文件也会占一行。</p>
-<p><img src="https://www.iyutong.cn/images/xyw/img.webp" alt="旧版认证页面和右侧的网络面板"></p>
-<p>手动登录后，页面多出几条记录。对照下图看名称和请求时间，就能理解点击按钮和加载页面之间的关系。面板各列的含义可查 <a href="https://learn.microsoft.com/zh-cn/microsoft-edge/devtools/network/reference">Edge 网络工具说明</a>。</p>
-<p><img src="https://www.iyutong.cn/images/xyw/img_1.webp" alt="点击登录后网络面板里出现的请求记录"></p>
-<p>当年的登录记录名为 <code>webauth.do</code>。打开「标头」能看到请求方法 <code>POST</code>，说明浏览器向服务器提交了数据。截图中还有 <code>200 OK</code>，表示服务器成功处理了这次 HTTP 请求。密码错误时，服务器也可能正常返回一张写着失败原因的网页。</p>
-<p><img src="https://www.iyutong.cn/images/xyw/img_2.webp" alt="标头页中的请求方法和 HTTP 状态"></p>
-<h3>2. 负载、会话和响应各管什么</h3>
-<p>「负载」里显示浏览器提交的表单数据。原文把 <code>userId</code> 中的大写字母 <code>I</code> 看成了小写 <code>l</code>，这里对照旧代码订正。只看字段名就够了，不要公开字段值。</p>
-<p><img src="https://www.iyutong.cn/images/xyw/img_3.webp" alt="负载中的 userId 和 passwd，账号密码已经遮挡"></p>
-<table>
-<thead>
-<tr>
-<th>旧版字段</th>
-<th>在这次交互里的作用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>userId</code>、<code>passwd</code></td>
-<td>表单中的账号和密码。打日志、截图和分享代码时都要隐去它们。</td>
-</tr>
-<tr>
-<td><code>pageid</code></td>
-<td>当时认证页提供的隐藏字段。旧测试里填过固定值，完整代码则先读取当次页面。</td>
-</tr>
-<tr>
-<td><code>Cookie</code></td>
-<td>浏览器保存并随相关请求发回的数据。这里用来关联前后两次访问，属于敏感的会话信息。</td>
-</tr>
-<tr>
-<td><code>errMessage</code></td>
-<td>旧版响应网页里的提示文字。要看提示本身，不能从字段名判断结果。</td>
-</tr>
-</tbody>
-</table>
-<p>网页里的隐藏字段依然能在响应内容中读到。下图红框标出了旧版页面返回的提示。代码需要先找到这条提示，再判断下一步。</p>
-<p><img src="https://www.iyutong.cn/images/xyw/img_4.webp" alt="旧版响应 HTML 中用于显示认证结果的隐藏字段"></p>
-<p>::: details 原文的 OkHttp 请求片段<br>
-这是当时用 Java 的 OkHttp 库做的第一次请求测试，缺少导入和依赖配置，且把当时的 <code>pageid</code> 写成了常量。它只演示当时的请求形式，无法单独验证登录结果。</p>
-<pre><code class="language-java">OkHttpClient client = new OkHttpClient().newBuilder()
-   .build();
-MediaType mediaType = MediaType.parse(&quot;application/x-www-form-urlencoded&quot;);
-RequestBody body = RequestBody.create(mediaType, &quot;pageid=142&amp;userId=账号&amp;passwd=密码&quot;);
-Request request = new Request.Builder()
-   .url(&quot;http://2.2.2.1:8888/webauth.do?wlanacname=TPdcxy&quot;)
-   .method(&quot;POST&quot;, body)
-   .addHeader(&quot;User-Agent&quot;, &quot;Apifox/1.0.0 (https://apifox.com)&quot;)
-   .addHeader(&quot;Content-Type&quot;, &quot;application/x-www-form-urlencoded&quot;)
-   .addHeader(&quot;Accept&quot;, &quot;*/*&quot;)
-   .addHeader(&quot;Host&quot;, &quot;2.2.2.1:8888&quot;)
-   .addHeader(&quot;Connection&quot;, &quot;keep-alive&quot;)
-   .build();
-Response response = client.newCall(request).execute();
-</code></pre>
-<p>:::</p>
-<h2>三、先离线练习判断结果</h2>
-<p>下面用三条自行编写的返回消息模拟成功、密码错误和页面改版。练习只读取字符串，不会发送网络请求。这样可以单独检查程序的判断逻辑。</p>
+<p>电脑从 Wi-Fi 换成网线后，有线网卡和无线网卡的标识（MAC）通常不同，当前网络地址（IP）也可能变化。<strong>换了接入方式才掉线</strong>，先检查设备登记，再检查 IP 认证。</p>
+<h2>二、分两次试开机自启和自动认证</h2>
+<p>用<a href="/posts/7c7ddbb7/">校园网自动认证工具</a>时，先把「开机自启」和「自动认证」都关掉。只有在确认工具和学校现行登录方式匹配、凭据能安全传输和保存时，才继续操作。</p>
+<ol>
+<li><strong>先手动点一次「认证」。</strong> 等确实需要登录时再试。打开一个新的校外网页，确认可以正常访问。</li>
+<li><strong>只打开「开机自启」。</strong> 保存其他工作，重新登录 Windows。能看到程序窗口就说明这一步生效了。这时还要手动点「认证」是正常的。</li>
+<li><strong>再打开「自动认证」。</strong> 下次开机等网络连好，不点认证按钮，先看最新日志，再打开一个校外网站。如果这次已经在线，就不用重复提交。</li>
+</ol>
+<p>程序启动了却上不了网？等网络连好后手动试一次。手动能成功，重点看启动时网络是否就绪。手动也失败，先关掉自动认证，回学校页面确认提示，避免程序反复试密码。</p>
+<h2>三、用 Java 判断登录结果</h2>
+<p>程序收到了网页，怎样判断能不能上网？我们拿三段模拟网页练手。<strong>整个例子都在本机运行，不需要校园网或账号。</strong></p>
+<h3>1. 建一个能直接运行的文件</h3>
 <ol>
 <li>准备 JDK 17 或更高版本。在空文件夹的地址栏输入 <code>powershell</code>，回车后运行 <code>java --version</code>，确认能看到版本号。</li>
 <li>新建纯文本文件 <code>PortalResult.java</code>，粘贴下面的代码，按 UTF-8 保存。文件名要与 <code>class</code> 后面的名字一致。</li>
@@ -2233,20 +1433,75 @@ public class PortalResult {
     }
 }
 </code></pre>
-<ol start="3">
-<li>回到刚才的窗口，运行下面的命令。Java 会直接运行这个源文件。</li>
-</ol>
+<h3>2. 运行并核对三行输出</h3>
+<p>在文件夹里打开的 PowerShell 窗口中运行下面这条命令。</p>
 <pre><code class="language-powershell">java PortalResult.java
 </code></pre>
-<p>从上到下应该看到三行。第三行最重要，程序找不到字段时要停止判断，不能把空结果当成已登录。</p>
+<p>你应该能看到下面三行。第一行和第二行都读到了页面提示，第三行找不到对应字段。</p>
 <pre><code class="language-text">认证成功
 密码错误
 读不到提示，请检查页面
 </code></pre>
-<p><code>Pattern</code> 是按文本规律查找内容的工具，也叫正则表达式。<code>find()</code> 先确认是否找到，<code>group(1)</code> 再取第一组括号里的文字。试着把第一行的「认证成功」删掉，保留空引号，再运行一次，观察第一行变成了什么。</p>
-<p>这里的表达式只适合示例中的固定格式。真实网页可能更换字段顺序、引号或返回格式。读不到消息时，应回到学校当前的登录页确认，避免自动程序反复尝试。</p>
-<h2>四、对照原来的 Java 代码</h2>
-<p>原来完整的实现用的是 Hutool 库，和前面试验用的 OkHttp 是两套写法。Hutool 帮忙发请求、读取 JSON 数据和匹配文本。JSON 可以看成按字段名存放的一组数据，例如 <code>code</code> 保存状态，<code>msg</code> 保存人能读懂的信息。</p>
+<p>如果提示找不到源文件，运行 <code>Get-ChildItem</code> 看一下当前目录。检查文件名是不是被记事本保存成了 <code>PortalResult.java.txt</code>。</p>
+<p>::: details 没有输出，或者中文变成了乱码？<br>
+先看 <code>java --version</code> 能不能显示版本。没有输出时，按 <a href="/posts/4b11e0b6/#%E4%BA%8C%E3%80%81%E5%9C%A8-Windows-%E4%B8%8A%E6%A3%80%E6%9F%A5%E6%89%93%E5%8C%85%E5%B7%A5%E5%85%B7">Java 教程里的环境检查</a>确认当前终端调用的是哪一份 Java。</p>
+<p>如果源文件已经按 UTF-8 保存，使用 JDK 25 和 UTF-8 终端时，可以用下面的命令指定输出编码。三行中文能正常显示后，接下来的练习也用这条命令。</p>
+<pre><code class="language-powershell">java '-Dstdout.encoding=UTF-8' PortalResult.java
+</code></pre>
+<p>:::</p>
+<h3>3. 试一次「页面有字段，里面却没字」</h3>
+<p>只改 <code>main</code> 里的第一条输出语句，把「认证成功」四个字删掉，保留两边的引号。改完这一行应该是这样。</p>
+<pre><code class="language-java">System.out.println(readMessage(&quot;&lt;input id=\&quot;errMessage\&quot; value=\&quot;\&quot;&gt;&quot;));
+</code></pre>
+<p>保存文件，再运行 <code>java PortalResult.java</code>。现在第一行和第三行都应该显示「读不到提示，请检查页面」，第二行仍然显示「密码错误」。</p>
+<ul>
+<li><code>find()</code> 检查能否找到指定格式的字段。第三条模拟网页里只有一个段落，所以找不到。</li>
+<li><code>group(1)</code> 取出 <code>value</code> 里的文字，<code>isBlank()</code> 检查它是不是空的。你刚才删掉四个字，走的就是这个分支。</li>
+</ul>
+<p>写自己的程序时，遇到这两种情况都先停下，提示用户去网页确认。示例只适用于这里的固定格式。<strong>读到了提示</strong>和<strong>认证成功</strong>要分开判断。</p>
+<h2>四、对照浏览器找出真正的提示</h2>
+<h3>1. 先看请求，再看页面内容</h3>
+<p>在 Edge 中打开学校提供的认证页，按 <code>F12</code>，切到「网络」。在允许使用开发者工具的环境中，观察自己正常登录前后多出的记录。只想看懂上面的例子，直接对照这三张图即可。</p>
+<p><img src="https://www.iyutong.cn/images/xyw/img.webp" alt="旧版认证页面和右侧的网络面板"></p>
+<p><img src="https://www.iyutong.cn/images/xyw/img_1.webp" alt="点击登录后网络面板里出现的请求记录"></p>
+<p>图里的 <code>webauth.do</code> 是示例页面提交表单时出现的请求。点它，在「标头」里能看到 <code>POST</code> 和 <code>200 OK</code>。服务器正常返回了网页时，即使网页说「密码错误」，这里也可能显示 <code>200</code>。</p>
+<p><img src="https://www.iyutong.cn/images/xyw/img_2.webp" alt="标头页中的请求方法和 HTTP 状态"></p>
+<h3>2. 在响应里找页面提示</h3>
+<p>点「响应」，对照页面上实际显示的文字。下图红框中的 <code>errMessage</code> 存着提示内容，这就是练习中选它的原因。自己的页面没有这个字段时，先回到网页看实际提示，别直接套用上面的表达式。</p>
+<p><img src="https://www.iyutong.cn/images/xyw/img_4.webp" alt="旧版响应 HTML 中用于显示认证结果的隐藏字段"></p>
+<p>::: details 看不懂「负载」和「响应」的区别？<br>
+「负载」显示浏览器提交了什么，「响应」显示服务器返回了什么。检查结果时优先看响应。如果要分享截图，请避开密码、Cookie 和设备信息。</p>
+<p><img src="https://www.iyutong.cn/images/xyw/img_3.webp" alt="负载中的 userId 和 passwd，账号密码已经遮挡"></p>
+<table>
+<thead>
+<tr>
+<th>旧版字段</th>
+<th>在这次交互里的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userId</code>、<code>passwd</code></td>
+<td>表单中的账号和密码。打日志、截图和分享代码时都要隐去它们。</td>
+</tr>
+<tr>
+<td><code>pageid</code></td>
+<td>示例页面带有的隐藏字段，页面更新后可能不同。</td>
+</tr>
+<tr>
+<td><code>Cookie</code></td>
+<td>浏览器保存并随相关请求发回的数据。这里用来关联前后两次访问，属于敏感的会话信息。</td>
+</tr>
+<tr>
+<td><code>errMessage</code></td>
+<td>旧版响应网页里的提示文字。要看提示本身，不能从字段名判断结果。</td>
+</tr>
+</tbody>
+</table>
+<p>面板各列的含义可以查阅 <a href="https://learn.microsoft.com/zh-cn/microsoft-edge/devtools/network/reference">Edge 网络工具说明</a>。<br>
+:::</p>
+<h2>五、在 Java 项目里找到要改的位置</h2>
+<p>如果你正在维护这款工具，先从 <code>get_login_errMessage</code> 的返回值看起。比如 <code>code</code> 是 <code>0</code>，但 <code>msg</code> 是「密码错误」，界面就应该提示核实密码，并停止自动重试。</p>
 <table>
 <thead>
 <tr>
@@ -2283,8 +1538,26 @@ public class PortalResult {
 </tr>
 </tbody>
 </table>
-<p>::: details 展开 2024 年的 Java 源码记录<br>
-保留当时的代码以便对照字段。<code>main</code> 里的调用都已注释，单独启动不会执行认证。它依赖当年的 Hutool 环境和学校接口，不能直接当成今天可运行的成品。请勿填入真实凭据。</p>
+<p>::: details 对照 OkHttp 片段看一次表单提交<br>
+这段代码缺少导入和依赖配置，还写死了页面字段。阅读时只需分清请求与响应。想运行练习，请用第三节完整的 <code>PortalResult.java</code>。</p>
+<pre><code class="language-java">OkHttpClient client = new OkHttpClient().newBuilder()
+   .build();
+MediaType mediaType = MediaType.parse(&quot;application/x-www-form-urlencoded&quot;);
+RequestBody body = RequestBody.create(mediaType, &quot;pageid=142&amp;userId=账号&amp;passwd=密码&quot;);
+Request request = new Request.Builder()
+   .url(&quot;http://2.2.2.1:8888/webauth.do?wlanacname=TPdcxy&quot;)
+   .method(&quot;POST&quot;, body)
+   .addHeader(&quot;User-Agent&quot;, &quot;Apifox/1.0.0 (https://apifox.com)&quot;)
+   .addHeader(&quot;Content-Type&quot;, &quot;application/x-www-form-urlencoded&quot;)
+   .addHeader(&quot;Accept&quot;, &quot;*/*&quot;)
+   .addHeader(&quot;Host&quot;, &quot;2.2.2.1:8888&quot;)
+   .addHeader(&quot;Connection&quot;, &quot;keep-alive&quot;)
+   .build();
+Response response = client.newCall(request).execute();
+</code></pre>
+<p>:::</p>
+<p>::: details 在 Hutool 版本中查找上表的五个方法<br>
+在代码块里按方法名查找，先看方法返回的 <code>code</code> 和 <code>msg</code>，再看调用处如何处理。下面的 <code>main</code> 已注释掉调用，代码依赖旧版接口，请勿填入个人凭据。</p>
 <pre><code class="language-java">package cn.iyutong;
 
 import cn.hutool.core.codec.Base64;
@@ -2457,13 +1730,7 @@ public class Main {
 }
 </code></pre>
 <p>:::</p>
-<h2>五、添加开机自启动</h2>
-<p>自动登录包含两件独立的事。先让程序在登录 Windows 后启动，再让它在网络就绪后检查认证状态。仅把 Java 程序打包成 EXE 不会自动创建启动项。</p>
-<ol>
-<li>先在学校页面确认手动登录有效。若程序读不到状态，先停在手动登录这一步。</li>
-<li>想了解 Windows 打包过程，可以从 <a href="/posts/4b11e0b6/">Java 打包成 EXE</a> 的独立示例开始。使用旧成品的读者，按<a href="/posts/7c7ddbb7/">成品软件说明</a>核对学校、界面和两个开关。</li>
-<li>下次开机先看程序有没有打开，再看网络是否已连接，最后检查学校页面的认证结果。若提示密码错误、需要验证码或页面已改变，关闭自动认证，改用学校当前的登录方式。</li>
-</ol>
+<p>想把自己的 Java 程序交给没有装 JDK 的同学使用，可以接着做 <a href="/posts/4b11e0b6/">Java 打包成 EXE</a> 里的示例。打包后先在本机双击验证，再单独测试 Windows 启动项。</p>
 <p><strong>分享日志前先检查隐私。</strong> 账号、密码、会话 Cookie 和设备标识都应遮住。想进一步理解会话和传输保护，可参阅 MDN 的 <a href="https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Cookies">HTTP Cookie</a> 和 <a href="https://developer.mozilla.org/zh-CN/docs/Web/Security/Defenses/Transport_Layer_Security">传输层安全</a>。</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/bb01f2a2/" target="_blank">https://www.iyutong.cn/posts/bb01f2a2/</a> 查看原文。</p>]]></content>
         <author>
@@ -2493,16 +1760,16 @@ public class Main {
         <id>https://www.iyutong.cn/posts/c079e252</id>
         <link href="https://www.iyutong.cn/posts/c079e252/"/>
         <updated>2024-08-01T08:53:10.000Z</updated>
-        <summary type="html"><![CDATA[从一份拍摄清单开始，对照语法和效果练习标题、列表、图片与表格，再学本站的下载按钮、折叠提示、公式、图表、代码高亮和 Vue 组件。]]></summary>
+        <summary type="html"><![CDATA[新建一份 Markdown 拍摄清单，从三行文字练到能打勾的任务、可点击的相册链接和器材表。附一份完整范例，教你在 Valaxy 中配图、预览和发布。]]></summary>
         <content type="html"><![CDATA[<h2>一、简介</h2>
-<p>这篇文章的标题、清单和配图，都是在一个普通文本文件里写出来的。Markdown 用几个符号告诉编辑器该怎么排版。比如在一行开头写 <code>##</code>，加一个空格再写文字，这行就变成小标题。文件通常以 <code>.md</code> 结尾，用记事本也能打开。</p>
-<p>第一次用 Markdown，可以先写一份出门拍照的清单。等你能把标题、列表和链接放在同一页里，再来查公式、图表和交互工具的写法。</p>
+<p>打开一个空白文件，输入 <code>- 给相机充电</code>。短横线后面有一个英文空格。打开 Markdown 预览，看到「给相机充电」前面多了一个圆点，你就写出了第一个列表项。</p>
+<p>接下来用这行字做一份出门前能逐项核对的夜景拍摄清单。第一次写，先跟着下面三个动作做。想直接拿一份完整的改，可以跳到<a href="#%E4%BA%8C%E5%8D%81%E5%9B%9B%E3%80%81%E4%BB%8E%E7%BB%83%E4%B9%A0%E6%96%87%E4%BB%B6%E5%88%B0%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0">文末的清单模板</a>。</p>
 <!-- more -->
-<p><strong>先写一份能预览的清单</strong></p>
+<p><strong>先让三行清单显示出来</strong></p>
 <ol>
-<li>在支持 Markdown 预览的编辑器里新建 <code>练习.md</code>，打开预览窗口。编辑区输入的文字叫<strong>源文本</strong>，预览里看到的排版就是<strong>渲染结果</strong>。如果只用记事本，也可以对照下方「效果」框阅读。</li>
-<li>把「语法」框里的内容复制到文件里，保存。两对星号包住的文字应该变粗，下面三行以短横线开头的文字应该变成三个列表项。</li>
-<li>把「夜景」改成「日出」，再加一行 <code>- 带上备用电池</code>。看看预览里清单的名字是否变成了「日出拍摄清单」，下面是不是有四项。</li>
+<li>新建一个文件夹，在里面保存 <code>练习.md</code>。检查文件名最后是 <code>.md</code>。使用 VS Code 的话，打开这个文件，按 <code>Ctrl + K</code>，松手后再按 <code>V</code>，在旁边打开预览。</li>
+<li>用下面「语法」框里的内容替换刚才试写的那一行。保留标题下面的空行，按 <code>Ctrl + S</code> 保存。</li>
+<li>对照「效果」框。第一行应该加粗，下面有三个圆点。点「以往的照片」，应该能打开相册。</li>
 </ol>
 <p>::: info 语法</p>
 <pre><code class="language-markdown">**夜景拍摄清单**
@@ -2520,8 +1787,36 @@ public class Main {
 <li>查看<a href="https://www.iyutong.cn/masonry/">以往的照片</a><br>
 :::</li>
 </ul>
-<p>如果预览里仍然显示星号，先确认编辑器已打开 Markdown 预览，再检查符号是不是英文半角。中文输入法打出的 <code>＃</code>、<code>＊</code> 和 <code>－</code> 与代码示例里的 <code>#</code>、<code>*</code> 和 <code>-</code> 是不同的字符。</p>
-<p><strong>按写作任务查找示例</strong></p>
+<p><strong>把清单改成自己要用的样子</strong></p>
+<p>先在清单末尾加一行 <code>- 带上备用电池</code>。看到第四个圆点后，试着在同一份文件里做下面三件事。</p>
+<table>
+<thead>
+<tr>
+<th>你要改的地方</th>
+<th>怎么改</th>
+<th>预览时看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>给清单加标题</td>
+<td>把第一行换成 <code>## 夜景拍摄清单</code></td>
+<td>这行字变成二级标题</td>
+</tr>
+<tr>
+<td>标出已经做完的事</td>
+<td>把第一项换成 <code>- [x] 给相机充电</code>，第二项换成 <code>- [ ] 带上三脚架</code></td>
+<td>第一项有勾，第二项是空框</td>
+</tr>
+<tr>
+<td>换成自己的相册</td>
+<td>保留 <code>[以往的照片]</code>，只换圆括号里的网址</td>
+<td>链接文字不变，点开后是自己的相册</td>
+</tr>
+</tbody>
+</table>
+<p>预览里还看得到星号或短横线？先确认看的是预览窗口，再检查 <code>#</code>、<code>-</code> 后面的空格和符号的半角、全角。若只有复选框没出现，先看编辑器是否支持任务列表。</p>
+<p><strong>接下来选一个想做的任务</strong></p>
 <table>
 <thead>
 <tr>
@@ -2548,10 +1843,11 @@ public class Main {
 </tr>
 </tbody>
 </table>
-<p>标题、段落、列表等基础语法在常用编辑器里都能练习。任务列表、表格等扩展要看编辑器是否支持。本文后半部分的按钮、提示框和 Vue 组件使用了本站的 Valaxy 环境，普通预览里可能只显示原文。复制示例时，只复制「语法」里的内容，保留空行和缩进。</p>
+<p>前半篇的例子可以直接粘进 <code>练习.md</code>。后半篇用到的下载按钮、提示框、图表和 Vue 工具需要相应的站点配置。练习这些功能时，先按<a href="#1-%E6%96%87%E7%AB%A0%E5%A4%B4%E4%BF%A1%E6%81%AF">文章头信息</a>创建文章，再用本站的 Valaxy 预览。</p>
 <h2>二、标题</h2>
 <h3>1. 使用 = 和 -</h3>
-<p>先写一行标题文字，再紧贴着写一行等号或短横线。等号把上一行变成一级标题，短横线把它变成二级标题。两行之间不要留空行。</p>
+<p>如果你刚才已经用 <code>##</code> 写出了清单标题，可以跳到<a href="#2-%E4%BD%BF%E7%94%A8-%E5%8F%B7%E6%A0%87%E8%AE%B0">下一种写法</a>，看看怎样给它加小标题。下面这种写法只用于一级和二级标题。</p>
+<p>先写标题文字，紧接着在下一行写等号或短横线，中间别留空行。等号把上一行变成一级标题，短横线把它变成二级标题。</p>
 <p>::: info 语法</p>
 <pre><code class="language-markdown">这是一个一级标题
 ===
@@ -2566,7 +1862,7 @@ public class Main {
 <p>这里用对应的字号模拟两级标题，避免示例出现在本文目录中。实际写作时，在标题文字和上一段之间留一行空白，防止两段一起变成标题。<br>
 :::</p>
 <h3>2. 使用 # 号标记</h3>
-<p>我更常用这种写法。用英文 <code>#</code> 表示标题，后面加一个空格，再写标题文字。一级到六级分别用一到六个 <code>#</code>。级别表示上下层关系，文章中的一节用二级标题，节内的步骤用三级标题。</p>
+<p>在一行的开头输入英文 <code>#</code>，加一个空格再写标题。一级到六级分别用一到六个 <code>#</code>。目录会按级别显示上下层关系。</p>
 <p>::: info 语法</p>
 <pre><code class="language-markdown"># 一级标题
 ## 二级标题
@@ -2583,10 +1879,11 @@ public class Main {
 <div class="h4">四级标题</div>
 <div class="h5">五级标题</div>
 <div class="h6">六级标题</div>
-<p>在本站，文章标题由文件开头的 <code>title</code> 提供，正文从 <code>##</code> 写起就好。试着在刚才的练习里把 <code>**夜景拍摄清单**</code> 换成 <code>## 夜景拍摄清单</code>。粗体只能强调文字，真正的标题还能进入目录。<br>
+<p>回到 <code>练习.md</code>，在「夜景拍摄清单」下面加上 <code>### 要带什么</code>，把器材列表放到它下面。再在列表结尾空一行，写 <code>### 拍完以后</code>。现在这两个小标题同级，都属于「夜景拍摄清单」。</p>
+<p>在本站发文章时，文件开头的 <code>title</code> 已经提供文章标题。如果用「夜景拍摄清单」做文章名，正文里的两个小标题就直接写成 <code>## 要带什么</code> 和 <code>## 拍完以后</code>。<br>
 :::</p>
 <h2>三、段落</h2>
-<p>写拍摄地点和集合时间时，你可能希望它们分成两行。换到下一个话题时，又希望两段之间留出距离。这两种效果分别用换行和空行来做。</p>
+<p>把下面的集合地点和时间加在「要带什么」之前。先让两句话各占一行，再把「出发前检查电量」单独写成一段。对比一下，两种间距有什么不同？</p>
 <h3>1. 换行</h3>
 <p>普通回车在源文件里换行，预览时可能仍连在一起。要在同一段里另起一行，可以在行尾留两个空格再回车，或像下面这样在行尾放一个反斜杠。</p>
 <p>::: info 语法</p>
@@ -2716,7 +2013,7 @@ public class Main {
 </li>
 </ol>
 <h3>4. 任务列表</h3>
-<p>在列表标记后加 <code>[ ]</code> 表示待办，写成 <code>[x]</code> 表示已完成。方括号后要留一个空格。</p>
+<p>在短横线和正文之间插入 <code>[ ]</code>，括号内留一个空格，就有了待办框。把空格换成小写 <code>x</code> 表示完成。下面用发布前要做的三件事试一遍。</p>
 <p>::: info 语法</p>
 <pre><code class="language-markdown">- [x] 写好标题
 - [x] 插入配图
@@ -2729,7 +2026,8 @@ public class Main {
 <li>[x] 插入配图</li>
 <li>[ ] 检查链接</li>
 </ul>
-<p>第三项目前未完成。打开源文件把 <code>[ ]</code> 改成 <code>[x]</code>，再保存预览。想从多行文字直接生成清单，可以跳到<a href="#3-%E6%9C%AC%E7%AB%99%E5%B8%B8%E7%94%A8%E7%9A%84%E6%96%87%E7%AB%A0%E6%8E%A7%E4%BB%B6">清单生成器</a>。<br>
+<p>第三项目前未完成。先试一下开头的相册链接，确认能打开后，把「检查链接」前的 <code>[ ]</code> 改成 <code>[x]</code>，保存。也可以把你自己的器材名称逐行粘进<a href="#3-%E6%9C%AC%E7%AB%99%E5%B8%B8%E7%94%A8%E7%9A%84%E6%96%87%E7%AB%A0%E6%8E%A7%E4%BB%B6">清单生成器</a>，选「待办」一次生成多行。</p>
+<p>预览里的方框点不动也能记录进度，直接改 <code>.md</code> 文件里的标记即可。想让读者在网页上点完就看到进度变化，可以看<a href="#2-%E5%B1%95%E7%A4%BA%E5%8F%AF%E4%BA%A4%E4%BA%92%E7%A4%BA%E4%BE%8B%E5%92%8C%E6%BA%90%E7%A0%81">交互工具的例子</a>。<br>
 :::</p>
 <h2>七、区块</h2>
 <p>想把别人的提问和自己的正文分开时，在引用的每行前加 <code>&gt;</code> 和空格。两个 <code>&gt;</code> 表示引用中的引用。要让引用里的空行和列表留在同一块里，空行上也保留一个 <code>&gt;</code>。</p>
@@ -2796,7 +2094,8 @@ console.log(done / total * 100 + '%')
 <p>如果你也想在教程里展示「怎样写代码围栏」，就用四个反引号作为外层围栏，把三个反引号的示例包在里面。后文的<a href="#5-%E4%BB%A3%E7%A0%81%E5%88%86%E7%BB%84">代码分组</a>可以用来并排切换不同语言。</p>
 <h2>十、链接</h2>
 <h3>1. 基本语法</h3>
-<p>方括号里写读者看到的文字，圆括号里写点击后要去的地址，两者紧挨着。希望直接显示网址时，用一对尖括号把它包起来。</p>
+<p>找到清单里的 <code>[以往的照片](https://www.iyutong.cn/masonry/)</code>。先只把方括号里的字改成「夜景相册」，保存后点一下，网址应该没变。再把圆括号里的地址换成自己的相册链接。</p>
+<p>方括号和圆括号要紧挨着。如果想让读者直接看到网址，也可以像第二行那样把它放在一对尖括号中。</p>
 <p>::: info 语法</p>
 <pre><code class="language-markdown">[梔锿](https://iyutong.cn)
 
@@ -2842,7 +2141,8 @@ console.log(done / total * 100 + '%')
 <h2>十一、图片</h2>
 <h3>1. 基本语法</h3>
 <p>在普通链接前加 <code>!</code> 就能插入图片。方括号里写图片内容的简短说明，图片无法加载时读者仍能知道它展示了什么。圆括号里填图片地址，后面可以加带引号的标题。</p>
-<p>在本站，把图片放进 <code>public/images/</code>。正文从 <code>/images/</code> 开始写，省去文件系统里的 <code>public</code>。在普通笔记里，可以把图片放到 <code>.md</code> 文件旁边，再使用 <code>./照片.jpg</code> 这样的相对路径。</p>
+<p>先在 <code>练习.md</code> 旁边放一张自己的图片，取名 <code>night.jpg</code>。在「拍完以后」下面空一行，写 <code>![河边的夜景](./night.jpg)</code>。预览里应该直接出现照片。如果出现的是蓝色链接，检查最前面有没有 <code>!</code>。</p>
+<p>搬到本站时，把图片复制到 <code>public/images/night.jpg</code>，再把圆括号里的路径换成 <code>/images/night.jpg</code>。下面用本站已经有的头像演示。</p>
 <p>::: info 语法</p>
 <pre><code class="language-markdown">![梔锿的头像](/images/iyutongf.webp &quot;个人博客头像&quot;)
 </code></pre>
@@ -2880,6 +2180,7 @@ console.log(done / total * 100 + '%')
 <img src="https://www.iyutong.cn/images/iyutongf.webp" alt="示例图">{width=96 data-exif=&quot;true&quot;}</p>
 <p>:::</p>
 <h2>十二、表格</h2>
+<p>要记「带了几块电池」，用表格比在每项后面补一句话方便。把下面的表贴在器材清单下方。把备用电池那一行的 <code>2</code> 改成 <code>3</code>，再把「否」改成「是」，看这两列是否还对齐。</p>
 <h3>1. 表头与对齐方式</h3>
 <p>先写表头，用竖线 <code>|</code> 分列。第二行用短横线隔开表头和内容，第三行开始填数据。每列都要有对应的分隔标记。第二行中，冒号在左边就左对齐，在右边就右对齐，两边都有就居中。</p>
 <p>::: info 语法</p>
@@ -3012,7 +2313,8 @@ console.log(done / total * 100 + '%')
 <p>请使用 &lt;标签&gt;，A &amp; B 表示二者并列。<br>
 :::</p>
 <h2>十五、文章按钮</h2>
-<p>本站可以把普通链接显示成按钮。先确认 <code>[文字](地址)</code> 已经能跳转，再在右括号后紧贴 <code>{.download}</code> 或 <code>{.btn}</code>。如果页面直接显示花括号，先检查中间有没有空格，再确认预览环境支持本站的按钮样式。</p>
+<p>在本站文章里找到已经能打开的相册链接，把 <code>{.btn}</code> 紧贴在右括号后面，保存预览。普通文字链接就变成了按钮。点一下，确认仍能打开同一个相册。</p>
+<p>要让读者保存文件，用下面的下载按钮。页面直接显示花括号时，先检查右括号和左花括号之间有没有空格，再确认你打开的是 Valaxy 的预览。</p>
 <h3>1. 下载按钮</h3>
 <p><code>{.download}</code> 会自动添加下载图标。把几个按钮写在相邻的行，中间不留空行，就能并排显示，空间不足时自动换行。</p>
 <p>::: info 语法</p>
@@ -3049,6 +2351,7 @@ console.log(done / total * 100 + '%')
 :::</p>
 <p>想统一替换全站下载图标，修改 <code>theme.config.ts</code> 中的 <code>downloadIcon</code> 即可。本站当前的值为 <code>'fa-solid fa-download'</code>。单个按钮明确填写的 <code>icon</code> 优先。</p>
 <h2>十六、提示与折叠</h2>
+<p>拍摄教程里常有两种补充内容。「格式化存储卡之前先备份」要让人一眼看到，可以放进 <code>warning</code>。「为什么要带备用电池」可以放在 <code>details</code> 里，读者需要时再展开。先复制下面一个框，换掉标题和正文试试。</p>
 <h3>1. 四种提示框</h3>
 <p>想补充背景用 <code>info</code>，给小技巧用 <code>tip</code>，提醒读者留意风险用 <code>warning</code>，可能丢失数据的操作前可以用 <code>danger</code>。在开头的三个冒号后面写类型和可选标题，正文另起一行。结尾的三个冒号单独占一行。本文的「语法」和「效果」分别用了前两种。</p>
 <p>:::: info 语法</p>
@@ -3196,6 +2499,7 @@ $$<br>
 <h3>2. Mermaid 流程图</h3>
 <p>Mermaid 能把文字描述画成图。本站已启用 <code>valaxy-addon-mermaid</code>，把代码围栏的语言写成 <code>mermaid</code> 就能试用。<code>LR</code> 表示从左到右，<code>TD</code> 表示从上到下。下面用 <code>A</code>、<code>B</code> 给节点取名，方括号里写步骤，花括号里写判断条件，箭头连接前后步骤。</p>
 <p>从「写初稿」沿箭头读一遍。如果预览不满意，路线会先经过「修改」再回到「预览满意吗？」。点击图表可以放大查看。</p>
+<p>把这段示例复制到自己的文章里，只改第一行的方向，把 <code>flowchart LR</code> 改为 <code>flowchart TD</code>。保存后，流程应该从上往下排。再把「写初稿」换成「装好器材」，把「预览满意吗？」换成「都带齐了吗？」，保留字母和括号。</p>
 <p>::: info 语法</p>
 <pre><code class="language-markdown">```mermaid
 flowchart LR
@@ -3405,7 +2709,7 @@ print(f'{3 / 4:.0%}')
 <MarkdownPractice /><br>
 </ArticlePreview><br>
 :::</p>
-<p>运行 <code>pnpm build</code> 时，这些组件会和站点里的其他 Vue 组件一起编译、压缩，局部变量名也会缩短。读者仍能查看浏览器收到的 JavaScript，密钥要留在服务端。</p>
+<p>插入练习工具前，先决定读者要不要看到示例文件。只需要操作和重置，就用上面的写法。交互用的 JavaScript 会发到浏览器，密钥应留在服务端。</p>
 <p>如果要公开完整的 Vue 源码供读者复制，可以用 <code>demo</code> 围栏，里面只写组件名。具体写法和效果见<a href="/posts/096532c4/#%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9C%A8%E6%96%87%E7%AB%A0%E4%B8%AD%E4%BD%BF%E7%94%A8">博客 UI 组件使用教程</a>。</p>
 <h3>3. 本站常用的文章控件</h3>
 <p>上面的练习工具用到了下列控件。用 <code>BlogDemo</code> 统一工具的外观，需要联动的数据在 Vue 文件中用 <code>ref</code> 声明，再用 <code>v-model</code> 绑定。</p>
@@ -3502,7 +2806,10 @@ print(f'{3 / 4:.0%}')
 :::</p>
 <h2>二十三、文章信息与摘要</h2>
 <h3>1. 文章头信息</h3>
-<p>在本站发文章时，先进入包含 <code>package.json</code> 的项目根目录，用 <code>pnpm exec valaxy new photo-notes</code> 创建示例文章。打开 <code>pages/posts/</code> 下生成的文件。开头两行 <code>---</code> 之间的配置叫 Frontmatter，用 YAML 格式记录文章信息。正文从第二行分隔线之后开始。</p>
+<p>进入包含 <code>package.json</code> 的项目根目录，在终端执行下面的命令。已经创建过 <code>photo-notes</code> 就直接打开已有文章。</p>
+<pre><code class="language-powershell">pnpm exec valaxy new photo-notes
+</code></pre>
+<p>打开 <code>pages/posts/</code> 下新建的文件。开头两条 <code>---</code> 之间的配置叫 Frontmatter，用 YAML 格式记录文章信息。正文写在第二条分隔线下面。</p>
 <p><code>title</code> 是标题，<code>date</code> 是发布时间，<code>tags</code> 是并列的标签，<code>categories</code> 在本站按父子层级排列。字段名后用英文冒号加空格，列表项前用空格缩进。下面摘录的是本文的配置。<strong>新文章请保留自己生成的 <code>abbrlink</code> 短码</strong>，复制本文的短码会产生地址冲突。</p>
 <p>::: info 语法</p>
 <pre><code class="language-yaml">---
@@ -3517,7 +2824,7 @@ abbrlink: c079e252
 </code></pre>
 <p>:::</p>
 <p>::: tip 效果<br>
-本文页头显示标题、日期、分类和标签，固定地址是 <a href="/posts/c079e252/">Markdown教程</a>。修改文章标题时保留短码，原来分享出去的链接仍然有效。<br>
+上面是<a href="/posts/c079e252/">本文</a>自己的信息。请保留新文件生成的短码，别把这里的 <code>c079e252</code> 一起复制过去。以后想改文章名，只改 <code>title</code> 就可以保留原来的分享链接。<br>
 :::</p>
 <h3>2. 摘要与注释</h3>
 <p>把简短的导语放在正文开头，用 <code>&lt;!-- more --&gt;</code> 标出摘要的结束位置。普通 HTML 注释不会作为正文显示。注释仍能在源文件里读到，本站也会发布原始 Markdown，请只写可以公开的内容。</p>
@@ -3573,12 +2880,69 @@ markdownClass: weekly-note
 文章列表使用指定的缩略图，分享卡片使用 <code>ogImage</code>。正文会多出 <code>weekly-note</code> 类名，方便单独设置样式。到期后，文章页会提示内容可能已经过时。<br>
 :::</p>
 <h2>二十四、从练习文件到第一篇文章</h2>
+<h3>先在本地打开完整清单</h3>
+<p>把下面的内容复制到 <code>练习.md</code>。如果你用的是自己的照片，记得把 <code>night.jpg</code> 换成真实文件名，图片和文件放在同一个目录。</p>
+<pre><code class="language-markdown"># 夜景拍摄清单
+
+晚上七点在图书馆门口集合。出发前先把电池充满。
+
+## 要带什么
+
+- [x] 给相机充电
+- [ ] 带上三脚架
+- [ ] 带上备用电池
+
+| 器材 | 数量 | 已装包 |
+| :--- | ---: | :---: |
+| 相机 | 1 | 是 |
+| 备用电池 | 2 | 否 |
+
+## 拍完以后
+
+1. 把照片复制到电脑。
+2. 打开备份，确认能看到原图。
+3. 选一张放到[夜景相册](https://www.iyutong.cn/masonry/)。
+
+![河边的夜景](./night.jpg)
+</code></pre>
+<p>给最后一项打勾，再把表格里备用电池的「否」改成「是」。列表和表格是两段独立的文字，要分别修改。只想记一遍的话，留下你习惯用的那一种就好。</p>
+<h3>再把清单放到博客</h3>
 <ol>
-<li>保留新文章自动生成的头信息，把 <code>title</code> 改成「夜景拍摄清单」，把 <code>练习.md</code> 的正文复制到第二条分隔线之后。正文先写一两句介绍，再用二级标题分出「要带什么」和「拍完以后」。</li>
-<li>把器材清单换成待办列表，写一个相册链接，再加一张自己的图片。检查图片说明能否说清它展示的内容。</li>
-<li>在站点根目录运行 <code>pnpm dev</code>，打开终端给出的 Preview 地址。先从目录跳到清单，再试一次链接和图片放大。换成手机宽度看看表格和长网址是否方便阅读。</li>
-<li>发布前用 <code>pnpm exec valaxy check --file pages/posts/photo-notes.md --vue --json</code> 检查文章。文件名不同时换成自己的路径。出现问题时按提示的文件和行号修改，再预览一次。</li>
+<li>打开<a href="#1-%E6%96%87%E7%AB%A0%E5%A4%B4%E4%BF%A1%E6%81%AF">刚创建的文章</a>，把 <code>title</code> 改成「夜景拍摄清单」，保留新文章自己的日期和短码。</li>
+<li>复制上面从「晚上七点」开始的内容，放到文章头信息的第二条分隔线后面。跳过第一行 <code># 夜景拍摄清单</code>，避免显示两遍标题。</li>
+<li>把图片放到 <code>public/images/</code>，把正文里的 <code>./night.jpg</code> 改成 <code>/images/night.jpg</code>。把相册地址也换成你自己的。</li>
+<li>在站点根目录运行 <code>pnpm dev</code>，打开终端显示的 Preview 地址。点目录里的「要带什么」，再点相册链接，最后点照片放大。三个地方都能打开，再把窗口缩窄，看看表格是否好读。</li>
 </ol>
+<h3>如果预览和示例不同</h3>
+<table>
+<thead>
+<tr>
+<th>看到的情况</th>
+<th>回到文件里检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后半篇全变成了代码</td>
+<td>找最后一个代码块，补上单独一行的结束围栏。</td>
+</tr>
+<tr>
+<td>表格挤成一行</td>
+<td>检查表格前的空行、第二行分隔符和各行列数。</td>
+</tr>
+<tr>
+<td>本地能看到图片，博客里只剩说明文字</td>
+<td>对照图片名、大小写和后缀，确认网址里没有多写 <code>public</code>。</td>
+</tr>
+<tr>
+<td>标题显示两次</td>
+<td>正文删掉重复的一级标题，保留开头的 <code>title</code>。</td>
+</tr>
+</tbody>
+</table>
+<p>最后在项目根目录执行下面的检查。用你自己的文件名替换示例路径，按返回的文件和行号修正问题。</p>
+<pre><code class="language-powershell">pnpm exec valaxy check --file pages/posts/photo-notes.md --vue --json
+</code></pre>
 <p>写作时可以用 <code>draft: true</code> 暂存草稿。准备发布时去掉这个字段。更多例子可查阅 <a href="https://valaxy.site/zh/guide/markdown">Valaxy Markdown 扩展</a>和<a href="https://valaxy.site/zh/guide/markdown-vue">在 Markdown 中使用 Vue</a>。</p>
 <br/><p>访问 <a href="https://www.iyutong.cn/posts/c079e252/" target="_blank">https://www.iyutong.cn/posts/c079e252/</a> 查看原文。</p>]]></content>
         <author>

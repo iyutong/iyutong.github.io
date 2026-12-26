@@ -1,1 +1,0 @@
-import{M as e,Zt as t,tn as n,wt as r}from"./framework.BlFyOx2o.js";var i=e({},[[`render`,function(e,i){let a=n(`RouterView`);return t(),r(a)}]]);export{i as default};
