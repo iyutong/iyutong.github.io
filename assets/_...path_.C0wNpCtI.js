@@ -1,1 +1,0 @@
-import{Et as e,s as t,tt as n}from"./framework.DvIm4CpD.js";import{t as r}from"./route-block.ChiJXsfH.js";var i={};typeof r==`function`&&r(i);var a=t(i,[[`render`,function(t,r){return e(),n(`div`)}]]);export{a as default};

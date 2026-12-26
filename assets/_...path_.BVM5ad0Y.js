@@ -1,0 +1,1 @@
+import{Et as e,M as t,Zt as n}from"./framework.BlFyOx2o.js";import{t as r}from"./route-block.ChiJXsfH.js";var i={};typeof r==`function`&&r(i);var a=t(i,[[`render`,function(t,r){return n(),e(`div`)}]]);export{a as default};

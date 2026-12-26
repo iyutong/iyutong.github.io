@@ -1,1 +1,0 @@
-import{A as e,Et as t,k as n,st as r,tt as i,vt as a}from"./framework.DvIm4CpD.js";import{t as o}from"./route-block.ChiJXsfH.js";var s=r({__name:`[...path]`,setup(r){let o=e(),s=n();return a(()=>{s.path!==`/`&&s.path.endsWith(`/`)&&o.replace(s.path.slice(0,-1))}),(e,n)=>(t(),i(`div`))}});typeof o==`function`&&o(s);var c=s;export{c as default};
