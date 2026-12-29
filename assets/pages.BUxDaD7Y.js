@@ -1,1 +1,0 @@
-import{t as e}from"./HomeFeed.B2jt2YzO.js";import{Jn as t,M as n,Qt as r}from"./framework.BWbYWmBW.js";var i=n({},[[`render`,function(n,i){let a=e;return t(),r(a)}]]);export{i as default};

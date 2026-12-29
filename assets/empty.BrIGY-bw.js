@@ -1,0 +1,1 @@
+import{$n as e,Gn as t,O as n,Yt as r}from"./framework.BSDbvftf.js";var i=n({},[[`render`,function(n,i){let a=e(`RouterView`);return t(),r(a)}]]);export{i as default};

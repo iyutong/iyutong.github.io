@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://www.iyutong.cn/</id>
     <title>梔锿的个人博客</title>
-    <updated>2026-12-26T09:52:34.999Z</updated>
+    <updated>2026-12-29T14:49:41.534Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <author>
         <name>梔锿-iyutong-雨桐</name>
@@ -15,6 +15,58 @@
     <logo>https://www.iyutong.cn/images/iyutongf.webp</logo>
     <icon>https://www.iyutong.cn/images/iyutongy.webp</icon>
     <rights>CC BY-NC-SA 4.0 2026 © 梔锿-iyutong-雨桐</rights>
+    <entry>
+        <title type="html"><![CDATA[NFC 读卡与 UID 转二维码]]></title>
+        <id>https://www.iyutong.cn/posts/c8520bac</id>
+        <link href="https://www.iyutong.cn/posts/c8520bac/"/>
+        <updated>2026-12-29T13:26:00.000Z</updated>
+        <summary type="html"><![CDATA[用手机读取 NFC 卡片的 UID，或手动输入卡号，生成乐校通、住理生活的绑卡二维码。支持复制卡号和下载 PNG，全部在浏览器本地完成。]]></summary>
+        <content type="html"><![CDATA[<p>选择乐校通或住理生活，用手机贴卡读取 UID，或手动输入后点击「生成二维码」。卡号和二维码只在当前浏览器中处理。</p>
+<!-- more -->
+<NfcUidQr />
+<h2>怎么用手机读卡？</h2>
+<p>在支持 NFC 的 Android 手机上打开系统 NFC 开关，用 Chrome 通过 HTTPS 访问本页。点击「读取 NFC」，允许浏览器读卡，再把卡片贴近手机背面。读到 UID 后会自动生成二维码，20 秒内没有读到就会停止。</p>
+<p>如果没有读卡按钮，可以直接粘贴 UID，例如 <code>04:A3:2B:8A</code>。<a href="https://developer.chrome.com/docs/capabilities/nfc">网页 NFC</a> 只支持 NDEF 格式，部分卡片也可能<a href="https://developer.mozilla.org/en-US/docs/Web/API/NDEFReadingEvent/serialNumber">不返回序列号</a>。遇到这种情况，可以用读卡器获取 UID 后再填入。</p>
+<h2>两个平台的二维码有什么区别？</h2>
+<p>点击「填入示例」并生成二维码，再切换平台，就能看到同一张卡对应的两种结果。</p>
+<ul>
+<li><strong>乐校通</strong>使用大写十六进制 UID。示例中的卡片编号和扫码内容都是 <code>04A32B8A</code>。</li>
+<li><strong>住理生活</strong>接受 8 位或 20 位 UID。扫码内容为 <code>{&quot;cid&quot;:&quot;04A32B8A&quot;}</code>，复制卡号时会得到补零后的 <code>0000000004A32B8A0000</code>。20 位 UID 会保留原样。</li>
+</ul>
+<p>核对平台和卡号后，选择图片尺寸，点击「下载 PNG」保存。请只使用自己的卡片或已获授权的卡片，避免公开分享含有卡号的二维码。</p>
+<br/><p>访问 <a href="https://www.iyutong.cn/posts/c8520bac/" target="_blank">https://www.iyutong.cn/posts/c8520bac/</a> 查看原文。</p>]]></content>
+        <author>
+            <name>梔锿-iyutong-雨桐</name>
+            <email>2422730738@qq.com</email>
+            <uri>https://www.iyutong.cn/</uri>
+        </author>
+        <published>2026-12-29T13:26:00.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[JSXBIN 转 JSX 在线工具]]></title>
+        <id>https://www.iyutong.cn/posts/35359a98</id>
+        <link href="https://www.iyutong.cn/posts/35359a98/"/>
+        <updated>2026-12-29T12:43:00.000Z</updated>
+        <summary type="html"><![CDATA[拖入多个 .jsxbin 文件，批量转换为 .jsx 并打包下载。也可以粘贴一段 JSXBIN 原文，预览并复制转换结果。整个过程在浏览器本地完成。]]></summary>
+        <content type="html"><![CDATA[<p>选择或拖入一个或多个 <code>.jsxbin</code> 文件，工具会自动开始转换。每个文件的进度和下载按钮都在同一行，转换期间也可以继续添加文件。</p>
+<!-- more -->
+<JsxbinConverter />
+<h2>怎样保存转换结果？</h2>
+<ul>
+<li><strong>单个文件</strong>显示「已转换」后，点击这一行的「下载 JSX」保存文件，或点击「复制」获取完整代码。</li>
+<li><strong>多个文件</strong>可以分别下载。等队列处理完，若有两个或更多文件转换成功，点击「打包下载 ZIP」即可一次保存。重名文件会自动加上序号。</li>
+<li><strong>只有文本</strong>时，切换到「粘贴内容」，连同开头的 <code>@JSXBIN@ES@</code> 一起粘贴，点击「转换文本」。下方最多预览 4000 个字符，复制和下载都会保留全文。</li>
+</ul>
+<p>每个文件都可以单独取消或重试。遇到内容不完整的提示时，移除该文件，再选入完整的版本即可。其他文件会继续转换。</p>
+<p>文件在浏览器的后台线程中处理，内容不会上传到服务器。离开页面前请先保存结果。转换无法恢复原脚本的注释和排版，运行前请检查代码并保留原文件。</p>
+<br/><p>访问 <a href="https://www.iyutong.cn/posts/35359a98/" target="_blank">https://www.iyutong.cn/posts/35359a98/</a> 查看原文。</p>]]></content>
+        <author>
+            <name>梔锿-iyutong-雨桐</name>
+            <email>2422730738@qq.com</email>
+            <uri>https://www.iyutong.cn/</uri>
+        </author>
+        <published>2026-12-29T12:43:00.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[如何订阅博客，接收新文章？]]></title>
         <id>https://www.iyutong.cn/posts/c4853ea0</id>

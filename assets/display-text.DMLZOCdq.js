@@ -1,0 +1,1 @@
+import{Ar as e,Tn as t}from"./mermaid-utils.BqAR1fNJ.js";var n=`﷐`;function r(r,i,a,o,s=e=>e){if(!function(e,t,n,r){for(let i=t;i<n;i++)if(e.charCodeAt(i)===r)return!0;return!1}(r,i,a,35))return s(t(r,i,a,o));let c=``,l=i;for(let e=i;e<a;e++)r.charCodeAt(e)===38&&(c+=t(r,l,e,o)+t(r,e,e+1,o).replace(`&`,n),l=e+1);return c+=t(r,l,a,o),e(s(c)).replaceAll(n,`&`)}export{r as t};

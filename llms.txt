@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [NFC 读卡与 UID 转二维码](https://www.iyutong.cn/posts/c8520bac.md): 用手机读取 NFC 卡片的 UID，或手动输入卡号，生成乐校通、住理生活的绑卡二维码。支持复制卡号和下载 PNG，全部在浏览器本地完成。
+- [JSXBIN 转 JSX 在线工具](https://www.iyutong.cn/posts/35359a98.md): 拖入多个 .jsxbin 文件，批量转换为 .jsx 并打包下载。也可以粘贴一段 JSXBIN 原文，预览并复制转换结果。整个过程在浏览器本地完成。
 - [如何订阅博客，接收新文章？](https://www.iyutong.cn/posts/c4853ea0.md): 复制本站的 Atom 地址，在阅读器中添加订阅，打开第一篇文章。遇到 XML 页面、空列表或重复推送时，按显示的情况处理。
 - [思绪思维导图使用教程与 VIP 破解实验记录](https://www.iyutong.cn/posts/b8f5a6aa.md): 用思绪桌面版做一张周末拍摄清单，给主题添加分支，保存可编辑的 .smm 文件，导出分享给同伴。换电脑后找不到文件或 VIP 权益时也能逐步排查。
 - [Java打包成exe](https://www.iyutong.cn/posts/4b11e0b6.md): 在 Windows 上把 Java 程序打成双击可运行的 EXE。跟着示例生成 myapp.exe，换成自己的入口类，再把运行环境一起发给别人。

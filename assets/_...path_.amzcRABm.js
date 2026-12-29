@@ -1,0 +1,1 @@
+import{Gn as e,O as r,Zt as n}from"./framework.BSDbvftf.js";import{t}from"./route-block.ChiJXsfH.js";var i={};typeof t==`function`&&t(i);var a=r(i,[[`render`,function(r,t){return e(),n(`div`)}]]);export{a as default};

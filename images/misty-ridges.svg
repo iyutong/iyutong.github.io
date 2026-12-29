@@ -50,25 +50,25 @@
   </style>
   <defs>
     <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="var(--zenith)"/>
+      <stop offset="0" stop-color="var(--zenith)"/>
       <stop offset=".31" stop-color="var(--sky)"/>
       <stop offset=".46" stop-color="var(--haze)"/>
       <stop offset=".7" stop-color="var(--mist)"/>
     </linearGradient>
     <linearGradient id="rock" x2="0" y2="1">
-      <stop stop-color="var(--ridge)"/>
+      <stop offset="0" stop-color="var(--ridge)"/>
       <stop offset=".38" stop-color="var(--mist)"/>
     </linearGradient>
     <linearGradient id="wood" x2="0" y2="1">
-      <stop stop-color="var(--forest)"/>
+      <stop offset="0" stop-color="var(--forest)"/>
       <stop offset=".69" stop-color="var(--mist)"/>
     </linearGradient>
     <linearGradient id="fog" x2="0" y2="1">
-      <stop stop-color="var(--mist)" stop-opacity="0"/>
+      <stop offset="0" stop-color="var(--mist)" stop-opacity="0"/>
       <stop offset=".8" stop-color="var(--mist)"/>
     </linearGradient>
     <linearGradient id="meteor">
-      <stop stop-color="#d0e9ff"/>
+      <stop offset="0" stop-color="#d0e9ff"/>
       <stop offset="1" stop-color="#b0d2fc" stop-opacity="0"/>
     </linearGradient>
     <path id="bird" d="M-14-3Q-4-4 0 1Q3-4 12-6Q3-2 0 4Q-4-1-14-3"/>
@@ -119,36 +119,36 @@
 
     <!-- 横幅。天空、远山与页面使用同一组色值，近岸加深以衬托文字。 -->
     <radialGradient id="halo">
-      <stop stop-color="var(--glint)" stop-opacity=".9"/>
+      <stop offset="0" stop-color="var(--glint)" stop-opacity=".9"/>
       <stop offset=".33" stop-color="var(--glint)" stop-opacity=".4"/>
       <stop offset="1" stop-color="var(--glint)" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="lamp">
-      <stop stop-color="#fff3b8"/>
+      <stop offset="0" stop-color="#fff3b8"/>
       <stop offset=".2" stop-color="#ffbe61" stop-opacity=".5"/>
       <stop offset="1" stop-color="#ffb34e" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="peak" x2="0" y2="1">
-      <stop stop-color="var(--ridge)"/>
+      <stop offset="0" stop-color="var(--ridge)"/>
       <stop offset="1" stop-color="var(--mist)"/>
     </linearGradient>
     <linearGradient id="hill" x2=".15" y2="1">
-      <stop stop-color="var(--forest)"/>
+      <stop offset="0" stop-color="var(--forest)"/>
       <stop offset="1" stop-color="var(--pine)"/>
     </linearGradient>
     <linearGradient id="bank" x2=".1" y2="1">
-      <stop stop-color="var(--pine)"/>
+      <stop offset="0" stop-color="var(--pine)"/>
       <stop offset=".72" stop-color="var(--shore)"/>
       <stop offset="1" stop-color="var(--pine)"/>
     </linearGradient>
     <linearGradient id="water" x2="0" y2="1">
-      <stop stop-color="var(--mist)"/>
+      <stop offset="0" stop-color="var(--mist)"/>
       <stop offset=".15" stop-color="var(--lake)"/>
       <stop offset=".65" stop-color="var(--lake)"/>
       <stop offset="1" stop-color="var(--shore)"/>
     </linearGradient>
     <linearGradient id="reflection" x2="0" y2="1">
-      <stop stop-color="var(--shore)" stop-opacity=".55"/>
+      <stop offset="0" stop-color="var(--shore)" stop-opacity=".55"/>
       <stop offset="1" stop-color="var(--shore)" stop-opacity="0"/>
     </linearGradient>
     <g id="cabin">

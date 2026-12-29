@@ -11,6 +11,32 @@
     },
     "items": [
         {
+            "id": "https://www.iyutong.cn/posts/c8520bac",
+            "content_html": "<p>选择乐校通或住理生活，用手机贴卡读取 UID，或手动输入后点击「生成二维码」。卡号和二维码只在当前浏览器中处理。</p>\n<!-- more -->\n<NfcUidQr />\n<h2>怎么用手机读卡？</h2>\n<p>在支持 NFC 的 Android 手机上打开系统 NFC 开关，用 Chrome 通过 HTTPS 访问本页。点击「读取 NFC」，允许浏览器读卡，再把卡片贴近手机背面。读到 UID 后会自动生成二维码，20 秒内没有读到就会停止。</p>\n<p>如果没有读卡按钮，可以直接粘贴 UID，例如 <code>04:A3:2B:8A</code>。<a href=\"https://developer.chrome.com/docs/capabilities/nfc\">网页 NFC</a> 只支持 NDEF 格式，部分卡片也可能<a href=\"https://developer.mozilla.org/en-US/docs/Web/API/NDEFReadingEvent/serialNumber\">不返回序列号</a>。遇到这种情况，可以用读卡器获取 UID 后再填入。</p>\n<h2>两个平台的二维码有什么区别？</h2>\n<p>点击「填入示例」并生成二维码，再切换平台，就能看到同一张卡对应的两种结果。</p>\n<ul>\n<li><strong>乐校通</strong>使用大写十六进制 UID。示例中的卡片编号和扫码内容都是 <code>04A32B8A</code>。</li>\n<li><strong>住理生活</strong>接受 8 位或 20 位 UID。扫码内容为 <code>{&quot;cid&quot;:&quot;04A32B8A&quot;}</code>，复制卡号时会得到补零后的 <code>0000000004A32B8A0000</code>。20 位 UID 会保留原样。</li>\n</ul>\n<p>核对平台和卡号后，选择图片尺寸，点击「下载 PNG」保存。请只使用自己的卡片或已获授权的卡片，避免公开分享含有卡号的二维码。</p>\n<br/><p>访问 <a href=\"https://www.iyutong.cn/posts/c8520bac/\" target=\"_blank\">https://www.iyutong.cn/posts/c8520bac/</a> 查看原文。</p>",
+            "url": "https://www.iyutong.cn/posts/c8520bac/",
+            "title": "NFC 读卡与 UID 转二维码",
+            "summary": "用手机读取 NFC 卡片的 UID，或手动输入卡号，生成乐校通、住理生活的绑卡二维码。支持复制卡号和下载 PNG，全部在浏览器本地完成。",
+            "date_modified": "2026-12-29T13:26:00.000Z",
+            "date_published": "2026-12-29T13:26:00.000Z",
+            "author": {
+                "name": "梔锿-iyutong-雨桐",
+                "url": "https://www.iyutong.cn/"
+            }
+        },
+        {
+            "id": "https://www.iyutong.cn/posts/35359a98",
+            "content_html": "<p>选择或拖入一个或多个 <code>.jsxbin</code> 文件，工具会自动开始转换。每个文件的进度和下载按钮都在同一行，转换期间也可以继续添加文件。</p>\n<!-- more -->\n<JsxbinConverter />\n<h2>怎样保存转换结果？</h2>\n<ul>\n<li><strong>单个文件</strong>显示「已转换」后，点击这一行的「下载 JSX」保存文件，或点击「复制」获取完整代码。</li>\n<li><strong>多个文件</strong>可以分别下载。等队列处理完，若有两个或更多文件转换成功，点击「打包下载 ZIP」即可一次保存。重名文件会自动加上序号。</li>\n<li><strong>只有文本</strong>时，切换到「粘贴内容」，连同开头的 <code>@JSXBIN@ES@</code> 一起粘贴，点击「转换文本」。下方最多预览 4000 个字符，复制和下载都会保留全文。</li>\n</ul>\n<p>每个文件都可以单独取消或重试。遇到内容不完整的提示时，移除该文件，再选入完整的版本即可。其他文件会继续转换。</p>\n<p>文件在浏览器的后台线程中处理，内容不会上传到服务器。离开页面前请先保存结果。转换无法恢复原脚本的注释和排版，运行前请检查代码并保留原文件。</p>\n<br/><p>访问 <a href=\"https://www.iyutong.cn/posts/35359a98/\" target=\"_blank\">https://www.iyutong.cn/posts/35359a98/</a> 查看原文。</p>",
+            "url": "https://www.iyutong.cn/posts/35359a98/",
+            "title": "JSXBIN 转 JSX 在线工具",
+            "summary": "拖入多个 .jsxbin 文件，批量转换为 .jsx 并打包下载。也可以粘贴一段 JSXBIN 原文，预览并复制转换结果。整个过程在浏览器本地完成。",
+            "date_modified": "2026-12-29T12:43:00.000Z",
+            "date_published": "2026-12-29T12:43:00.000Z",
+            "author": {
+                "name": "梔锿-iyutong-雨桐",
+                "url": "https://www.iyutong.cn/"
+            }
+        },
+        {
             "id": "https://www.iyutong.cn/posts/c4853ea0",
             "content_html": "<p>打开你常用的 RSS 阅读器，找一下「＋」或「添加订阅」。把下方 <strong>Atom 1.0</strong> 那行的网址复制进去，以后在阅读器的未读列表就能看到本站更新。整个过程不用在博客注册，也不用留邮箱。</p>\n<!-- more -->\n<h2>第一步，复制一个订阅地址</h2>\n<!-- @include: @/snippets/blog-subscription.md -->\n<p>如果你已经点了「订阅博客」，并且阅读器弹出了本站名称，直接点「订阅」就好。浏览器里出现一页代码也没关系，回到这里，点第一行的 <strong>复制地址</strong>，等按钮变成「已复制」。</p>\n<table>\n<thead>\n<tr>\n<th>阅读器支持什么</th>\n<th>复制哪一行</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>第一次用，拿不准</td>\n<td><a href=\"https://www.iyutong.cn/atom.xml\">Atom 1.0</a></td>\n</tr>\n<tr>\n<td>导入时提示仅支持 RSS</td>\n<td><a href=\"https://www.iyutong.cn/feed.xml\">RSS 2.0</a></td>\n</tr>\n<tr>\n<td>添加窗口里明确写着 JSON Feed</td>\n<td><a href=\"https://www.iyutong.cn/feed.json\">JSON Feed</a></td>\n</tr>\n</tbody>\n</table>\n<p>三个地址提供同一批文章，选一个就够了。手机上复制按钮没反应时，长按网址，选「复制链接」。</p>\n<h2>第二步，把网址粘到阅读器里</h2>\n<ol>\n<li>切到阅读器，点「＋」，选「添加订阅」「添加源」或「通过网址订阅」。还没有阅读器的话，选一款支持粘贴 RSS 或 Atom 网址的应用即可。</li>\n<li>在网址框里粘贴。选了第一行，就应该看到 <code>https://www.iyutong.cn/atom.xml</code>。如果里面只有博客首页地址，回去重新复制一次。</li>\n<li>点「搜索」或「下一步」。等结果里出现 <strong>梔锿的个人博客</strong>，点它旁边的「订阅」或「关注」。如果需要选文件夹，可以新建一个叫「技术博客」的分组。</li>\n</ol>\n<h2>第三步，试着读一篇，再找回它</h2>\n<p>先从订阅列表打开「梔锿的个人博客」，把筛选条件切到「全部文章」，刷新一次。随便选一篇，打开后标记为已读。切回「未读」时，这篇会从列表里消失。要找回来，再切到「全部文章」即可。</p>\n<p>想试试阅读器和原网页有什么区别？在列表中找到 <a href=\"/posts/c079e252/\">Markdown 教程</a>，读一段文字，再点标题或「查看原文」，就能在网页里操作练习工具、看流程图和评论。</p>\n<h2>为什么看不到文章，或者收到两份？</h2>\n<ul>\n<li><strong>浏览器打开后全是尖括号，或者让我保存文件。</strong> 这是订阅源里的数据。关闭下载提示，把地址粘到阅读器的「添加订阅」里。</li>\n<li><strong>添加成功，列表却是空的。</strong> 先退出「仅看未读」和日期筛选。仍然为空时，到订阅设置核对完整网址，手动刷新。提示格式不支持时换用 RSS 2.0。</li>\n<li><strong>博客首页有一篇，阅读器里却没有。</strong> 先等阅读器刷新。标题前带锁的整篇加密文章不进订阅源。文章只有一部分加密时，阅读器里能看到公开段落，点原文才能输入密码。</li>\n<li><strong>同一篇出现两次。</strong> 打开订阅管理，看看是否同时添加了 <code>atom.xml</code> 和 <code>feed.xml</code>。确认要保留的那一份能正常更新，再取消另一份。</li>\n</ul>\n<br/><p>访问 <a href=\"https://www.iyutong.cn/posts/c4853ea0/\" target=\"_blank\">https://www.iyutong.cn/posts/c4853ea0/</a> 查看原文。</p>",
             "url": "https://www.iyutong.cn/posts/c4853ea0/",
