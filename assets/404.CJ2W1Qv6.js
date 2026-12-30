@@ -1,1 +1,0 @@
-import{m as e}from"./theme.CJ5jrdcc.js";import{n}from"./index.BDhuLpGB.js";import{Gn as t,O as r,Tr as i,Yt as a,in as o}from"./framework.BSDbvftf.js";var s=r({},[[`render`,function(r,s){let c={tVMIN:function(e,n,t,r){return e(n,t,r)}},l=n,u=e;return t(),c.tVMIN(a,u,null,{default:i(()=>[o(l)]),_:1})}]]);export{s as default};
