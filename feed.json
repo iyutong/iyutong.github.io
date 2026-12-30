@@ -11,6 +11,32 @@
     },
     "items": [
         {
+            "id": "https://www.iyutong.cn/posts/17fb2332",
+            "content_html": "<p>粘贴十六进制数据，点击「计算」就能得到各项校验值和反值。想试着手算，可以先点「填入示例」，用 <code>01 02 FE</code> 对照下文验算。</p>\n<!-- more -->\n<HexChecksum />\n<h2>怎么用</h2>\n<p>每两位十六进制数表示一个字节。粘贴或计算时，工具会保留 <code>0–9</code> 和 <code>A–F</code>，统一转成大写，再用空格分组。位数为奇数时，在整串最前面补一个零，例如 <code>a:bc</code> 会变成 <code>0A BC</code>。请省略 <code>0x</code> 前缀，否则其中的零也会参与计算。</p>\n<ul>\n<li><strong>复制</strong>会去掉输入框中的空格。输入框与 M Calc 2.6 一样，限 100 个字符，空格也占一位。若分组后超长，且去掉空格能放下全部数据，可以点「去掉空格，恢复完整数据」。</li>\n<li><strong>算法</strong>可以搜索。CRC-8 有 10 种，CRC-16 有 23 种。切换后再点「计算」，展开「逐字节验算 CRC」就能看到参数和每一轮的结果。</li>\n<li><strong>勾选框</strong>决定哪些值按表中顺序写入记录。长按记录中的原始数据或点击「清空记录」即可清除全部记录。数据只在本页计算，浏览器会记住算法和勾选项。</li>\n</ul>\n<h2>手算求和、和校验与异或</h2>\n<p>用 <code>01 02 FE</code> 试算。一个字节能存 <code>00</code> 到 <code>FF</code>，所以这三项都只保留结果的最后两位十六进制数。</p>\n<ol>\n<li><strong>求和（SUM）</strong>　把所有字节相加，<code>01 + 02 + FE = 101</code>，取低字节得到 <strong><code>01</code></strong>。</li>\n<li><strong>和校验（DCS）</strong>　把 <code>01</code> 按位取反得到 <code>FE</code>，再加一得到 <strong><code>FF</code></strong>。加回原来的总和验算，<code>101 + FF = 200</code>，低字节正好是 <code>00</code>。</li>\n<li><strong>异或（XOR）</strong>　用 <code>⊕</code> 表示异或。逐位比较，相同得 0，不同得 1。先算 <code>01 ⊕ 02 = 03</code>，再算 <code>03 ⊕ FE</code>，得到 <strong><code>FD</code></strong>。</li>\n</ol>\n<p>表里的<strong>反值</strong>只把每一位的 0 和 1 互换，等于用原值异或 <code>FF</code>，不用加一。上面三个结果的反值依次是 <code>FE</code>、<code>00</code>、<code>02</code>。</p>\n<h2>手算 CRC</h2>\n<p>循环冗余校验（CRC）可以用来检查数据传输时有没有出错。手算时，在纸上留出 8 位或 16 位来记中间结果，这就是算法里的寄存器。每读入一个字节，就做 8 轮移位。下面用默认的 <code>CRC-8</code> 和 <code>CRC-16/CCITT-FALSE</code> 演示。</p>\n<h3>CRC-8</h3>\n<ol>\n<li>寄存器从 <code>00</code> 开始，与第一个字节异或，得到 <code>00 ⊕ 01 = 01</code>。</li>\n<li>每轮先看最高位，再左移一位，只保留 8 位。如果移出的是 1，就把移位后的数再异或多项式 <code>07</code>。</li>\n<li>连做 8 轮，依次得到 <code>02 → 04 → 08 → 10 → 20 → 40 → 80 → 07</code>。最后一轮，<code>80</code> 左移后低字节为 <code>00</code>，移出的是 1，所以得到 <code>00 ⊕ 07 = 07</code>。</li>\n<li>接着从 <code>07 ⊕ 02 = 05</code> 开始做 8 轮，得到 <code>1B</code>。最后从 <code>1B ⊕ FE = E5</code> 开始再做 8 轮，结果为 <strong><code>B5</code></strong>。</li>\n</ol>\n<h3>CRC-16/CCITT-FALSE</h3>\n<p>寄存器改成 16 位，初值用 <code>FFFF</code>，多项式用 <code>1021</code>。每次把输入字节放到高八位再异或。第一个字节的起点是 <code>FFFF ⊕ 0100 = FEFF</code>。第一轮左移后保留 <code>FDFE</code>，因为移出的是 1，再算 <code>FDFE ⊕ 1021 = EDDF</code>。</p>\n<p>继续按同一规则计算，每处理完一个字节，寄存器依次为 <code>F1D1 → 0E7C → 931F</code>。把 <strong><code>931F</code></strong> 拆开，就得到表中最后三列的高字节 <code>93</code>、低字节 <code>1F</code>，以及两者的异或值 <code>93 ⊕ 1F = 8C</code>。</p>\n<p>换算法时还要看「反射」和「末异或」。若启用反射，先把每个输入字节的二进制位倒序，全部处理完后再把寄存器的位倒序。最后与该算法的末异或值做一次异或即可。</p>\n<br/><p>访问 <a href=\"https://www.iyutong.cn/posts/17fb2332/\" target=\"_blank\">https://www.iyutong.cn/posts/17fb2332/</a> 查看原文。</p>",
+            "url": "https://www.iyutong.cn/posts/17fb2332/",
+            "title": "十六进制校验计算器",
+            "summary": "在线计算十六进制字节的求和、和校验、异或、CRC-8 和 CRC-16。内置 33 种 CRC 算法，可逐字节查看计算过程，跟着示例手算校验值。",
+            "date_modified": "2026-12-30T13:24:00.000Z",
+            "date_published": "2026-12-30T13:24:00.000Z",
+            "author": {
+                "name": "梔锿-iyutong-雨桐",
+                "url": "https://www.iyutong.cn/"
+            }
+        },
+        {
+            "id": "https://www.iyutong.cn/posts/d37081c0",
+            "content_html": "<p>点一下夜空，烟花就会从下方升起。想看一场带声音的烟花秀，点亮左上角的喇叭，再点右上角的「全屏」。</p>\n<!-- more -->\n<FireworkSimulator />\n<h2>把祝福写在夜空里</h2>\n<p>点右上角的齿轮，在「文字烟花」下方写一句祝福，比如「愿你一路有光」。点「完成」，再点左下角的「文字烟花」，等烟花升起，字就会在空中展开。留空时会随机选一句，也可以在「自定义背景」里选一张自己的夜景照片。</p>\n<h2>试试这几种放法</h2>\n<ul>\n<li><strong>看清一朵烟花</strong>。关掉「自动放烟花」，选「光环」或「垂柳」，点一下夜空。向左拖动底部滑杆可以看慢动作，点右下角的倍速数字恢复原速。</li>\n<li><strong>拍一张长曝光</strong>。打开「保留烟花的火花」，在不同位置放几朵烟花。隐藏控制按钮后，轻点画面右上角就能重新打开设置。</li>\n<li><strong>用键盘控制</strong>。先点一下画面，按 <code>P</code> 暂停或继续，按 <code>O</code> 打开设置，按 <code>F</code> 切换全屏。也可以点「退出全屏」回到文章。</li>\n</ul>\n<br/><p>访问 <a href=\"https://www.iyutong.cn/posts/d37081c0/\" target=\"_blank\">https://www.iyutong.cn/posts/d37081c0/</a> 查看原文。</p>",
+            "url": "https://www.iyutong.cn/posts/d37081c0/",
+            "title": "烟花模拟器",
+            "summary": "点击夜空放烟花，在 11 种烟花中挑选喜欢的样式。可以写下自己的祝福语，配上音效，全屏观看烟花秀。",
+            "date_modified": "2026-12-30T12:43:00.000Z",
+            "date_published": "2026-12-30T12:43:00.000Z",
+            "author": {
+                "name": "梔锿-iyutong-雨桐",
+                "url": "https://www.iyutong.cn/"
+            }
+        },
+        {
             "id": "https://www.iyutong.cn/posts/c8520bac",
             "content_html": "<p>选择乐校通或住理生活，用手机贴卡读取 UID，或手动输入后点击「生成二维码」。卡号和二维码只在当前浏览器中处理。</p>\n<!-- more -->\n<NfcUidQr />\n<h2>怎么用手机读卡？</h2>\n<p>在支持 NFC 的 Android 手机上打开系统 NFC 开关，用 Chrome 通过 HTTPS 访问本页。点击「读取 NFC」，允许浏览器读卡，再把卡片贴近手机背面。读到 UID 后会自动生成二维码，20 秒内没有读到就会停止。</p>\n<p>如果没有读卡按钮，可以直接粘贴 UID，例如 <code>04:A3:2B:8A</code>。<a href=\"https://developer.chrome.com/docs/capabilities/nfc\">网页 NFC</a> 只支持 NDEF 格式，部分卡片也可能<a href=\"https://developer.mozilla.org/en-US/docs/Web/API/NDEFReadingEvent/serialNumber\">不返回序列号</a>。遇到这种情况，可以用读卡器获取 UID 后再填入。</p>\n<h2>两个平台的二维码有什么区别？</h2>\n<p>点击「填入示例」并生成二维码，再切换平台，就能看到同一张卡对应的两种结果。</p>\n<ul>\n<li><strong>乐校通</strong>使用大写十六进制 UID。示例中的卡片编号和扫码内容都是 <code>04A32B8A</code>。</li>\n<li><strong>住理生活</strong>接受 8 位或 20 位 UID。扫码内容为 <code>{&quot;cid&quot;:&quot;04A32B8A&quot;}</code>，复制卡号时会得到补零后的 <code>0000000004A32B8A0000</code>。20 位 UID 会保留原样。</li>\n</ul>\n<p>核对平台和卡号后，选择图片尺寸，点击「下载 PNG」保存。请只使用自己的卡片或已获授权的卡片，避免公开分享含有卡号的二维码。</p>\n<br/><p>访问 <a href=\"https://www.iyutong.cn/posts/c8520bac/\" target=\"_blank\">https://www.iyutong.cn/posts/c8520bac/</a> 查看原文。</p>",
             "url": "https://www.iyutong.cn/posts/c8520bac/",

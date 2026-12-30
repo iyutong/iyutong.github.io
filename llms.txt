@@ -4,6 +4,8 @@
 
 ## Posts
 
+- [十六进制校验计算器](https://www.iyutong.cn/posts/17fb2332.md): 在线计算十六进制字节的求和、和校验、异或、CRC-8 和 CRC-16。内置 33 种 CRC 算法，可逐字节查看计算过程，跟着示例手算校验值。
+- [烟花模拟器](https://www.iyutong.cn/posts/d37081c0.md): 点击夜空放烟花，在 11 种烟花中挑选喜欢的样式。可以写下自己的祝福语，配上音效，全屏观看烟花秀。
 - [NFC 读卡与 UID 转二维码](https://www.iyutong.cn/posts/c8520bac.md): 用手机读取 NFC 卡片的 UID，或手动输入卡号，生成乐校通、住理生活的绑卡二维码。支持复制卡号和下载 PNG，全部在浏览器本地完成。
 - [JSXBIN 转 JSX 在线工具](https://www.iyutong.cn/posts/35359a98.md): 拖入多个 .jsxbin 文件，批量转换为 .jsx 并打包下载。也可以粘贴一段 JSXBIN 原文，预览并复制转换结果。整个过程在浏览器本地完成。
 - [如何订阅博客，接收新文章？](https://www.iyutong.cn/posts/c4853ea0.md): 复制本站的 Atom 地址，在阅读器中添加订阅，打开第一篇文章。遇到 XML 页面、空列表或重复推送时，按显示的情况处理。
